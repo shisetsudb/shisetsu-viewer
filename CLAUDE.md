@@ -13,6 +13,11 @@
 - default export は名前付き const で行う。匿名アロー関数だと hooks lint がコンポーネントと認識できない。
 - pre-commit は lefthook（`brew install lefthook gitleaks` のあと `lefthook install`。npm 依存ではない）。
 
+## テスト
+
+- vitest のパッケージ（api / mcp-server / viewer）では、変更のたびにそのパッケージで `npx vitest run --since-last-run` を回し、変更が影響するテストだけを走らせる（viewer は `TZ=Asia/Tokyo` を付ける）。git を見ないので worktree やコンテナでも効く。
+- 作業を終える前に、触ったパッケージの全テスト（api / mcp-server は `npm test`、viewer は `npm run test:ci`）を 1 回回す。
+
 ## コメント
 
 t-wada の原則に従う。「コードには How、テストコードには What、コミットログには Why、コードコメントには Why not」。コメントは最低限にし、迷ったら書かない。
