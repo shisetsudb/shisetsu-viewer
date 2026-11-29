@@ -99,3 +99,4 @@ flowchart LR
 - 利用者のアカウント情報は Auth0 だけが持ち、D1 には保存しません。ロールとトライアルの別は、Auth0 のアクセストークンのクレームで渡します。
 - ブラウザはトークンを持ちません。viewer Worker（BFF）が Auth0 のトークンを暗号化した Cookie に入れ、api へ転送するときにアクセストークンを付けます。
 - mcp-server は AI クライアント向けに自分で OAuth のトークンを発行し、Auth0 のトークンは KV に置きます。Workers 版も viewer と同じく Service Binding で api を通して読むだけで、書き込みはローカルの stdio 版が api 経由で行います。
+
