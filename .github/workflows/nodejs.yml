@@ -16,6 +16,49 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    outputs:
+      shared: ${{ steps.filter.outputs.shared }}
+      api: ${{ steps.filter.outputs.api }}
+      mcp-server: ${{ steps.filter.outputs.mcp-server }}
+      scraper: ${{ steps.filter.outputs.scraper }}
+      factory: ${{ steps.filter.outputs.factory }}
+      viewer: ${{ steps.filter.outputs.viewer }}
+      any: ${{ steps.filter.outputs.any }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Detect changed packages
+        id: filter
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          # push（master）・workflow_call・workflow_dispatch は全部走らせる。master のカバレッジと master-red の判定を全体で取るため
+          if [[ -z "$BASE_SHA" ]]; then
+            files=ALL
+          else
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+            files=$(git diff --name-only "$BASE_SHA" HEAD)
+          fi
+          echo "$files"
+
+          changed() { [[ "$files" == ALL ]] || grep -qE "$1" <<<"$files"; }
+          global='^(package\.json|package-lock\.json|tsconfig\.json|\.node-version|\.npmrc|\.github/workflows/nodejs\.yml|\.github/actions/)'
+          shared="^packages/shared/|$global"
+          api="^packages/api/|$shared"
+          {
+            changed "$shared" && echo shared=true || echo shared=false
+            changed "$api" && echo api=true || echo api=false
+            changed "^packages/mcp-server/|$api" && echo mcp-server=true || echo mcp-server=false
+            changed "^packages/scraper/|$shared" && echo scraper=true || echo scraper=false
+            changed "^packages/factory/|$global" && echo factory=true || echo factory=false
+            changed "^packages/viewer/|$shared" && echo viewer=true || echo viewer=false
+            changed "^packages/(shared|api|mcp-server|scraper|factory|viewer)/|$global" && echo any=true || echo any=false
+          } | tee -a "$GITHUB_OUTPUT"
+
   static-analysis:
     timeout-minutes: 10
     runs-on: ubuntu-latest
@@ -54,6 +97,8 @@ jobs:
         run: npm run knip
 
   test:
+    needs: changes
+    if: needs.changes.outputs.any == 'true'
     timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
@@ -78,33 +123,41 @@ jobs:
         if: steps.node-modules-cache.outputs.cache-hit != 'true'
         run: npm ci --ignore-scripts
       - name: Scraper unit tests
+        if: needs.changes.outputs.scraper == 'true'
         run: npm run test:unit -w @shisetsu-viewer/scraper
       - name: Shared unit tests
+        if: needs.changes.outputs.shared == 'true'
         run: npm run test -w @shisetsu-viewer/shared
       - name: Factory unit tests
+        if: needs.changes.outputs.factory == 'true'
         run: npm run test -w @shisetsu-viewer/factory
       - name: API unit tests
+        if: needs.changes.outputs.api == 'true'
         run: npm run test -w @shisetsu-viewer/api
       - name: BFF worker tests
+        if: needs.changes.outputs.viewer == 'true'
         run: npm run test:worker -w @shisetsu-viewer/viewer
       - name: MCP server unit tests
+        if: needs.changes.outputs.mcp-server == 'true'
         run: npm run test -w @shisetsu-viewer/mcp-server
       - name: Cache Playwright browsers
+        if: needs.changes.outputs.viewer == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
           key: ${{ steps.runner-image.outputs.os }}-playwright-${{ hashFiles('**/package-lock.json') }}
       - name: Install Playwright browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        if: needs.changes.outputs.viewer == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
         uses: ./.github/actions/playwright-install
         with:
           args: install chromium
       - name: Test with coverage
+        if: needs.changes.outputs.viewer == 'true'
         run: TZ=Asia/Tokyo npx vitest run --coverage --reporter=default --reporter=github-actions
         working-directory: packages/viewer
       - name: Upload coverage report
-        if: always()
+        if: always() && needs.changes.outputs.viewer == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-report
@@ -112,6 +165,8 @@ jobs:
           retention-days: 14
 
   e2e:
+    needs: changes
+    if: needs.changes.outputs.viewer == 'true'
     timeout-minutes: 30
     runs-on: ubuntu-latest
     # ブラウザと OS 依存入りのイメージ。タグは package-lock.json の @playwright/test と揃える（ずれると Playwright が更新を促して落ちる）
@@ -172,6 +227,7 @@ jobs:
   ci-success:
     if: always()
     needs:
+      - changes
       - static-analysis
       - secret-scan
       - test
@@ -180,11 +236,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check all job results
+        # test / e2e は変更対象外だと skipped になる。changes の失敗で skipped になった場合は先頭の条件で落とす
         run: |
-          if [[ "${{ needs.static-analysis.result }}" != "success" ]] ||
+          ok() { [[ "$1" == success || "$1" == skipped ]]; }
+          if [[ "${{ needs.changes.result }}" != "success" ]] ||
+             [[ "${{ needs.static-analysis.result }}" != "success" ]] ||
              [[ "${{ needs.secret-scan.result }}" != "success" ]] ||
-             [[ "${{ needs.test.result }}" != "success" ]] ||
-             [[ "${{ needs.e2e.result }}" != "success" ]]; then
+             ! ok "${{ needs.test.result }}" ||
+             ! ok "${{ needs.e2e.result }}"; then
             echo "One or more CI jobs failed"
             exit 1
           fi
