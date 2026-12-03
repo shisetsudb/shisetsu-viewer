@@ -20,8 +20,8 @@
     "@vitejs/plugin-react": "6.3.0",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
-    "msw": "3.0.7",
-    "vite": "8.3.8",
+    "msw": "3.0.8",
+    "vite": "8.4.0",
     "vitest": "5.1.2",
     "vitest-browser-react": "2.3.0",
     "wrangler": "4.166.0"
