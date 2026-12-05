@@ -1,7 +1,7 @@
 {
   "name": "shisetsu-viewer",
   "version": "1.0.0",
-  "private": false,
+  "private": true,
   "description": "Shisetsu Viewer",
   "type": "module",
   "repository": {
