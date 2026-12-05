@@ -16,7 +16,8 @@
     "deploy": "wrangler deploy",
     "deploy:ci": "sh scripts/deployCi.sh",
     "migrate:local": "wrangler d1 migrations apply shisetsu-db --local",
-    "migrate:remote": "wrangler d1 migrations apply shisetsu-db --remote"
+    "migrate:remote": "wrangler d1 migrations apply shisetsu-db --remote",
+    "test:formal": "sh formal/check.sh"
   },
   "dependencies": {
     "@shisetsu-viewer/shared": "0.0.1",
