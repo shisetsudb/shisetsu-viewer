@@ -96,7 +96,7 @@ function parseLimit(url: URL): number | undefined {
   const raw = url.searchParams.get("limit");
   if (!raw) return undefined;
   const n = Number(raw);
-  return Number.isFinite(n) ? n : undefined;
+  return Number.isSafeInteger(n) && n > 0 ? n : undefined;
 }
 
 function testJwks(env: Env): JWTVerifyGetKey | undefined {

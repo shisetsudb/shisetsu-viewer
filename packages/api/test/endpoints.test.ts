@@ -83,6 +83,13 @@ describe("public endpoints", () => {
       .run();
   });
 
+  it.each(["1.5", "-1", "1e400"])("limit=%s は既定の件数で 200 を返す", async (limit) => {
+    const res = await SELF.fetch(`${BASE}/v1/institutions?limit=${limit}&limit-probe=1`);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { items: unknown[] };
+    expect(body.items.length).toBe(INSTITUTIONS.length);
+  });
+
   it("GET /v1/institutions/:id 非 RFC UUID も 200", async () => {
     const res = await SELF.fetch(`${BASE}/v1/institutions/${INSTITUTIONS[2].id}`);
     expect(res.status).toBe(200);
