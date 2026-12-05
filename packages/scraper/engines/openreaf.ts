@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 import { stripTrailingEmptyValue } from "../common/arrayUtils.ts";
 import { toISODateString } from "../common/dateUtils.ts";
@@ -37,27 +37,32 @@ async function extractDay(page: Page): Promise<OpenreafDay> {
   const lines = await Promise.all(
     (await table.locator("tr").all()).map(async (line) => await line.locator("th,td").all())
   );
+  const texts: string[][] = [];
+  for (const [index, cells] of lines.entries()) {
+    const read = index % 2 === 0 ? (cell: Locator) => cell.innerText() : getCellValue;
+    texts.push(await Promise.all(cells.map(read)));
+  }
+  return { date, ...mergeBanks(texts) };
+}
 
-  // 時間区分が多い部屋はテーブルが「ヘッダー行 + データ行」の複数バンクに折り返される
+// 時間区分が多い部屋はテーブルが「ヘッダー行 + データ行」の複数バンクに折り返される
+export function mergeBanks(lines: readonly (readonly string[])[]): {
+  header: string[];
+  row: string[];
+} {
   const header: string[] = [];
   const row: string[] = [];
   for (let i = 0; i < lines.length; i += 2) {
-    const h = stripTrailingEmptyValue(
-      (await Promise.all((lines[i] || []).map((l) => l.innerText()))).map((v) => v.trim())
-    );
-    const r = stripTrailingEmptyValue(
-      (await Promise.all((lines[i + 1] || []).map((l) => getCellValue(l)))).map((v) => v.trim())
-    );
-    header.push(...h);
-    row.push(...r);
+    header.push(...stripTrailingEmptyValue((lines[i] ?? []).map((v) => v.trim())));
+    row.push(...stripTrailingEmptyValue((lines[i + 1] ?? []).map((v) => v.trim())));
   }
-  return { date, header, row };
+  return { header, row };
 }
 
 const NAV_LINK_RE =
   /^(次の一覧|前の一覧|もどる|戻る|メニュー|トップ|ヘルプ|ログイン|申込|色・文字サイズ|文字サイズ)/;
 
-function stripCapacitySuffix(roomLink: string): string {
+export function stripCapacitySuffix(roomLink: string): string {
   return roomLink.replace(/[（(]定員\s*\d+\s*名[）)]$/, "").trim();
 }
 
