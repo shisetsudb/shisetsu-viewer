@@ -2,7 +2,6 @@ import type { InstitutionDetail, ReservationDto } from "@shisetsu-viewer/shared"
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ErrorBoundary } from "../components/utils/ErrorBoundary";
 import { worker } from "../test/mocks/browser";
 import {
   createMockInstitutionDetail,
@@ -360,22 +359,17 @@ describe("Detail Page", () => {
         .toBeInTheDocument();
     });
 
-    it("予約データ取得でエラーが発生した場合、ErrorBoundaryがエラーをキャッチする", async () => {
+    it("予約データの取得に失敗した場合、汎用のエラーメッセージを表示する", async () => {
       const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
       const consoleLogSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
       useMswDetailMock(defaultDetail, [], { reservationError: true });
 
-      const { user } = await renderWithProviders(
-        <ErrorBoundary>
-          <DetailPage />
-        </ErrorBoundary>,
-        {
-          initialEntries: [`/institution/${VALID_UUID}`],
-          route: "/institution/:id",
-          authConfig: { userInfo: { anonymous: false, trial: false } },
-        }
-      );
+      const { user } = await renderWithProviders(<DetailPage />, {
+        initialEntries: [`/institution/${VALID_UUID}`],
+        route: "/institution/:id",
+        authConfig: { userInfo: { anonymous: false, trial: false } },
+      });
 
       await expect
         .element(screen.getByRole("heading", { name: "音楽練習室A" }))
@@ -395,22 +389,17 @@ describe("Detail Page", () => {
       consoleLogSpy.mockRestore();
     });
 
-    it("施設詳細取得でエラーが発生した場合、ErrorBoundaryがエラーをキャッチする", async () => {
+    it("施設詳細の取得がサーバーエラーで失敗した場合、汎用のエラーメッセージを表示する", async () => {
       const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
       const consoleLogSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
       useMswDetailMock(defaultDetail, [], { detailError: true });
 
-      await renderWithProviders(
-        <ErrorBoundary>
-          <DetailPage />
-        </ErrorBoundary>,
-        {
-          initialEntries: [`/institution/${VALID_UUID}`],
-          route: "/institution/:id",
-          authConfig: { userInfo: { anonymous: false, trial: false } },
-        }
-      );
+      await renderWithProviders(<DetailPage />, {
+        initialEntries: [`/institution/${VALID_UUID}`],
+        route: "/institution/:id",
+        authConfig: { userInfo: { anonymous: false, trial: false } },
+      });
 
       await expect
         .element(
@@ -419,6 +408,33 @@ describe("Detail Page", () => {
           )
         )
         .toBeInTheDocument();
+      await expect.element(screen.getByText("施設が見つかりません")).not.toBeInTheDocument();
+
+      consoleSpy.mockRestore();
+      consoleLogSpy.mockRestore();
+    });
+
+    it("存在しない施設の場合、見つからない旨をページ内に表示し、タブを出さない", async () => {
+      const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+      const consoleLogSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+
+      worker.use(
+        http.get(
+          `${BASE}/v1/institutions/:id`,
+          () => new HttpResponse("institution not found", { status: 404 })
+        )
+      );
+
+      await renderWithProviders(<DetailPage />, {
+        initialEntries: [`/institution/${VALID_UUID}`],
+        route: "/institution/:id",
+      });
+
+      await expect
+        .element(screen.getByRole("heading", { name: "施設が見つかりません" }))
+        .toBeInTheDocument();
+      await expect.element(screen.getByRole("tab", { name: "施設情報" })).not.toBeInTheDocument();
+      await expect.element(screen.getByRole("alert")).not.toBeInTheDocument();
 
       consoleSpy.mockRestore();
       consoleLogSpy.mockRestore();
