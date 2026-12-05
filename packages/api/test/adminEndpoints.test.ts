@@ -305,3 +305,152 @@ describe("PUT /v1/admin/holidays / export", () => {
     expect(res.status).toBe(401);
   });
 });
+
+async function reservationCount(): Promise<number> {
+  const row = await env.DB.prepare(`SELECT COUNT(*) AS c FROM reservations`).first<{
+    c: number;
+  }>();
+  return row?.c ?? 0;
+}
+
+const putAdmin = (path: string, rows: unknown[]) =>
+  SELF.fetch(`${BASE}/v1/admin/${path}`, {
+    method: "PUT",
+    headers: adminHeaders(),
+    body: JSON.stringify({ rows }),
+  });
+
+describe("admin PUT の行の検証", () => {
+  const building = {
+    id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    prefecture: "PREFECTURE_TOKYO",
+    municipality: "MUNICIPALITY_KITA",
+    name: "検証の会館",
+    kana: "けんしょうのかいかん",
+    system_name: "kenshou-kaikan",
+    address: "",
+    reservation_system: "tokyo-kita",
+  };
+  const institution = {
+    id: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+    building_id: building.id,
+    institution: "練習室",
+    institution_kana: "れんしゅうしつ",
+    institution_system_name: "kenshou-renshuushitsu",
+    capacity: 20,
+    area: 35.5,
+    institution_size: "INSTITUTION_SIZE_SMALL",
+    fee_divisions: ["FEE_DIVISION_MORNING"],
+    weekday_usage_fee: [{ division: "FEE_DIVISION_MORNING", fee: 1000 }],
+    holiday_usage_fee: [{ division: "FEE_DIVISION_MORNING", fee: 1200 }],
+    is_available_strings: "AVAILABILITY_DIVISION_AVAILABLE",
+    is_available_woodwind: "AVAILABILITY_DIVISION_AVAILABLE",
+    is_available_brass: "AVAILABILITY_DIVISION_UNAVAILABLE",
+    is_available_percussion: "AVAILABILITY_DIVISION_UNKNOWN",
+    is_equipped_music_stand: "EQUIPMENT_DIVISION_EQUIPPED",
+    is_equipped_piano: "EQUIPMENT_DIVISION_UNEQUIPPED",
+    website_url: "",
+    layout_image_url: "",
+    lottery_period: "",
+    note: "",
+    division_labels: { RESERVATION_DIVISION_MORNING: "9:00-12:00" },
+  };
+
+  it("予約の date が YYYY-MM-DD でない行があれば、行番号と欄を 400 で返し、どの行も書かない", async () => {
+    const rows = sampleRows(3);
+    rows[1] = { ...rows[1]!, date: "2026/08/02" };
+    const res = await putReservations(adminHeaders(), rows);
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: "invalid row 1: date" });
+    expect(await reservationCount()).toBe(0);
+    expect(await scrapeRunSystems()).toEqual([]);
+  });
+
+  it("予約の区分やステータスが shared の enum に無ければ 400", async () => {
+    for (const reservation of [
+      { RESERVATION_DIVISION_NOON: "RESERVATION_STATUS_VACANT" },
+      { RESERVATION_DIVISION_MORNING: "VACANT" },
+      "RESERVATION_STATUS_VACANT",
+    ]) {
+      const res = await putReservations(adminHeaders(), [{ ...sampleRows(1)[0], reservation }]);
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ error: "invalid row 0: reservation" });
+    }
+  });
+
+  it("予約の institution_id が ID の形でなければ 400", async () => {
+    const res = await putReservations(adminHeaders(), [
+      { ...sampleRows(1)[0], institution_id: "not-an-id" },
+    ]);
+    expect(await res.json()).toEqual({ error: "invalid row 0: institution_id" });
+  });
+
+  it("オブジェクトでない行は 400", async () => {
+    const res = await putReservations(adminHeaders(), [...sampleRows(1), null]);
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: "invalid row 1: not an object" });
+  });
+
+  it("施設の enum 欄が shared の値に無ければ、その欄名を 400 で返す", async () => {
+    for (const [field, value] of [
+      ["institution_size", "INSTITUTION_SIZE_HUGE"],
+      ["is_available_brass", "EQUIPMENT_DIVISION_EQUIPPED"],
+      ["is_equipped_piano", "AVAILABILITY_DIVISION_AVAILABLE"],
+      ["fee_divisions", ["RESERVATION_DIVISION_MORNING"]],
+      ["weekday_usage_fee", [{ division: "RESERVATION_DIVISION_MORNING", fee: 1000 }]],
+      ["holiday_usage_fee", [{ division: "FEE_DIVISION_MORNING", fee: "1000" }]],
+      ["division_labels", { FEE_DIVISION_MORNING: "9:00-12:00" }],
+    ] as const) {
+      const res = await putAdmin("institutions", [institution, { ...institution, [field]: value }]);
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ error: `invalid row 1: ${field}` });
+    }
+  });
+
+  it("施設の必須の文字列欄が欠けていれば 400", async () => {
+    const { note: _note, ...withoutNote } = institution;
+    const res = await putAdmin("institutions", [withoutNote]);
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: "invalid row 0: note" });
+  });
+
+  it("施設の数値欄と JSON 欄は null や省略でも書き込める", async () => {
+    expect((await putAdmin("buildings", [building])).status).toBe(200);
+    const {
+      fee_divisions: _feeDivisions,
+      weekday_usage_fee: _weekday,
+      holiday_usage_fee: _holiday,
+      division_labels: _divisionLabels,
+      ...withoutJsonColumns
+    } = institution;
+    const res = await putAdmin("institutions", [
+      { ...withoutJsonColumns, capacity: null, area: null },
+    ]);
+    expect(res.status).toBe(200);
+    const row = await env.DB.prepare(
+      `SELECT capacity, fee_divisions, division_labels FROM institutions WHERE id = ?`
+    )
+      .bind(institution.id)
+      .first();
+    expect(row).toEqual({ capacity: null, fee_divisions: "[]", division_labels: "{}" });
+  });
+
+  it("建物の reservation_system は registry のキーか null だけを受け付ける", async () => {
+    const unknown = await putAdmin("buildings", [{ ...building, reservation_system: "tokyo-x" }]);
+    expect(unknown.status).toBe(400);
+    expect(await unknown.json()).toEqual({ error: "invalid row 0: reservation_system" });
+    const manual = await putAdmin("buildings", [{ ...building, reservation_system: null }]);
+    expect(manual.status).toBe(200);
+  });
+
+  it("建物の municipality が registry に無ければ 400", async () => {
+    const res = await putAdmin("buildings", [{ ...building, municipality: "MUNICIPALITY_X" }]);
+    expect(await res.json()).toEqual({ error: "invalid row 0: municipality" });
+  });
+
+  it("祝日の date が YYYY-MM-DD でなければ 400", async () => {
+    const res = await putAdmin("holidays", [{ date: "2026-8-13", name: "臨時" }]);
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: "invalid row 0: date" });
+  });
+});

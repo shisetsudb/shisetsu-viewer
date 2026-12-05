@@ -1,0 +1,122 @@
+import {
+  AvailabilityDivision,
+  EquipmentDivision,
+  FeeDivision,
+  InstitutionSize,
+  MUNICIPALITY_KEYS,
+  RESERVATION_SYSTEMS,
+  ReservationDivision,
+  ReservationStatus,
+  type Building,
+  type Holiday,
+  type Institution,
+  type UpsertReservationsRequest,
+  type UsageFeeEntry,
+} from "@shisetsu-viewer/shared";
+
+export const ID_PATTERN = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+type Check = (value: unknown) => boolean;
+type Schema<T> = { readonly [K in keyof T]-?: Check };
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+const isString: Check = (value) => typeof value === "string";
+const isNumber: Check = (value) => typeof value === "number" && Number.isFinite(value);
+const nullable =
+  (check: Check): Check =>
+  (value) =>
+    value === undefined || value === null || check(value);
+const matches =
+  (re: RegExp): Check =>
+  (value) =>
+    typeof value === "string" && re.test(value);
+const oneOf = (values: readonly string[]): Check => {
+  const allowed = new Set<unknown>(values);
+  return (value) => allowed.has(value);
+};
+const arrayOf =
+  (item: Check): Check =>
+  (value) =>
+    Array.isArray(value) && value.every(item);
+const recordOf =
+  (key: Check, item: Check): Check =>
+  (value) =>
+    isObject(value) && Object.entries(value).every(([k, v]) => key(k) && item(v));
+const shape =
+  <T>(schema: Schema<T>): Check =>
+  (value) =>
+    isObject(value) && invalidField(value, schema) === undefined;
+
+function invalidField<T>(row: Record<string, unknown>, schema: Schema<T>): string | undefined {
+  return Object.entries<Check>(schema).find(([key, check]) => !check(row[key]))?.[0];
+}
+
+const id = matches(new RegExp(`^${ID_PATTERN}$`, "i"));
+const date = matches(DATE_RE);
+const reservationDivision = oneOf(Object.values(ReservationDivision));
+const feeDivision = oneOf(Object.values(FeeDivision));
+const availability = oneOf(Object.values(AvailabilityDivision));
+const equipment = oneOf(Object.values(EquipmentDivision));
+const usageFees = arrayOf(shape<UsageFeeEntry>({ division: feeDivision, fee: isNumber }));
+
+export const RESERVATION_ROW: Schema<UpsertReservationsRequest["rows"][number]> = {
+  institution_id: id,
+  date,
+  reservation: recordOf(reservationDivision, oneOf(Object.values(ReservationStatus))),
+};
+
+export const INSTITUTION_ROW: Schema<Institution> = {
+  id,
+  building_id: id,
+  institution: isString,
+  institution_kana: isString,
+  institution_system_name: isString,
+  capacity: nullable(isNumber),
+  area: nullable(isNumber),
+  institution_size: oneOf(Object.values(InstitutionSize)),
+  // 欠けた JSON 列は upsert が既定値で埋めるので、省略は不正にしない
+  fee_divisions: nullable(arrayOf(feeDivision)),
+  weekday_usage_fee: nullable(usageFees),
+  holiday_usage_fee: nullable(usageFees),
+  is_available_strings: availability,
+  is_available_woodwind: availability,
+  is_available_brass: availability,
+  is_available_percussion: availability,
+  is_equipped_music_stand: equipment,
+  is_equipped_piano: equipment,
+  website_url: isString,
+  layout_image_url: isString,
+  lottery_period: isString,
+  note: isString,
+  division_labels: nullable(recordOf(reservationDivision, isString)),
+};
+
+export const BUILDING_ROW: Schema<Building> = {
+  id,
+  prefecture: isString,
+  municipality: oneOf(MUNICIPALITY_KEYS),
+  name: isString,
+  kana: isString,
+  system_name: isString,
+  address: isString,
+  reservation_system: nullable(oneOf(Object.keys(RESERVATION_SYSTEMS))),
+};
+
+export const HOLIDAY_ROW: Schema<Holiday> = {
+  date,
+  name: isString,
+};
+
+export function parseRows<T>(
+  rows: readonly unknown[],
+  schema: Schema<T>
+): { rows: T[] } | { error: string } {
+  for (const [index, row] of rows.entries()) {
+    if (!isObject(row)) return { error: `invalid row ${index}: not an object` };
+    const field = invalidField(row, schema);
+    if (field !== undefined) return { error: `invalid row ${index}: ${field}` };
+  }
+  return { rows: rows as T[] };
+}

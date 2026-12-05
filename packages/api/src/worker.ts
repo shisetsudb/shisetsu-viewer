@@ -1,8 +1,6 @@
 import {
   getPrimaryReservationSystem,
   getReservationSystem,
-  type Building,
-  type Institution,
   type UpsertReservationsRequest,
 } from "@shisetsu-viewer/shared";
 import { createLocalJWKSet, type JWTVerifyGetKey } from "jose";
@@ -29,6 +27,15 @@ import {
   upsertInstitutions,
   upsertReservations,
 } from "./db/upsert.ts";
+import {
+  BUILDING_ROW,
+  DATE_RE,
+  HOLIDAY_ROW,
+  ID_PATTERN,
+  INSTITUTION_ROW,
+  RESERVATION_ROW,
+  parseRows,
+} from "./validation.ts";
 
 export interface Env {
   DB: D1Database;
@@ -55,14 +62,12 @@ const MAX_HOLIDAY_ROWS = 1_000;
 // 全行変化日への防御。超過分は 202 で受け流し次回 run に委ねる
 const DAILY_WRITE_BUDGET = 80_000;
 
-const ID_PATTERN = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 const RE_INSTITUTION = new RegExp(`^/v1/institutions/(${ID_PATTERN})$`, "i");
 const RE_BUILDING = new RegExp(`^/v1/buildings/(${ID_PATTERN})$`, "i");
 const RE_INSTITUTION_RESERVATIONS = new RegExp(
   `^/v1/institutions/(${ID_PATTERN})/reservations$`,
   "i"
 );
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const PUBLIC_CACHE = "public, max-age=300";
 // 施設マスタは週〜月単位でしか変わらないので長めに持たせる（upsert 直後の最大 10 分の陳腐化は許容）
 const INSTITUTIONS_CACHE = "public, max-age=600";
@@ -73,6 +78,8 @@ const PRIVATE_CACHE = "private, no-store";
 // detail=true は scraper が施設マスタ upsert 直後に引く。古い id 対応表を掴むと
 // 予約行の解決に失敗する（unmatched facility keys）ので、公開情報でもキャッシュしない
 const NO_STORE_CACHE = "no-store";
+
+type UnparsedRows<T = object> = (Omit<T, "rows"> & { rows?: unknown }) | null;
 
 function json(body: unknown, init?: ResponseInit): Response {
   return Response.json(body, init);
@@ -243,49 +250,55 @@ async function handleHolidays(url: URL, env: Env): Promise<Response> {
 
 async function handleAdminReservations(request: Request, env: Env): Promise<Response> {
   if (!(await authorizeAdmin(request, env, testGithubJwks(env)))) return error(401, "unauthorized");
-  const body = (await request.json().catch(() => null)) as UpsertReservationsRequest | null;
+  const body = (await request.json().catch(() => null)) as UnparsedRows<UpsertReservationsRequest>;
   if (!body || !Array.isArray(body.rows) || !body.runId) return error(400, "invalid body");
   const reservationSystem = body.reservationSystem
     ? getReservationSystem(body.reservationSystem)
     : getPrimaryReservationSystem(body.municipality ?? "");
   if (!reservationSystem) return error(400, "invalid body");
   if (body.rows.length > MAX_RESERVATION_ROWS) return error(400, "too many rows");
+  const parsed = parseRows(body.rows, RESERVATION_ROW);
+  if ("error" in parsed) return error(400, parsed.error);
 
   if ((await todayRowsWritten(env.DB)) > DAILY_WRITE_BUDGET) {
     return json({ received: body.rows.length, rowsWritten: 0, deferred: true }, { status: 202 });
   }
 
-  const { rowsWritten } = await upsertReservations(env.DB, body.rows);
+  const { rowsWritten } = await upsertReservations(env.DB, parsed.rows);
   await recordScrapeRun(env.DB, reservationSystem.key, body.runId, rowsWritten);
   return json({ received: body.rows.length, rowsWritten, deferred: false });
 }
 
 async function handleAdminInstitutions(request: Request, env: Env): Promise<Response> {
   if (!(await authorizeAdmin(request, env, testGithubJwks(env)))) return error(401, "unauthorized");
-  const body = (await request.json().catch(() => null)) as { rows?: Institution[] } | null;
+  const body = (await request.json().catch(() => null)) as UnparsedRows;
   if (!body || !Array.isArray(body.rows)) return error(400, "invalid body");
   if (body.rows.length > MAX_INSTITUTION_ROWS) return error(400, "too many rows");
-  const { rowsWritten } = await upsertInstitutions(env.DB, body.rows);
+  const parsed = parseRows(body.rows, INSTITUTION_ROW);
+  if ("error" in parsed) return error(400, parsed.error);
+  const { rowsWritten } = await upsertInstitutions(env.DB, parsed.rows);
   return json({ received: body.rows.length, rowsWritten, deferred: false });
 }
 
 async function handleAdminBuildings(request: Request, env: Env): Promise<Response> {
   if (!(await authorizeAdmin(request, env, testGithubJwks(env)))) return error(401, "unauthorized");
-  const body = (await request.json().catch(() => null)) as { rows?: Building[] } | null;
+  const body = (await request.json().catch(() => null)) as UnparsedRows;
   if (!body || !Array.isArray(body.rows)) return error(400, "invalid body");
   if (body.rows.length > MAX_BUILDING_ROWS) return error(400, "too many rows");
-  const { rowsWritten } = await upsertBuildings(env.DB, body.rows);
+  const parsed = parseRows(body.rows, BUILDING_ROW);
+  if ("error" in parsed) return error(400, parsed.error);
+  const { rowsWritten } = await upsertBuildings(env.DB, parsed.rows);
   return json({ received: body.rows.length, rowsWritten, deferred: false });
 }
 
 async function handleAdminHolidays(request: Request, env: Env): Promise<Response> {
   if (!(await authorizeAdmin(request, env, testGithubJwks(env)))) return error(401, "unauthorized");
-  const body = (await request.json().catch(() => null)) as {
-    rows?: { date: string; name: string }[];
-  } | null;
+  const body = (await request.json().catch(() => null)) as UnparsedRows;
   if (!body || !Array.isArray(body.rows)) return error(400, "invalid body");
   if (body.rows.length > MAX_HOLIDAY_ROWS) return error(400, "too many rows");
-  const { rowsWritten } = await upsertHolidays(env.DB, body.rows);
+  const parsed = parseRows(body.rows, HOLIDAY_ROW);
+  if ("error" in parsed) return error(400, parsed.error);
+  const { rowsWritten } = await upsertHolidays(env.DB, parsed.rows);
   return json({ received: body.rows.length, rowsWritten, deferred: false });
 }
 
