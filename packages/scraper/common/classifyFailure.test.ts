@@ -2,12 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { classifyFailure } from "./classifyFailure.ts";
-import {
-  MaintenanceWindowError,
-  PartialExtractionError,
-  ScrapeStructureError,
-  TargetNotFoundError,
-} from "./errors.ts";
+import { MaintenanceWindowError, ScrapeStructureError, TargetNotFoundError } from "./errors.ts";
 
 test("validate 失敗は step だけで structural", () => {
   assert.equal(classifyFailure("validate", new Error("x")), "structural");
@@ -59,16 +54,6 @@ test("要素が見つからない locator タイムアウトは structural", () 
   assert.equal(classifyFailure("extract", new Error(message)), "structural");
 });
 
-test("期待日数比チェック未満は structural", () => {
-  assert.equal(
-    classifyFailure(
-      "validate",
-      new Error("partial extraction for 施設A: covered 5/30 expected days (17%, threshold 50%)")
-    ),
-    "structural"
-  );
-});
-
 test("認識できないエラーは unknown", () => {
   assert.equal(classifyFailure("prepare", new Error("something weird happened")), "unknown");
 });
@@ -86,7 +71,6 @@ test("型付きエラーは文言に依存せず instanceof で分類される",
     classifyFailure("prepare", new MaintenanceWindowError("locator.click failed somehow")),
     "transient"
   );
-  assert.equal(classifyFailure("prepare", new PartialExtractionError("...")), "structural");
   assert.equal(classifyFailure("prepare", new ScrapeStructureError("...")), "structural");
   assert.equal(classifyFailure("prepare", new TargetNotFoundError("Room not found")), "structural");
 });

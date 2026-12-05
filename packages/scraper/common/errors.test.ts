@@ -1,18 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import {
-  MaintenanceWindowError,
-  PartialExtractionError,
-  ScrapeStructureError,
-  TargetNotFoundError,
-} from "./errors.ts";
+import { MaintenanceWindowError, ScrapeStructureError, TargetNotFoundError } from "./errors.ts";
 
 test("各エラーは Error のサブクラスで instanceof が効く", () => {
   const errors = [
     new MaintenanceWindowError("m"),
     new TargetNotFoundError("t"),
-    new PartialExtractionError("p"),
     new ScrapeStructureError("s"),
   ];
   for (const e of errors) {
@@ -25,7 +19,6 @@ test("各エラーは Error のサブクラスで instanceof が効く", () => {
 test("name プロパティがクラス名と一致する（分類・ログで使う）", () => {
   assert.equal(new MaintenanceWindowError("m").name, "MaintenanceWindowError");
   assert.equal(new TargetNotFoundError("t").name, "TargetNotFoundError");
-  assert.equal(new PartialExtractionError("p").name, "PartialExtractionError");
   assert.equal(new ScrapeStructureError("s").name, "ScrapeStructureError");
 });
 

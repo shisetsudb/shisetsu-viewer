@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { daysForHorizon, pagesForHorizon } from "./horizon.ts";
+import { pagesForHorizon } from "./horizon.ts";
 const NOW = new Date(2026, 6, 5);
 
 test("day: 明日から5ヶ月先の月末まで（kita/chuo/ota/edogawa 相当）", () => {
@@ -37,15 +37,4 @@ test("month: 開始オフセットが翌月へまたぐ場合も月数を正し�
     pagesForHorizon({ startOffsetDays: 1, monthsAhead: 3, unit: "month" }, endOfJuly),
     4
   );
-});
-
-test("daysForHorizon: unit に依らず暦日数を返す（day 版 pagesForHorizon と一致）", () => {
-  const spec = { startOffsetDays: 1, monthsAhead: 5, unit: "day" } as const;
-  assert.equal(daysForHorizon(spec, NOW), 179);
-  assert.equal(daysForHorizon(spec, NOW), pagesForHorizon(spec, NOW));
-});
-
-test("daysForHorizon: twoWeeks でも暦日数（ページ数ではない）を返す", () => {
-  const spec = { startOffsetDays: 1, monthsAhead: 5, unit: "twoWeeks" } as const;
-  assert.equal(daysForHorizon(spec, NOW), 179);
 });

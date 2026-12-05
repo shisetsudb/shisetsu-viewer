@@ -37,7 +37,6 @@ export async function runScrapeTarget<T, E extends { length: number }>(
   const title = scrapeTestTitle(def, target);
   const pageCount =
     typeof def.horizon === "function" ? def.horizon(target) : pagesForHorizon(def.horizon);
-  const expectedDateCount = def.expectedDateCount?.(target, pageCount);
   const expectedRooms = def.expectedRooms?.(target);
   const maintenanceWindowJst = getReservationSystem(def.municipality)?.maintenanceWindowJst;
 
@@ -59,7 +58,6 @@ export async function runScrapeTarget<T, E extends { length: number }>(
         await writeTestResult(def.municipality, file.fileName, file.facilityName, file.data);
       }
     },
-    ...(expectedDateCount !== undefined && { expectedDateCount }),
     ...(expectedRooms !== undefined && { expectedRooms }),
     maxPages: pageCount,
     ...(maintenanceWindowJst !== undefined && { maintenanceWindowJst }),

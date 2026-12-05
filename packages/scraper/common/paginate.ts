@@ -1,7 +1,7 @@
 /**
  * collectPaginated がページ送りを途中で打ち切った、またはページの一部を飛ばしたときの記録。
  * 打ち切り自体は resilience（部分結果を保存）として許容するが、
- * 「なぜ打ち切ったか」を可観測にして partial-extraction 検出や修復に役立てる。
+ * 「なぜ打ち切ったか」を可観測にして修復に役立てる。
  */
 export interface PaginationTruncation {
   readonly label: string;
@@ -52,7 +52,7 @@ export interface PaginateOptions<Item> {
 /**
  * 全スクレイパー共通のページ送りループ。
  * 「抽出 → 次ページ遷移」を maxPages 回繰り返し、途中の失敗は
- * 警告を出してそこまでの結果を返す（部分結果は partial extraction 検出で拾う）。
+ * 警告を出してそこまでの結果を返す（打ち切りは記録に残す）。
  */
 export async function collectPaginated<Item>(opts: PaginateOptions<Item>): Promise<Item[]> {
   const label = opts.label ?? "paginate";
