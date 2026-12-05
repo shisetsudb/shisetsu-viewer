@@ -2,6 +2,7 @@ import type { Page } from "@playwright/test";
 
 import { toISODateString } from "../common/dateUtils.ts";
 import { defineScraper } from "../common/defineScraper.ts";
+import { ScrapeStructureError } from "../common/errors.ts";
 import { collectPaginated } from "../common/paginate.ts";
 import { getCellValue } from "../common/playwrightUtils.ts";
 import { type RawSlot, rawSlotsToOutput } from "../common/reservation.ts";
@@ -128,32 +129,24 @@ export const scraper = defineScraper({
     await page.locator("#rsvaki3").waitFor();
 
     // 部屋は「次の施設」で順にしか辿れないため、先に対象の位置を数えてから辿り直す
-    const targetIndices: number[] = [];
-    let roomCount = 1;
-
-    const firstCaption = await page.locator("#rsvaki3 caption").innerText();
-    const firstName = toRoomName(firstCaption, facilityName);
-    if (roomNames.includes(firstName)) {
-      targetIndices.push(0);
-    }
-
-    while (true) {
+    const readRoomName = async () =>
+      toRoomName(await page.locator("#rsvaki3 caption").innerText(), facilityName);
+    const names = [await readRoomName()];
+    const missingRooms = () => roomNames.filter((name) => !names.includes(name));
+    while (missingRooms().length > 0) {
       const nextFacility = page.getByRole("button", { name: "次の施設" });
       if ((await nextFacility.count()) === 0) break;
-      try {
-        await nextFacility.click();
-        await page.locator("#rsvaki3").waitFor();
-        const caption = await page.locator("#rsvaki3 caption").innerText();
-        const name = toRoomName(caption, facilityName);
-        if (roomNames.includes(name)) {
-          targetIndices.push(roomCount);
-        }
-        roomCount++;
-      } catch {
-        console.warn(`Failed to count rooms at room ${roomCount}.`);
-        break;
-      }
+      await nextFacility.click();
+      await page.locator("#rsvaki3").waitFor();
+      names.push(await readRoomName());
     }
+    const missing = missingRooms();
+    if (missing.length > 0) {
+      throw new ScrapeStructureError(
+        `${facilityName}: 部屋が見つかりません: ${missing.join(", ")}`
+      );
+    }
+    const targetIndices = names.flatMap((name, index) => (roomNames.includes(name) ? [index] : []));
     await page.getByRole("button", { name: "もどる" }).nth(0).click();
     await page.getByRole("button", { name: "検索開始" }).click();
 

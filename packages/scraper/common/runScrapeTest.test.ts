@@ -6,7 +6,7 @@ import { test } from "node:test";
 
 import type { Page } from "@playwright/test";
 
-import { collectPaginated } from "./paginate.ts";
+import { collectPaginated, recordSkip } from "./paginate.ts";
 import { runScrapeTest } from "./runScrapeTest.ts";
 import type { TransformOutput } from "./types.ts";
 
@@ -261,6 +261,40 @@ test("成功してもページ送りを打ち切っていれば _truncations に
   await assert.rejects(() =>
     fs.access(path.join(baseDir, "tokyo-test", "_failures", "施設C.json"))
   );
+});
+
+test("ページの一部を飛ばしただけでも _truncations に記録を書く", async () => {
+  const baseDir = await fs.mkdtemp(path.join(os.tmpdir(), "runscrape-"));
+  const closed = { count: 0 };
+  await runScrapeTest({
+    municipality: "tokyo-test",
+    facility: "施設H",
+    context: {},
+    sourceRef: "tokyo-test/index.ts",
+    page: fakePage(closed),
+    baseDir,
+    maxPages: 3,
+    prepare: async () => fakePage(closed),
+    extract: () =>
+      collectPaginated<number>({
+        label: "施設H",
+        maxPages: 3,
+        extractPage: async (i) => {
+          if (i === 0) recordSkip("施設H", 1, "バッチ 1 を飛ばした");
+          return [i];
+        },
+        goNext: async () => true,
+      }),
+    transform: async () => validOutput,
+    persist: async () => {},
+  });
+
+  const record = JSON.parse(
+    await fs.readFile(path.join(baseDir, "tokyo-test", "_truncations", "施設H.json"), "utf8")
+  );
+  assert.deepEqual(record.truncations, [
+    { label: "施設H", page: 1, phase: "skip", message: "バッチ 1 を飛ばした" },
+  ]);
 });
 
 test("打ち切りなく成功したら古い _truncations の記録を消す", async () => {
