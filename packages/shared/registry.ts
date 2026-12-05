@@ -1036,16 +1036,6 @@ export function getMunicipalityBySlug(slug: string): MunicipalityConfig | undefi
   return Object.values(MUNICIPALITIES).find((m) => m.slug === slug);
 }
 
-export function getMunicipalityKeyBySlug(slug: string): MunicipalityKey | undefined {
-  return MUNICIPALITY_KEYS.find((k) => MUNICIPALITIES[k].slug === slug);
-}
-
-export function getReservationTargets(): string[] {
-  return Object.values(MUNICIPALITIES)
-    .filter((m) => !m.reservationExcluded)
-    .map((m) => `${m.prefecture}-${m.slug}`);
-}
-
 export function getAllMunicipalityTargets(): string[] {
   return Object.values(MUNICIPALITIES).map((m) => `${m.prefecture}-${m.slug}`);
 }
@@ -1077,9 +1067,4 @@ export function getReservationLabels(
 
 export function getMunicipalityKeyByScraperTarget(target: string): MunicipalityKey | undefined {
   return getReservationSystem(target)?.municipality;
-}
-
-export function getMunicipalityByScraperTarget(target: string): MunicipalityConfig | undefined {
-  const key = getMunicipalityKeyByScraperTarget(target);
-  return key ? MUNICIPALITIES[key] : undefined;
 }

@@ -6,19 +6,8 @@ export const BREAKPOINTS = {
   xl: 1920,
 };
 
-export const CONTAINER_WIDTH = BREAKPOINTS.lg;
-
 export const WIDTHS = {
   small: 128,
   medium: 256,
   large: 512,
 };
-
-export const FONT_SIZE = {
-  small: "0.75rem",
-  medium: "0.9375rem",
-  large: "1.125rem",
-};
-
-export const HEADER_HEIGHT = 72;
-export const SEARCH_TABLE_HEIGHT = `calc(100dvh - ${HEADER_HEIGHT + 240}px)`;

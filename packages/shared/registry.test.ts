@@ -5,60 +5,16 @@ import {
   MUNICIPALITIES,
   MUNICIPALITY_KEYS,
   RESERVATION_SYSTEMS,
-  getMunicipalityByScraperTarget,
   getMunicipalityBySlug,
   getMunicipalityKeyByScraperTarget,
-  getMunicipalityKeyBySlug,
   getPrimaryReservationSystem,
   getReservationLabels,
-  getReservationTargets,
   getReservationSystem,
   getScraperTargets,
   type ReservationSystemConfig,
 } from "./registry.ts";
 
 describe("registry", () => {
-  describe("getReservationTargets", () => {
-    it("returns only municipalities with reservationExcluded=false in prefecture-slug format", () => {
-      const targets = getReservationTargets();
-
-      const expected = [
-        "kanagawa-kawasaki",
-        "tokyo-adachi",
-        "tokyo-katsushika",
-        "tokyo-arakawa",
-        "tokyo-bunkyo",
-        "tokyo-chuo",
-        "tokyo-edogawa",
-        "tokyo-kita",
-        "tokyo-koutou",
-        "tokyo-meguro",
-        "tokyo-minato",
-        "tokyo-ota",
-        "tokyo-setagaya",
-        "tokyo-shinagawa",
-        "tokyo-shinjuku",
-        "tokyo-sumida",
-        "tokyo-taito",
-        "tokyo-toshima",
-      ];
-
-      assert.deepEqual([...targets].sort(), [...expected].sort());
-    });
-
-    it("excludes municipalities with reservationExcluded=true", () => {
-      const targets = getReservationTargets();
-      const excludedSlugs: string[] = ["suginami", "nakano"];
-
-      for (const slug of excludedSlugs) {
-        assert.equal(
-          targets.some((t) => t.includes(slug)),
-          false
-        );
-      }
-    });
-  });
-
   describe("getMunicipalityBySlug", () => {
     it("returns the config for a known slug", () => {
       const result = getMunicipalityBySlug("arakawa");
@@ -71,20 +27,12 @@ describe("registry", () => {
     });
   });
 
-  describe("getMunicipalityKeyBySlug", () => {
-    it("returns the key for a known slug", () => {
-      assert.equal(getMunicipalityKeyBySlug("kawasaki"), "MUNICIPALITY_KAWASAKI");
-    });
-
-    it("returns undefined for unknown slug", () => {
-      assert.equal(getMunicipalityKeyBySlug("unknown"), undefined);
-    });
-  });
-
   describe("getScraperTargets", () => {
     it("自治体単位の target をすべて含む", () => {
       const scraperTargets = getScraperTargets();
-      for (const target of getReservationTargets()) {
+      for (const { prefecture, slug, reservationExcluded } of Object.values(MUNICIPALITIES)) {
+        if (reservationExcluded) continue;
+        const target = `${prefecture}-${slug}`;
         assert.ok(scraperTargets.includes(target), `${target} が含まれていません`);
       }
     });
@@ -102,22 +50,6 @@ describe("registry", () => {
     });
   });
 
-  describe("getMunicipalityByScraperTarget", () => {
-    it("自治体そのものの target を解決する", () => {
-      const result = getMunicipalityByScraperTarget("tokyo-kita");
-      assert.ok(result);
-      assert.equal(result.label, "北区");
-    });
-
-    it("未知の target には undefined を返す", () => {
-      assert.equal(getMunicipalityByScraperTarget("tokyo-unknown"), undefined);
-    });
-
-    it("自治体名の前方一致では解決しない", () => {
-      assert.equal(getMunicipalityByScraperTarget("tokyo-kit"), undefined);
-    });
-  });
-
   describe("getMunicipalityKeyByScraperTarget", () => {
     it("自治体そのものの target からキーを返す", () => {
       assert.equal(getMunicipalityKeyByScraperTarget("tokyo-kita"), "MUNICIPALITY_KITA");
@@ -129,6 +61,10 @@ describe("registry", () => {
 
     it("未知の target には undefined を返す", () => {
       assert.equal(getMunicipalityKeyByScraperTarget("tokyo-unknown"), undefined);
+    });
+
+    it("自治体名の前方一致では解決しない", () => {
+      assert.equal(getMunicipalityKeyByScraperTarget("tokyo-kit"), undefined);
     });
   });
 

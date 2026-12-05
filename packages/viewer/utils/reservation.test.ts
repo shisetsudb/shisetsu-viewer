@@ -7,7 +7,7 @@ import { RESERVATION_MUNICIPALITIES } from "./municipality";
 import {
   findFetchedAt,
   formatReservationMap,
-  getResevationSearchFilterFromUrlParam,
+  getReservationSearchFilterFromUrlParam,
   sortByReservationDivision,
   toReservationSearchParams,
   toReservationSearchQueryParams,
@@ -166,25 +166,25 @@ describe("formatReservationMap", () => {
   });
 });
 
-describe("getResevationSearchFilterFromUrlParam", () => {
+describe("getReservationSearchFilterFromUrlParam", () => {
   test("returns empty array for null", () => {
-    expect(getResevationSearchFilterFromUrlParam(null)).toEqual([]);
+    expect(getReservationSearchFilterFromUrlParam(null)).toEqual([]);
   });
 
   test("returns empty array for undefined", () => {
-    expect(getResevationSearchFilterFromUrlParam(undefined)).toEqual([]);
+    expect(getReservationSearchFilterFromUrlParam(undefined)).toEqual([]);
   });
 
   test("returns empty array for empty array", () => {
-    expect(getResevationSearchFilterFromUrlParam([])).toEqual([]);
+    expect(getReservationSearchFilterFromUrlParam([])).toEqual([]);
   });
 
   test("returns valid filters from param", () => {
-    expect(getResevationSearchFilterFromUrlParam(["m", "a"])).toEqual(["m", "a"]);
+    expect(getReservationSearchFilterFromUrlParam(["m", "a"])).toEqual(["m", "a"]);
   });
 
   test("returns all valid filters", () => {
-    expect(getResevationSearchFilterFromUrlParam(["m", "a", "e", "h"])).toEqual([
+    expect(getReservationSearchFilterFromUrlParam(["m", "a", "e", "h"])).toEqual([
       "m",
       "a",
       "e",
@@ -193,15 +193,15 @@ describe("getResevationSearchFilterFromUrlParam", () => {
   });
 
   test("filters out invalid values", () => {
-    expect(getResevationSearchFilterFromUrlParam(["invalid"])).toEqual([]);
+    expect(getReservationSearchFilterFromUrlParam(["invalid"])).toEqual([]);
   });
 
   test("filters mixed valid and invalid values", () => {
-    expect(getResevationSearchFilterFromUrlParam(["m", "invalid", "e"])).toEqual(["m", "e"]);
+    expect(getReservationSearchFilterFromUrlParam(["m", "invalid", "e"])).toEqual(["m", "e"]);
   });
 
   test("filters out null values in array", () => {
-    expect(getResevationSearchFilterFromUrlParam(["m", null, "a"])).toEqual(["m", "a"]);
+    expect(getReservationSearchFilterFromUrlParam(["m", null, "a"])).toEqual(["m", "a"]);
   });
 });
 

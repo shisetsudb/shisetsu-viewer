@@ -1,17 +1,6 @@
 import { formatISO, isValid } from "date-fns";
 import { useCallback, useMemo } from "react";
 
-export const NumberParam = {
-  encode: (value: number) => (!!value || value === 0 ? value.toString() : null),
-  decode: (value: string[] | null) =>
-    value?.[0] !== "" && !isNaN(Number(value?.[0])) ? Number(value?.[0]) : null,
-};
-
-export const StringParam = {
-  encode: (value: string) => value ?? null,
-  decode: (value: string[] | null) => value?.[0] ?? null,
-};
-
 export const ArrayParam = {
   encode: (value: string[]) => value ?? null,
   decode: (value: string[] | null) => value ?? null,
