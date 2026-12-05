@@ -33,14 +33,20 @@ export const SupportedMunicipalityMap: Record<string, string> = Object.fromEntri
   SupportedMunicipalities.map((k) => [k, MUNICIPALITIES[k].label])
 );
 
+export const isSupportedMunicipality = (
+  municipality: string
+): municipality is SupportedMunicipality => SupportedMunicipalities.some((k) => k === municipality);
+
 export const RESERVATION_EXCLUDED_MUNICIPALITIES: SupportedMunicipality[] =
-  SupportedMunicipalities.filter(
-    (k) => MUNICIPALITIES[k].reservationExcluded
-  ) as SupportedMunicipality[];
+  SupportedMunicipalities.filter((k) => MUNICIPALITIES[k].reservationExcluded);
 
 export const RESERVATION_MUNICIPALITIES: SupportedMunicipality[] = SupportedMunicipalities.filter(
   (k) => !RESERVATION_EXCLUDED_MUNICIPALITIES.includes(k)
 );
+
+export const isReservationExcluded = (municipality: string): boolean =>
+  isSupportedMunicipality(municipality) &&
+  RESERVATION_EXCLUDED_MUNICIPALITIES.includes(municipality);
 
 export type LabelSource = {
   municipality: string;

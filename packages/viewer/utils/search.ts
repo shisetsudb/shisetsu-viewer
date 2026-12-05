@@ -29,9 +29,9 @@ const MEDIUM = "m";
 const SMALL = "s";
 
 export const INSTITUTION_SIZE_MAP = {
-  [LARGE]: InstitutionSizeMap[InstitutionSizeEnum.LARGE]!,
-  [MEDIUM]: InstitutionSizeMap[InstitutionSizeEnum.MEDIUM]!,
-  [SMALL]: InstitutionSizeMap[InstitutionSizeEnum.SMALL]!,
+  [LARGE]: InstitutionSizeMap[InstitutionSizeEnum.LARGE],
+  [MEDIUM]: InstitutionSizeMap[InstitutionSizeEnum.MEDIUM],
+  [SMALL]: InstitutionSizeMap[InstitutionSizeEnum.SMALL],
 } as const;
 
 const InstitutionSizes = [LARGE, MEDIUM, SMALL] as const;

@@ -1,27 +1,27 @@
-import type { InstitutionsQueryParams, InstitutionSummary } from "@shisetsu-viewer/shared";
+import {
+  MUNICIPALITIES,
+  type InstitutionsQueryParams,
+  type InstitutionSummary,
+} from "@shisetsu-viewer/shared";
 import { useCallback, useDeferredValue, useMemo, type ChangeEvent } from "react";
 import { useLocation, useSearch } from "wouter";
 
 import { fetchInstitutions } from "../api/endpoints";
 import { Checkbox } from "../components/Checkbox";
 import { CheckboxGroup } from "../components/CheckboxGroup";
-import { type Columns, type RowParams } from "../components/DataTable";
+import { INSTITUTION_COLUMNS } from "../components/columns";
+import { type RowParams } from "../components/DataTable";
 import { MultiSelect } from "../components/MultiSelect";
 import { SearchPageLayout, SearchResults } from "../components/SearchPageLayout";
 import { ROUTES } from "../constants/routes";
 import { usePages } from "../hooks/usePages";
 import { ArrayParam, useQueryParams } from "../hooks/useQueryParams";
-import { AvailabilityDivisionMap, EquipmentDivisionMap, InstitutionSizeMap } from "../utils/enums";
+import { toInstitutionQueryParams, toInstitutionSearchParams } from "../utils/institution";
 import {
-  formatInstitutionName,
-  toInstitutionQueryParams,
-  toInstitutionSearchParams,
-} from "../utils/institution";
-import {
+  isSupportedMunicipality,
   SupportedMunicipalities,
   SupportedMunicipalityMap,
   toMunicipalityUrlParam,
-  type SupportedMunicipality,
 } from "../utils/municipality";
 import {
   AVAILABLE_INSTRUMENT_MAP,
@@ -32,68 +32,8 @@ import {
 
 const MUNICIPALITY_OPTIONS = SupportedMunicipalities.map((k) => ({
   value: k,
-  label: SupportedMunicipalityMap[k]!,
+  label: MUNICIPALITIES[k].label,
 }));
-
-export const COLUMNS: Columns<InstitutionSummary> = [
-  {
-    field: "building_and_institution",
-    headerName: "施設名",
-    type: "getter",
-    maxWidth: 400,
-    wrap: true,
-    valueGetter: (params) => formatInstitutionName(params.row),
-  },
-  {
-    field: "institution_size",
-    headerName: "施設サイズ",
-    type: "getter",
-    valueGetter: (params) => InstitutionSizeMap[params.value as string] || "",
-  },
-  {
-    field: "is_available_strings",
-    headerName: "弦楽器",
-    type: "getter",
-    valueGetter: (params) => AvailabilityDivisionMap[params.value as string] || "",
-  },
-  {
-    field: "is_available_woodwind",
-    headerName: "木管楽器",
-    type: "getter",
-    valueGetter: (params) => AvailabilityDivisionMap[params.value as string] || "",
-  },
-  {
-    field: "is_available_brass",
-    headerName: "金管楽器",
-    type: "getter",
-    valueGetter: (params) => AvailabilityDivisionMap[params.value as string] || "",
-  },
-  {
-    field: "is_available_percussion",
-    headerName: "打楽器",
-    type: "getter",
-    valueGetter: (params) => AvailabilityDivisionMap[params.value as string] || "",
-  },
-  {
-    field: "is_equipped_music_stand",
-    headerName: "譜面台",
-    type: "getter",
-    hide: true,
-    valueGetter: (params) => EquipmentDivisionMap[params.value as string] || "",
-  },
-  {
-    field: "is_equipped_piano",
-    headerName: "ピアノ",
-    type: "getter",
-    hide: true,
-    valueGetter: (params) => EquipmentDivisionMap[params.value as string] || "",
-  },
-  {
-    field: "updated_at",
-    headerName: "更新日時",
-    type: "datetime",
-  },
-];
 
 const InstitutionResults = ({
   params,
@@ -113,7 +53,7 @@ const InstitutionResults = ({
 
   return (
     <SearchResults
-      columns={COLUMNS}
+      columns={INSTITUTION_COLUMNS}
       fetchMore={fetchMore}
       hasNextPage={hasNextPage}
       onRowClick={onRowClick}
@@ -169,7 +109,7 @@ const InstitutionPage = () => {
   const handleMunicipalitiesChange = useCallback(
     (next: string[]): void => {
       setQueryParams({
-        m: toMunicipalityUrlParam(next as SupportedMunicipality[], SupportedMunicipalities),
+        m: toMunicipalityUrlParam(next.filter(isSupportedMunicipality), SupportedMunicipalities),
       });
     },
     [setQueryParams]
@@ -210,7 +150,7 @@ const InstitutionPage = () => {
   return (
     <SearchPageLayout
       chips={chips}
-      columns={COLUMNS}
+      columns={INSTITUTION_COLUMNS}
       controls={
         <>
           <MultiSelect

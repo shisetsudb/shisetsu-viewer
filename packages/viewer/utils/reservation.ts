@@ -1,4 +1,9 @@
-import type { ReservationDto, ReservationSearchQueryParams } from "@shisetsu-viewer/shared";
+import type {
+  ReservationDto,
+  ReservationSearchHit,
+  ReservationSearchQueryParams,
+  ScrapeRun,
+} from "@shisetsu-viewer/shared";
 import { addMonths, format, isAfter, isBefore, isSameDay } from "date-fns";
 
 import { ReservationDivision } from "../constants/enums";
@@ -102,6 +107,31 @@ export const getNewlyVacantDivisions = (
   }
   return new Set(divisions);
 };
+
+export const findFetchedAt = (
+  scrapeRuns: ScrapeRun[],
+  reservationSystem: string | null | undefined
+): string | undefined =>
+  reservationSystem
+    ? scrapeRuns.find((r) => r.reservation_system === reservationSystem)?.fetched_at
+    : undefined;
+
+export type ReservationSearchRow = ReservationSearchHit & {
+  id: string;
+  fetched_at: string | undefined;
+  [key: string]: unknown;
+};
+
+export const withFetchedAt = (
+  hits: ReservationSearchHit[],
+  scrapeRuns: ScrapeRun[],
+  reservationSystemOf: (hit: ReservationSearchHit) => string | null
+): ReservationSearchRow[] =>
+  hits.map((hit) => ({
+    id: `${hit.institution.id}_${hit.reservation.date}`,
+    fetched_at: findFetchedAt(scrapeRuns, reservationSystemOf(hit)),
+    ...hit,
+  }));
 
 export const formatReservationMap = (
   source: LabelSource | undefined,

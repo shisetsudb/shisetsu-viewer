@@ -9,7 +9,7 @@ import {
   createMockReservationSearchPage,
 } from "../test/mocks/data";
 import { renderWithProviders, screen } from "../test/utils/test-utils";
-import ReservationPage, { COLUMNS } from "./Reservation";
+import ReservationPage from "./Reservation";
 
 vi.mock("../hooks/useIsMobile", () => ({
   useIsMobile: () => false,
@@ -52,64 +52,6 @@ const captureSearchParams = () => {
 };
 
 const dayButton = (label: RegExp) => screen.getByRole("button", { name: label });
-
-const paramsFor = (hit: ReservationSearchHit) => ({
-  id: "row-1",
-  value: undefined,
-  row: { id: "row-1", ...hit },
-  columns: COLUMNS,
-});
-
-describe("COLUMNS定義", () => {
-  it("building_and_institutionのvalueGetterが空値を詰める", () => {
-    const hit = createMockReservationSearchHit({
-      institution: {
-        id: "test-id",
-        building_id: "test-building-id",
-        municipality: "MUNICIPALITY_KOUTOU",
-        building: "",
-        institution: "",
-        institution_size: "INSTITUTION_SIZE_MEDIUM",
-        reservation_system: "tokyo-koutou",
-      },
-    });
-    const col = COLUMNS.find((c) => c.field === "building_and_institution");
-    expect(col?.valueGetter?.(paramsFor(hit) as never)).toBe("江東区");
-  });
-
-  it("institution_sizeのvalueGetterが不明な値に対して空文字を返す", () => {
-    const hit = createMockReservationSearchHit({
-      institution: {
-        id: "test-id",
-        building_id: "test-building-id",
-        municipality: "MUNICIPALITY_KOUTOU",
-        building: "テスト",
-        institution: "テスト施設",
-        institution_size: "INVALID",
-        reservation_system: "tokyo-koutou",
-      },
-    });
-    const col = COLUMNS.find((c) => c.field === "institution_size");
-    expect(col?.valueGetter?.(paramsFor(hit) as never)).toBe("");
-  });
-
-  it("fetched_atのvalueGetterが取得日時を日本時間の月日と時分で返す", () => {
-    const hit = createMockReservationSearchHit();
-    const col = COLUMNS.find((c) => c.field === "fetched_at");
-    const params = paramsFor(hit);
-    const withFetchedAt = {
-      ...params,
-      row: { ...params.row, fetched_at: "2025-06-15T01:23:45.000Z" },
-    };
-    expect(col?.valueGetter?.(withFetchedAt as never)).toBe("06/15 10:23");
-  });
-
-  it("fetched_atのvalueGetterが取得記録のない地区に対して空文字を返す", () => {
-    const hit = createMockReservationSearchHit();
-    const col = COLUMNS.find((c) => c.field === "fetched_at");
-    expect(col?.valueGetter?.(paramsFor(hit) as never)).toBe("");
-  });
-});
 
 describe("Reservation Page", () => {
   describe("検索フォームの表示", () => {

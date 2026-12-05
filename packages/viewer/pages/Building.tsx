@@ -2,104 +2,30 @@ import {
   getReservationSystem,
   type BuildingDetail,
   type InstitutionSummary,
-  type ReservationSearchHit,
 } from "@shisetsu-viewer/shared";
 import { addMonths, endOfMonth, formatISO } from "date-fns";
-import {
-  Suspense,
-  use,
-  useCallback,
-  useMemo,
-  useState,
-  ViewTransition,
-  type ChangeEvent,
-} from "react";
+import { use, useCallback, useMemo } from "react";
 import { Redirect, useLocation, useParams } from "wouter";
 
 import { fetchBuildingDetail, searchReservations } from "../api/endpoints";
 import { Breadcrumbs } from "../components/Breadcrumbs";
-import { DataTableSkeleton, type Columns, type RowParams } from "../components/DataTable";
+import { BUILDING_RESERVATION_COLUMNS, ROOM_COLUMNS } from "../components/columns";
+import { DataTableSkeleton, type RowParams } from "../components/DataTable";
+import { DetailPageLayout } from "../components/DetailPageLayout";
 import { IconButton } from "../components/IconButton";
 import { OpenInNewIcon } from "../components/icons";
 import { Input } from "../components/Input";
-import { ReservationStatusList } from "../components/ReservationStatusList";
 import { SearchResults } from "../components/SearchPageLayout";
-import { Skeleton } from "../components/Skeleton";
-import { Tab } from "../components/Tab";
-import { TabGroup, TabPanel } from "../components/TabGroup";
 import { ROUTES } from "../constants/routes";
-import { WIDTHS } from "../constants/styles";
-import { useAuth } from "../contexts/Auth";
 import { useCachedPromise } from "../hooks/useCachedPromise";
-import { FETCH_MORE, usePages } from "../hooks/usePages";
+import { usePages } from "../hooks/usePages";
 import { useScrapeRuns } from "../hooks/useScrapeRuns";
-import { formatDate, formatShortDatetime } from "../utils/format";
+import { useToday } from "../hooks/useToday";
 import { isValidUuid } from "../utils/id";
-import {
-  RESERVATION_EXCLUDED_MUNICIPALITIES,
-  SupportedMunicipalityMap,
-  type SupportedMunicipality,
-} from "../utils/municipality";
-import { formatReservationMap, getNewlyVacantDivisions } from "../utils/reservation";
-import { COLUMNS as INSTITUTION_COLUMNS } from "./Institution";
+import { isReservationExcluded, SupportedMunicipalityMap } from "../utils/municipality";
+import { withFetchedAt, type ReservationSearchRow } from "../utils/reservation";
 
 import styles from "./Building.module.css";
-
-type ReservationRow = ReservationSearchHit & {
-  id: string;
-  fetched_at: string | undefined;
-  [key: string]: unknown;
-};
-
-const ROOM_COLUMNS: Columns<InstitutionSummary> = [
-  { field: "institution", headerName: "施設名", type: "string", maxWidth: 400, wrap: true },
-  ...INSTITUTION_COLUMNS.slice(1),
-];
-
-const RESERVATION_COLUMNS: Columns<ReservationRow> = [
-  {
-    field: "date",
-    headerName: "日付",
-    type: "getter",
-    valueGetter: (params) => formatDate(params.row.reservation.date),
-  },
-  {
-    field: "institution",
-    headerName: "施設名",
-    type: "getter",
-    maxWidth: 400,
-    wrap: true,
-    valueGetter: (params) => params.row.institution.institution,
-  },
-  {
-    field: "reservation",
-    headerName: "予約状況",
-    maxWidth: 400,
-    wrap: true,
-    type: "getter",
-    valueGetter: (params) =>
-      formatReservationMap(params.row.institution, params.row.reservation.reservation),
-    renderCell: (params) => (
-      <ReservationStatusList
-        institution={params.row.institution}
-        newlyVacantDivisions={getNewlyVacantDivisions(params.row.reservation)}
-        reservation={params.row.reservation.reservation}
-      />
-    ),
-  },
-  {
-    field: "fetched_at",
-    headerName: "取得日時",
-    type: "getter",
-    valueGetter: (params) => formatShortDatetime(params.row.fetched_at),
-  },
-  {
-    field: "updated_at",
-    headerName: "更新日時",
-    type: "getter",
-    valueGetter: (params) => formatShortDatetime(params.row.reservation.updated_at),
-  },
-];
 
 const Title = ({ building }: { building: Promise<BuildingDetail> }) => {
   const detail = use(building);
@@ -182,8 +108,7 @@ const ReservationTabContent = ({
   building: Promise<BuildingDetail>;
 }) => {
   const detail = use(building);
-  // モジュール読み込み時に確定させると、長寿命タブで日付がずれる。
-  const [today] = useState(() => new Date());
+  const today = useToday();
   const startDate = formatISO(today, { representation: "date" });
   const endDate = formatISO(endOfMonth(addMonths(today, 6)), { representation: "date" });
 
@@ -198,42 +123,30 @@ const ReservationTabContent = ({
   );
   const scrapeRuns = use(scrapeRunsPromise);
 
-  const rows = useMemo<ReservationRow[]>(() => {
-    const fetchedAt = detail.reservation_system
-      ? scrapeRuns.items.find((r) => r.reservation_system === detail.reservation_system)?.fetched_at
-      : undefined;
-    return items.map((hit) => ({
-      id: `${hit.institution.id}_${hit.reservation.date}`,
-      fetched_at: fetchedAt,
-      ...hit,
-    }));
-  }, [items, scrapeRuns, detail.reservation_system]);
+  const rows = useMemo(
+    () => withFetchedAt(items, scrapeRuns.items, () => detail.reservation_system),
+    [items, scrapeRuns, detail.reservation_system]
+  );
 
   const [, setLocation] = useLocation();
   const handleRowClick = useCallback(
-    (params: RowParams<ReservationRow>) =>
+    (params: RowParams<ReservationSearchRow>) =>
       setLocation(ROUTES.detail.replace(":id", params.row.institution.id)),
     [setLocation]
-  );
-
-  const excluded = RESERVATION_EXCLUDED_MUNICIPALITIES.includes(
-    detail.municipality as SupportedMunicipality
   );
 
   return (
     <div className={styles["reservationContainer"]}>
       <SearchResults
-        columns={RESERVATION_COLUMNS}
+        columns={BUILDING_RESERVATION_COLUMNS}
         fetchMore={fetchMore}
         hasNextPage={hasNextPage}
         onRowClick={handleRowClick}
-        rows={excluded ? [] : rows}
+        rows={isReservationExcluded(detail.municipality) ? [] : rows}
       />
     </div>
   );
 };
-
-type TabType = "institution" | "reservation";
 
 const BuildingPage = () => {
   const { id } = useParams();
@@ -244,68 +157,20 @@ const BuildingPage = () => {
 };
 
 const BuildingContent = ({ id }: { id: string }) => {
-  const [tab, setTab] = useState<TabType>("institution");
-  const {
-    userInfo: { anonymous, trial },
-  } = useAuth();
-
-  const handleTabChange = useCallback(
-    (_: ChangeEvent<unknown>, newValue: string) => setTab(newValue as TabType),
-    []
-  );
-
   const building = useCachedPromise(`building:${id}`, () => fetchBuildingDetail(id));
 
   return (
-    <main className={styles["pageBox"]}>
-      <div className={styles["title"]}>
-        <Suspense
-          fallback={
-            <ViewTransition>
-              <Skeleton height={40} width={WIDTHS.large} />
-            </ViewTransition>
-          }
-        >
-          <ViewTransition>
-            <Title building={building} />
-          </ViewTransition>
-        </Suspense>
-      </div>
-      <TabGroup className={styles["tabGroup"] ?? ""} onChange={handleTabChange} value={tab}>
-        <Tab label="施設情報" value="institution" />
-        <Tab disabled={anonymous || trial} label="予約状況" value="reservation" />
-      </TabGroup>
-      <TabPanel className={styles["tabPanel"] ?? ""} currentValue={tab} tabValue="institution">
-        <Suspense
-          fallback={
-            <ViewTransition>
-              <InfoLoading />
-            </ViewTransition>
-          }
-        >
-          <ViewTransition>
-            <InfoTabContent building={building} />
-          </ViewTransition>
-        </Suspense>
-      </TabPanel>
-      <TabPanel className={styles["tabPanel"] ?? ""} currentValue={tab} tabValue="reservation">
-        {!(anonymous || trial) && (
-          <Suspense
-            fallback={
-              <ViewTransition>
-                <div className={styles["reservationContainer"]}>
-                  <DataTableSkeleton columns={RESERVATION_COLUMNS} />
-                </div>
-              </ViewTransition>
-            }
-          >
-            <ViewTransition update={{ [FETCH_MORE]: "none", default: "auto" }}>
-              <ReservationTabContent building={building} id={id} />
-            </ViewTransition>
-          </Suspense>
-        )}
-      </TabPanel>
-    </main>
+    <DetailPageLayout
+      title={<Title building={building} />}
+      info={<InfoTabContent building={building} />}
+      infoFallback={<InfoLoading />}
+      reservation={<ReservationTabContent building={building} id={id} />}
+      reservationFallback={
+        <div className={styles["reservationContainer"]}>
+          <DataTableSkeleton columns={BUILDING_RESERVATION_COLUMNS} />
+        </div>
+      }
+    />
   );
 };
 

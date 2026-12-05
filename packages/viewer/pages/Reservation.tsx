@@ -1,7 +1,7 @@
-import type {
-  Holiday,
-  ReservationSearchHit,
-  ReservationSearchQueryParams,
+import {
+  MUNICIPALITIES,
+  type Holiday,
+  type ReservationSearchQueryParams,
 } from "@shisetsu-viewer/shared";
 import { addMonths, endOfMonth, isSameDay, parseISO } from "date-fns";
 import {
@@ -19,31 +19,30 @@ import { useLocation, useSearch } from "wouter";
 import { searchReservations } from "../api/endpoints";
 import { Checkbox } from "../components/Checkbox";
 import { CheckboxGroup } from "../components/CheckboxGroup";
-import { type Columns, type RowParams } from "../components/DataTable";
+import { RESERVATION_SEARCH_COLUMNS } from "../components/columns";
+import { type RowParams } from "../components/DataTable";
 import { DateRangePicker, type DateRangeValue } from "../components/DateRangePicker";
 import { MultiSelect } from "../components/MultiSelect";
-import { ReservationStatusList } from "../components/ReservationStatusList";
 import { SearchPageLayout, SearchResults } from "../components/SearchPageLayout";
 import { ROUTES } from "../constants/routes";
 import { useHolidays } from "../hooks/useHolidays";
 import { usePages } from "../hooks/usePages";
 import { ArrayParam, DateParam, useQueryParams } from "../hooks/useQueryParams";
 import { useScrapeRuns } from "../hooks/useScrapeRuns";
-import { InstitutionSizeMap } from "../utils/enums";
-import { formatDate, formatShortDatetime } from "../utils/format";
-import { formatInstitutionName } from "../utils/institution";
+import { useToday } from "../hooks/useToday";
+import { formatDate } from "../utils/format";
 import {
+  isSupportedMunicipality,
   SupportedMunicipalityMap,
   toMunicipalityUrlParam,
-  type SupportedMunicipality,
   RESERVATION_MUNICIPALITIES,
 } from "../utils/municipality";
 import {
   RESERVATION_SEARCH_FILTER_MAP,
-  formatReservationMap,
-  getNewlyVacantDivisions,
   toReservationSearchParams,
   toReservationSearchQueryParams,
+  withFetchedAt,
+  type ReservationSearchRow,
 } from "../utils/reservation";
 import {
   AVAILABLE_INSTRUMENT_MAP,
@@ -52,67 +51,10 @@ import {
   toggleArrayParam,
 } from "../utils/search";
 
-type ReservationSearchRow = ReservationSearchHit & {
-  id: string;
-  fetched_at: string | undefined;
-  [key: string]: unknown;
-};
-
 const MUNICIPALITY_OPTIONS = RESERVATION_MUNICIPALITIES.map((k) => ({
   value: k,
-  label: SupportedMunicipalityMap[k]!,
+  label: MUNICIPALITIES[k].label,
 }));
-
-export const COLUMNS: Columns<ReservationSearchRow> = [
-  {
-    field: "building_and_institution",
-    headerName: "施設名",
-    type: "getter",
-    maxWidth: 400,
-    wrap: true,
-    valueGetter: (params) => formatInstitutionName(params.row.institution),
-  },
-  {
-    field: "institution_size",
-    headerName: "施設サイズ",
-    type: "getter",
-    valueGetter: (params) => InstitutionSizeMap[params.row.institution.institution_size] || "",
-  },
-  {
-    field: "date",
-    headerName: "日付",
-    type: "getter",
-    valueGetter: (params) => formatDate(params.row.reservation.date),
-  },
-  {
-    field: "reservation",
-    headerName: "予約状況",
-    maxWidth: 400,
-    wrap: true,
-    type: "getter",
-    valueGetter: (params) =>
-      formatReservationMap(params.row.institution, params.row.reservation.reservation),
-    renderCell: (params) => (
-      <ReservationStatusList
-        institution={params.row.institution}
-        newlyVacantDivisions={getNewlyVacantDivisions(params.row.reservation)}
-        reservation={params.row.reservation.reservation}
-      />
-    ),
-  },
-  {
-    field: "fetched_at",
-    headerName: "取得日時",
-    type: "getter",
-    valueGetter: (params) => formatShortDatetime(params.row.fetched_at),
-  },
-  {
-    field: "updated_at",
-    headerName: "更新日時",
-    type: "getter",
-    valueGetter: (params) => formatShortDatetime(params.row.reservation.updated_at),
-  },
-];
 
 type DateRangePickerProps = Omit<ComponentProps<typeof DateRangePicker>, "holidays">;
 
@@ -144,20 +86,14 @@ const ReservationResults = ({
   );
   const scrapeRuns = use(scrapeRunsPromise);
 
-  const rows = useMemo<ReservationSearchRow[]>(() => {
-    const fetchedAt = new Map(scrapeRuns.items.map((r) => [r.reservation_system, r.fetched_at]));
-    return items.map((hit) => ({
-      id: `${hit.institution.id}_${hit.reservation.date}`,
-      fetched_at: hit.institution.reservation_system
-        ? fetchedAt.get(hit.institution.reservation_system)
-        : undefined,
-      ...hit,
-    }));
-  }, [items, scrapeRuns]);
+  const rows = useMemo(
+    () => withFetchedAt(items, scrapeRuns.items, (hit) => hit.institution.reservation_system),
+    [items, scrapeRuns]
+  );
 
   return (
     <SearchResults
-      columns={COLUMNS}
+      columns={RESERVATION_SEARCH_COLUMNS}
       fetchMore={fetchMore}
       hasNextPage={hasNextPage}
       onRowClick={onRowClick}
@@ -170,9 +106,8 @@ const ReservationPage = () => {
   const [pathname, setLocation] = useLocation();
   const search = useSearch();
 
-  // モジュール読み込み時に確定させると、長寿命タブで日付がずれる。
-  const [minDate] = useState(() => new Date());
-  const [maxDate] = useState(() => endOfMonth(addMonths(new Date(), 6)));
+  const minDate = useToday();
+  const [maxDate] = useState(() => endOfMonth(addMonths(minDate, 6)));
   const holidaysPromise = useHolidays(minDate, maxDate);
 
   const [values, setQueryParams] = useQueryParams(
@@ -232,7 +167,7 @@ const ReservationPage = () => {
   const handleMunicipalitiesChange = useCallback(
     (next: string[]): void => {
       setQueryParams({
-        m: toMunicipalityUrlParam(next as SupportedMunicipality[], RESERVATION_MUNICIPALITIES),
+        m: toMunicipalityUrlParam(next.filter(isSupportedMunicipality), RESERVATION_MUNICIPALITIES),
       });
     },
     [setQueryParams]
@@ -304,7 +239,7 @@ const ReservationPage = () => {
   return (
     <SearchPageLayout
       chips={chips}
-      columns={COLUMNS}
+      columns={RESERVATION_SEARCH_COLUMNS}
       controls={
         <>
           <MultiSelect
