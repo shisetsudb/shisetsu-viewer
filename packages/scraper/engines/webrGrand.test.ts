@@ -107,11 +107,12 @@ test("rooms を指定しなければ、全部屋の行を返す", () => {
   assert.deepEqual(output.map((o) => o.room_name).sort(), ["和室", "音楽室"]);
 });
 
-test("rooms にある部屋が表に無ければ警告する", (t) => {
-  const warn = t.mock.method(console, "warn", () => {});
-  hooks.transform(roomTables(), { facilityName: "館", rooms: ["音楽室", "練習室"] });
-  assert.equal(warn.mock.callCount(), 1);
-  assert.match(String(warn.mock.calls[0]?.arguments[0]), /練習室/);
+test("期待する部屋は target の rooms で、rooms が無い施設は部屋を問わない", () => {
+  assert.deepEqual(hooks.expectedRooms({ facilityName: "館", rooms: ["音楽室", "練習室"] }), [
+    "音楽室",
+    "練習室",
+  ]);
+  assert.deepEqual(hooks.expectedRooms({ facilityName: "館" }), []);
 });
 
 test("定員列が無い見出しでも、日付セルの位置を見出しから取る", () => {

@@ -211,6 +211,7 @@ export const scraper = defineScraper({
   horizon: { startOffsetDays: 1, monthsAhead: 2, unit: "day" },
   facility: (t) => t.facilityName,
   context: (t) => ({ roomNames: t.roomNames }),
+  expectedRooms: (t) => t.roomNames,
 
   async prepare(page, target) {
     await reduceRequests(page);

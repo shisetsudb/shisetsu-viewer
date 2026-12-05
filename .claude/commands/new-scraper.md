@@ -228,6 +228,7 @@ export const scraper = defineScraper({
 
 - `extract` は `collectPaginated({ maxPages: pageCount, extractPage, goNext })` でページ送り
 - `transform` は生データを `RawSlot[]`（roomName / date(ISO) / division(生テキスト) / status(生テキスト)）に平坦化して `rawSlotsToOutput(slots, DIVISION_MAP, STATUS_MAP)` を返す
+- target が部屋名の一覧を持ち、サイトの表から部屋を絞り込むなら `expectedRooms: (t) => t.roomNames` を宣言する。出力に無い部屋が `[scraper-truncation]` Issue に載る（エンジンは宣言済み）
 - 可能なら `discover` フック（施設階層をクロールして `DiscoveredTarget[]` を返す）も実装する。将来の対象一覧の棚卸し（`npm run discover -- <municipality>` で新設施設・閉館を差分検知）に使える
 - JSON 応答の検証は `as` を使わず、`"key" in value` で絞り込む（tsconfig が `noPropertyAccessFromIndexSignature` なので `Record<string, unknown>` へのドットアクセスは型エラーになる）
 - 関数名を `use` で始めない（`useDayToIso` のような名前は oxlint の react-hooks ルールが hook とみなして落ちる）

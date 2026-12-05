@@ -11,7 +11,7 @@ import {
 } from "./paginate.ts";
 import { clearTruncationRecord, writeTruncationRecord } from "./truncationRecord.ts";
 import type { TransformOutput } from "./types.ts";
-import { validateTransformOutput } from "./validation.ts";
+import { findMissingRooms, validateTransformOutput } from "./validation.ts";
 
 /** 季節休館などのノイズで誤検出せず、構造変化で半減以上欠落するケースは拾う下限 */
 const PARTIAL_EXTRACTION_THRESHOLD = 0.5;
@@ -30,6 +30,7 @@ export interface RunScrapeTestOptions<E extends { length: number }> {
   persist: (transformOutput: TransformOutput) => Promise<void>;
   baseDir?: string;
   expectedDateCount?: number;
+  expectedRooms?: readonly string[];
   maxPages?: number;
   /** [開始時, 終了時)（JST の時） */
   maintenanceWindowJst?: readonly [number, number];
@@ -47,6 +48,7 @@ export async function runScrapeTest<E extends { length: number }>(
   let step: FailedStep = "prepare";
   let validationErrors: string[] = [];
   let truncations: PaginationTruncation[] = [];
+  let missingRooms: string[] = [];
   resetPaginationEvents();
   try {
     if (
@@ -88,6 +90,11 @@ export async function runScrapeTest<E extends { length: number }>(
         );
       }
     }
+    // 部屋が無いのは閉室や一時的な非表示でも起きうるので、失敗にせず記録に残す
+    missingRooms = findMissingRooms(transformOutput, opts.expectedRooms ?? []);
+    if (missingRooms.length > 0) {
+      console.warn(`[${label}] Rooms missing from output: ${missingRooms.join(", ")}`);
+    }
     console.timeEnd(label);
 
     step = "persist";
@@ -99,10 +106,11 @@ export async function runScrapeTest<E extends { length: number }>(
       ...(baseDir !== undefined && { baseDir }),
     });
     const target = { municipality, facility, context, ...(baseDir !== undefined && { baseDir }) };
-    if (truncations.length > 0) {
+    if (truncations.length > 0 || missingRooms.length > 0) {
       await writeTruncationRecord({
         ...target,
         truncations,
+        missingRooms,
         ...(opts.maxPages !== undefined && { maxPages: opts.maxPages }),
       });
     } else {

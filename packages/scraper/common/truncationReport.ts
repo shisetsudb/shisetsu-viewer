@@ -33,16 +33,9 @@ const MAX_ROWS = 200;
 
 const esc = (v: string): string => v.replace(/[\\|]/g, "\\$&").replace(/\s+/g, " ").trim();
 
-export function buildTruncationReport(
-  collected: readonly CollectedTruncation[],
-  retriedShards: readonly ShardRef[]
-): string | null {
-  // retry したシャードは全施設を取り直しているので、scrape フェーズの記録は古い
-  const current = collected.filter(
-    (c) => c.phase === "retry" || !retriedShards.some((r) => sameShard(r, c))
-  );
-  const rows = current
-    .flatMap(({ record }) => {
+function truncationSection(records: readonly TruncationRecord[]): string[] {
+  const rows = records
+    .flatMap((record) => {
       const room = typeof record.context["roomName"] === "string" ? record.context["roomName"] : "";
       return record.truncations.map((t) => ({ record, room, t }));
     })
@@ -51,7 +44,7 @@ export function buildTruncationReport(
         a.record.municipality.localeCompare(b.record.municipality) ||
         a.t.label.localeCompare(b.t.label)
     );
-  if (rows.length === 0) return null;
+  if (rows.length === 0) return [];
 
   const lines = [
     "ページ送りを途中で打ち切った（段階 extract / goNext）か、ページの一部を飛ばした（段階 skip）施設です。テストは成功扱いで、取れた部分だけが保存されています。",
@@ -67,5 +60,46 @@ export function buildTruncationReport(
     }),
   ];
   if (rows.length > MAX_ROWS) lines.push("", `_他 ${rows.length - MAX_ROWS} 件は省略_`);
-  return lines.join("\n");
+  return lines;
+}
+
+function missingRoomSection(records: readonly TruncationRecord[]): string[] {
+  const rows = records
+    .flatMap((record) => record.missingRooms.map((room) => ({ record, room })))
+    .sort(
+      (a, b) =>
+        a.record.municipality.localeCompare(b.record.municipality) ||
+        a.record.facility.localeCompare(b.record.facility)
+    );
+  if (rows.length === 0) return [];
+
+  const lines = [
+    "targets に書いた部屋が出力にありません。テストは成功扱いで、ほかの部屋だけが保存されています。部屋名が変わっていないか、サイトから消えていないかを確かめてください。",
+    "",
+    "| 自治体 | 施設 | 部屋 |",
+    "|---|---|---|",
+    ...rows
+      .slice(0, MAX_ROWS)
+      .map(
+        ({ record, room }) =>
+          `| ${esc(record.municipality)} | ${esc(record.facility)} | ${esc(room)} |`
+      ),
+  ];
+  if (rows.length > MAX_ROWS) lines.push("", `_他 ${rows.length - MAX_ROWS} 件は省略_`);
+  return lines;
+}
+
+export function buildTruncationReport(
+  collected: readonly CollectedTruncation[],
+  retriedShards: readonly ShardRef[]
+): string | null {
+  // retry したシャードは全施設を取り直しているので、scrape フェーズの記録は古い
+  const records = collected
+    .filter((c) => c.phase === "retry" || !retriedShards.some((r) => sameShard(r, c)))
+    .map((c) => c.record);
+  const sections = [truncationSection(records), missingRoomSection(records)].filter(
+    (lines) => lines.length > 0
+  );
+  if (sections.length === 0) return null;
+  return sections.map((lines) => lines.join("\n")).join("\n\n");
 }

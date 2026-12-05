@@ -105,6 +105,7 @@ export const scraper = defineScraper({
   horizon: { startOffsetDays: 0, monthsAhead: 13, unit: "calendarWeek" },
   facility: (t) => t.facilityName,
   context: (t) => ({ roomNames: t.roomNames }),
+  expectedRooms: (t) => t.roomNames,
 
   async prepare(page, target) {
     const startDate = new Date();

@@ -185,6 +185,7 @@ export function webrGrandHooks(config: WebrGrandConfig): {
   extract: (page: Page, target: WebrGrandTarget, pageCount: number) => Promise<WebrGrandTable[]>;
   transform: (extracted: WebrGrandTable[], target: WebrGrandTarget) => TransformOutput;
   discover: (page: Page) => Promise<DiscoveredTarget[]>;
+  expectedRooms: (target: WebrGrandTarget) => readonly string[];
 } {
   const divisions = Object.keys(config.divisionMap).filter(Boolean);
 
@@ -249,11 +250,6 @@ export function webrGrandHooks(config: WebrGrandConfig): {
       });
       const { rooms } = target;
       const slots = rooms ? allSlots.filter((s) => rooms.includes(s.roomName)) : allSlots;
-      const seen = new Set(slots.map((s) => s.roomName));
-      const unseen = (rooms ?? []).filter((r) => !seen.has(r));
-      if (allSlots.length > 0 && unseen.length > 0) {
-        console.warn(`Rooms not found in ${target.facilityName}: ${unseen.join(", ")}`);
-      }
       return rawSlotsToOutput(
         keepDatesCoveredByAllDivisions(slots, extracted, divisions),
         config.divisionMap,
@@ -264,6 +260,8 @@ export function webrGrandHooks(config: WebrGrandConfig): {
     discover(page) {
       return discoverWebrGrandTargets(page, config);
     },
+
+    expectedRooms: (target) => target.rooms ?? [],
   };
 }
 
@@ -415,12 +413,14 @@ export function webrGrandSlotHooks(config: WebrGrandSlotConfig): {
   extract: (page: Page, target: WebrGrandTarget, pageCount: number) => Promise<WebrGrandSlotPage[]>;
   transform: (extracted: WebrGrandSlotPage[], target: WebrGrandTarget) => TransformOutput;
   discover: (page: Page) => Promise<DiscoveredTarget[]>;
+  expectedRooms: (target: WebrGrandTarget) => readonly string[];
 } {
-  const { prepare, discover } = webrGrandHooks(config);
+  const { prepare, discover, expectedRooms } = webrGrandHooks(config);
 
   return {
     prepare,
     discover,
+    expectedRooms,
 
     async extract(page, target, pageCount) {
       await showFromToday(page, ALL_DAY);
@@ -447,11 +447,6 @@ export function webrGrandSlotHooks(config: WebrGrandSlotConfig): {
           `Dropped ${dropped.length} room-days without slot detail in ${target.facilityName} ` +
             `(e.g. ${dropped.slice(0, 3).join(", ")}); D1 keeps the previous values for them.`
         );
-      }
-      const seen = new Set(slots.map((s) => s.roomName));
-      const unseen = (target.rooms ?? []).filter((r) => !seen.has(r));
-      if (extracted.length > 0 && unseen.length > 0) {
-        console.warn(`Rooms not found in ${target.facilityName}: ${unseen.join(", ")}`);
       }
       return rawSlotsToOutput(slots, config.divisionMap, config.statusMap);
     },

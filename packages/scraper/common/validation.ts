@@ -2,6 +2,11 @@ import type { TransformOutput } from "./types.ts";
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
+export function findMissingRooms(output: TransformOutput, expected: readonly string[]): string[] {
+  const present = new Set(output.map((item) => item.room_name));
+  return expected.filter((name) => !present.has(name));
+}
+
 export function validateTransformOutput(output: TransformOutput): string[] {
   const errors: string[] = [];
   for (const item of output) {

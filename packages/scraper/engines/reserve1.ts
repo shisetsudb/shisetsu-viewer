@@ -145,6 +145,7 @@ export function reserve1Hooks(config: Reserve1Config): {
   prepare: (page: Page, target: Reserve1Target) => Promise<Page>;
   extract: (page: Page, target: Reserve1Target, pageCount: number) => Promise<RawSlot[]>;
   transform: (extracted: RawSlot[], target: Reserve1Target) => TransformOutput;
+  expectedRooms: (target: Reserve1Target) => readonly string[];
 } {
   return {
     async prepare(page) {
@@ -178,5 +179,7 @@ export function reserve1Hooks(config: Reserve1Config): {
     transform(extracted) {
       return rawSlotsToOutput(extracted, config.divisionMap, config.statusMap);
     },
+
+    expectedRooms: (target) => target.roomNames,
   };
 }

@@ -319,3 +319,53 @@ test("打ち切りなく成功したら古い _truncations の記録を消す", 
 
   await assert.rejects(() => fs.access(stale));
 });
+
+test("expectedRooms の部屋が出力に無ければ保存したうえで _truncations に missingRooms を書く", async () => {
+  const baseDir = await fs.mkdtemp(path.join(os.tmpdir(), "runscrape-"));
+  const closed = { count: 0 };
+  let persisted = false;
+  await runScrapeTest({
+    municipality: "tokyo-test",
+    facility: "施設I",
+    context: {},
+    sourceRef: "tokyo-test/index.ts",
+    page: fakePage(closed),
+    baseDir,
+    expectedRooms: ["ホールA", "練習室B"],
+    prepare: async () => fakePage(closed),
+    extract: async () => [1],
+    transform: async () => validOutput,
+    persist: async () => {
+      persisted = true;
+    },
+  });
+
+  assert.equal(persisted, true);
+  const record = JSON.parse(
+    await fs.readFile(path.join(baseDir, "tokyo-test", "_truncations", "施設I.json"), "utf8")
+  );
+  assert.deepEqual(record.missingRooms, ["練習室B"]);
+  assert.deepEqual(record.truncations, []);
+});
+
+test("expectedRooms の部屋が出力に揃っていれば _truncations を書かない", async () => {
+  const baseDir = await fs.mkdtemp(path.join(os.tmpdir(), "runscrape-"));
+  const closed = { count: 0 };
+  await runScrapeTest({
+    municipality: "tokyo-test",
+    facility: "施設J",
+    context: {},
+    sourceRef: "tokyo-test/index.ts",
+    page: fakePage(closed),
+    baseDir,
+    expectedRooms: ["ホールA"],
+    prepare: async () => fakePage(closed),
+    extract: async () => [1],
+    transform: async () => validOutput,
+    persist: async () => {},
+  });
+
+  await assert.rejects(() =>
+    fs.access(path.join(baseDir, "tokyo-test", "_truncations", "施設J.json"))
+  );
+});

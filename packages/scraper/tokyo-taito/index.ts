@@ -300,6 +300,7 @@ export const scraper = defineScraper({
   horizon: (t) =>
     pagesForHorizon({ startOffsetDays: 1, monthsAhead: t.monthsAhead, unit: "twoWeeks" }),
   facility: (t) => t.facilityName,
+  expectedRooms: (t) => t.rooms,
 
   async prepare(page, target) {
     await page.goto(BASE_URL);
