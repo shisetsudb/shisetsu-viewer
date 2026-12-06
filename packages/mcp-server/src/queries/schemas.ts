@@ -1,4 +1,10 @@
-import { MUNICIPALITIES, RESERVATION_SYSTEMS } from "@shisetsu-viewer/shared";
+import {
+  DATE_RE,
+  ID_RE,
+  InstitutionSize,
+  MUNICIPALITIES,
+  RESERVATION_SYSTEMS,
+} from "@shisetsu-viewer/shared";
 import { z } from "zod";
 
 export const MUNICIPALITY_HELP = Object.values(MUNICIPALITIES)
@@ -9,15 +15,20 @@ const RESERVATION_SYSTEM_HELP = Object.values(RESERVATION_SYSTEMS)
   .map((system) => `${system.key} (${system.label})`)
   .join(", ");
 
-export const INSTITUTION_SIZE_HELP =
-  "INSTITUTION_SIZE_LARGE (100人以上), INSTITUTION_SIZE_MEDIUM (50〜99人), INSTITUTION_SIZE_SMALL (50人未満)";
+const INSTITUTION_SIZE_LABELS = {
+  [InstitutionSize.LARGE]: "100人以上",
+  [InstitutionSize.MEDIUM]: "50〜99人",
+  [InstitutionSize.SMALL]: "50人未満",
+};
+
+export const INSTITUTION_SIZE_HELP = Object.entries(INSTITUTION_SIZE_LABELS)
+  .map(([size, label]) => `${size} (${label})`)
+  .join(", ");
 
 // z.string().uuid() は使わない。施設 ID に RFC 4122 非準拠の UUID が含まれ、厳格検証で弾かれる。
-const ID_PATTERN = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+export const institutionIdSchema = z.string().regex(ID_RE);
 
-export const institutionIdSchema = z.string().regex(ID_PATTERN);
-
-export const dateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+export const dateSchema = z.string().regex(DATE_RE);
 
 export const municipalitySchema = z
   .array(z.string())
@@ -26,7 +37,7 @@ export const municipalitySchema = z
 
 export const buildingIdSchema = z
   .string()
-  .regex(ID_PATTERN)
+  .regex(ID_RE)
   .optional()
   .describe("建物 ID でフィルタ (list_institutions の building_id)");
 

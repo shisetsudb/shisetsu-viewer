@@ -47,6 +47,8 @@ export { readClaims } from "./auth.ts";
 
 export type { ClaimsInfo, Role } from "./auth.ts";
 
+export { DATE_RE, ID_PATTERN, ID_RE, MAX_RESERVATION_ROWS } from "./apiTypes.ts";
+
 export type {
   PageInfo,
   Page,

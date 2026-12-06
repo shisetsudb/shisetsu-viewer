@@ -1,5 +1,13 @@
 import type { Building, Institution } from "./types.ts";
 
+// 大文字も文字クラスに含める。i フラグは MCP ツールの JSON Schema の pattern に載らない
+export const ID_PATTERN =
+  "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
+export const ID_RE = new RegExp(`^${ID_PATTERN}$`);
+export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+// Workers Free の CPU / D1 バインド上限に余裕を持たせる
+export const MAX_RESERVATION_ROWS = 500;
+
 export interface PageInfo {
   hasNextPage: boolean;
   endCursor: string | null;

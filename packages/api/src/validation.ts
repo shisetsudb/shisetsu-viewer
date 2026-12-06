@@ -1,7 +1,9 @@
 import {
   AvailabilityDivision,
+  DATE_RE,
   EquipmentDivision,
   FeeDivision,
+  ID_RE,
   InstitutionSize,
   MUNICIPALITY_KEYS,
   RESERVATION_SYSTEMS,
@@ -13,9 +15,6 @@ import {
   type UpsertReservationsRequest,
   type UsageFeeEntry,
 } from "@shisetsu-viewer/shared";
-
-export const ID_PATTERN = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
-export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 type Check = (value: unknown) => boolean;
 type Schema<T> = { readonly [K in keyof T]-?: Check };
@@ -53,7 +52,7 @@ function invalidField<T>(row: Record<string, unknown>, schema: Schema<T>): strin
   return Object.entries<Check>(schema).find(([key, check]) => !check(row[key]))?.[0];
 }
 
-const id = matches(new RegExp(`^${ID_PATTERN}$`, "i"));
+const id = matches(ID_RE);
 const date = matches(DATE_RE);
 const reservationDivision = oneOf(Object.values(ReservationDivision));
 const feeDivision = oneOf(Object.values(FeeDivision));
