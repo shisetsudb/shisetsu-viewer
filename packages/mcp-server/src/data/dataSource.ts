@@ -1,5 +1,4 @@
 import type {
-  Institution,
   InstitutionDetail,
   InstitutionsQueryParams,
   InstitutionSummary,
@@ -25,7 +24,8 @@ export interface DataSource {
 
 export interface WritableDataSource extends DataSource {
   upsertReservations(req: UpsertReservationsRequest): Promise<UpsertResponse>;
-  upsertInstitutions(rows: Institution[]): Promise<UpsertResponse>;
+  // Institution[] に絞らない。行の形は api が検証し、不正な行は行番号付きの 400 で返す
+  upsertInstitutions(rows: readonly Record<string, unknown>[]): Promise<UpsertResponse>;
 }
 
 export const RESERVATIONS_HARD_CAP = 1000;

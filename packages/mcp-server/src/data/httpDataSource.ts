@@ -1,5 +1,4 @@
 import type {
-  Institution,
   InstitutionDetail,
   InstitutionsQueryParams,
   InstitutionSummary,
@@ -147,7 +146,7 @@ export function createHttpDataSource(
       return putJson<UpsertResponse>("/v1/admin/reservations", req);
     },
 
-    async upsertInstitutions(rows: Institution[]): Promise<UpsertResponse> {
+    async upsertInstitutions(rows: readonly Record<string, unknown>[]): Promise<UpsertResponse> {
       return putJson<UpsertResponse>("/v1/admin/institutions", { rows });
     },
   };

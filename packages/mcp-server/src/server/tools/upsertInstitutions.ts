@@ -1,5 +1,4 @@
 import type { McpServer } from "@modelcontextprotocol/server";
-import type { Institution } from "@shisetsu-viewer/shared";
 import { z } from "zod";
 
 import type { WritableDataSource } from "../../data/dataSource.ts";
@@ -22,7 +21,7 @@ export function registerUpsertInstitutions(server: McpServer, write: WritableDat
       },
     },
     async (args) => {
-      const res = await write.upsertInstitutions(args.data as unknown as Institution[]);
+      const res = await write.upsertInstitutions(args.data);
       return jsonResult({
         totalRows: args.data.length,
         received: res.received,
