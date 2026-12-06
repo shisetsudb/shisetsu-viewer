@@ -94,6 +94,7 @@ export function aservHooks(config: AservConfig): {
   prepare: (page: Page, target: AservTarget) => Promise<Page>;
   extract: (page: Page, target: AservTarget, pageCount: number) => Promise<RawSlot[]>;
   transform: (extracted: RawSlot[], target: AservTarget) => TransformOutput;
+  expectedRooms: (target: AservTarget) => readonly string[];
 } {
   return {
     async prepare(page) {
@@ -133,5 +134,7 @@ export function aservHooks(config: AservConfig): {
     transform(extracted) {
       return rawSlotsToOutput(extracted, config.divisionMap, config.statusMap);
     },
+
+    expectedRooms: (target) => target.roomNames,
   };
 }

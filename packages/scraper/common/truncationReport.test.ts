@@ -26,6 +26,7 @@ function collected(
       truncations: [
         { label, page: 12, phase: "goNext", message: "Timeout 15000ms exceeded.\nCall log:" },
       ],
+      missingRooms: [],
       capturedAt: "2026-10-23T00:00:00.000Z",
     },
   };
@@ -75,4 +76,25 @@ test("表のセルを壊さないようバックスラッシュとパイプを�
     []
   );
   assert.match(report ?? "", /\| A\\\\\\\|B \|/);
+});
+
+test("出力に無い部屋を打ち切りとは別の表に部屋ごとに出す", () => {
+  const entry = collected("scrape", "tokyo-meguro", "1", "東山社会教育館");
+  const report = buildTruncationReport(
+    [{ ...entry, record: { ...entry.record, missingRooms: ["音楽室", "和室"] } }],
+    []
+  );
+  assert.match(report ?? "", /\| 自治体 \| 施設 \| 部屋 \|\n/);
+  assert.match(report ?? "", /\| tokyo-meguro \| 東山社会教育館 \| 音楽室 \|/);
+  assert.match(report ?? "", /\| tokyo-meguro \| 東山社会教育館 \| 和室 \|/);
+});
+
+test("打ち切りが無く出力に無い部屋だけでもレポートを返す", () => {
+  const entry = collected("scrape", "tokyo-meguro", "1", "東山社会教育館");
+  const report = buildTruncationReport(
+    [{ ...entry, record: { ...entry.record, truncations: [], missingRooms: ["音楽室"] } }],
+    []
+  );
+  assert.match(report ?? "", /\| tokyo-meguro \| 東山社会教育館 \| 音楽室 \|/);
+  assert.doesNotMatch(report ?? "", /\| 位置 \|/);
 });

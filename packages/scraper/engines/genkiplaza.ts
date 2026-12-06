@@ -142,6 +142,7 @@ export function genkiplazaHooks(config: GenkiplazaConfig): {
     pageCount: number
   ) => Promise<GenkiplazaMonthTable[]>;
   transform: (extracted: GenkiplazaMonthTable[], target: GenkiplazaTarget) => TransformOutput;
+  expectedRooms: (target: GenkiplazaTarget) => readonly string[];
 } {
   return {
     async prepare(page) {
@@ -169,5 +170,7 @@ export function genkiplazaHooks(config: GenkiplazaConfig): {
       const slots = buildSlots(extracted, target.roomNames, minDate);
       return rawSlotsToOutput(slots, config.divisionMap, config.statusMap);
     },
+
+    expectedRooms: (target) => target.roomNames,
   };
 }

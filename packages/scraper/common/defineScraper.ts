@@ -24,6 +24,7 @@ export interface ScraperDefinition<T, E> {
   transform: (extracted: E, target: T) => TransformOutput | Promise<TransformOutput>;
   outputs?: (data: TransformOutput, target: T) => OutputFile[];
   expectedDateCount?: (target: T, pageCount: number) => number;
+  expectedRooms?: (target: T) => readonly string[];
   discover?: (page: Page) => Promise<DiscoveredTarget[]>;
 }
 

@@ -10,6 +10,7 @@ export interface TruncationRecord {
   readonly context: Record<string, unknown>;
   readonly maxPages: number | null;
   readonly truncations: readonly PaginationTruncation[];
+  readonly missingRooms: readonly string[];
   readonly capturedAt: string;
 }
 
@@ -35,6 +36,7 @@ export async function writeTruncationRecord(
   input: TruncationTarget & {
     maxPages?: number;
     truncations: readonly PaginationTruncation[];
+    missingRooms?: readonly string[];
     now?: () => Date;
   }
 ): Promise<void> {
@@ -44,6 +46,7 @@ export async function writeTruncationRecord(
     context: input.context,
     maxPages: input.maxPages ?? null,
     truncations: input.truncations,
+    missingRooms: input.missingRooms ?? [],
     capturedAt: (input.now ?? (() => new Date()))().toISOString(),
   };
   try {
