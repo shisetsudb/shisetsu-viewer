@@ -23,7 +23,7 @@ beforeAll(async () => {
 
 async function userToken(): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
-  return new SignJWT({ "https://hasura.io/jwt/claims": { "x-hasura-default-role": "user" } })
+  return new SignJWT({ "https://app.shisetsudb.com/token/claims": { role: "user" } })
     .setProtectedHeader({ alg: "RS256", kid: "test-key" })
     .setIssuer(ISSUER)
     .setAudience(env.AUTH0_AUDIENCE)

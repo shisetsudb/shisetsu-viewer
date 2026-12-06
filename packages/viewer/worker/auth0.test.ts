@@ -148,11 +148,7 @@ describe("readRole", () => {
     });
   });
 
-  it("カスタムクレームが無ければ Hasura の既定ロールを見る（api の resolveRole と同じ順序）", () => {
-    const hasura = "https://hasura.io/jwt/claims";
-    expect(
-      readRole(fakeAccessToken({ [hasura]: { "x-hasura-default-role": "user" } })).anonymous
-    ).toBe(false);
+  it("カスタムクレームが無ければ anonymous", () => {
     expect(readRole(fakeAccessToken({})).anonymous).toBe(true);
   });
 

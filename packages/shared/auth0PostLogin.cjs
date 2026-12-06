@@ -3,7 +3,6 @@
 // クレームの解釈側は auth.ts の readClaims。auth0PostLogin.test.ts が両者の往復を検証している。
 
 const APP_CLAIMS = "https://app.shisetsudb.com/token/claims";
-const HASURA_CLAIMS = "https://hasura.io/jwt/claims";
 
 /**
  * @param {Event} event - Details about the user and the context in which they are logging in.
@@ -46,10 +45,4 @@ exports.onExecutePostLogin = async (event, api) => {
 
   // ID トークンは誰も読まない（ブラウザは BFF の Cookie しか持たない）ので、アクセストークンにだけ載せる
   api.accessToken.setCustomClaim(APP_CLAIMS, { role, trial });
-  // 旧 Action が発行したアクセストークンが残るあいだの後方互換。それが切れたら外してよい
-  api.accessToken.setCustomClaim(HASURA_CLAIMS, {
-    "x-hasura-default-role": role,
-    "x-hasura-allowed-roles": ["user", "anonymous"],
-    "x-hasura-user-id": event.user.user_id,
-  });
 };

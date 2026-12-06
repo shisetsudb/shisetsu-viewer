@@ -44,17 +44,8 @@ async function resolveRole(token: string | undefined) {
 }
 
 describe("verifyAccessToken のロール判定", () => {
-  it("x-hasura-default-role: user → user", async () => {
-    const token = await sign({
-      "https://hasura.io/jwt/claims": { "x-hasura-default-role": "user" },
-    });
-    assert.equal(await resolveRole(token), "user");
-  });
-
-  it("x-hasura-default-role: anonymous → anonymous", async () => {
-    const token = await sign({
-      "https://hasura.io/jwt/claims": { "x-hasura-default-role": "anonymous" },
-    });
+  it("カスタムクレーム role: anonymous → anonymous", async () => {
+    const token = await sign({ "https://app.shisetsudb.com/token/claims": { role: "anonymous" } });
     assert.equal(await resolveRole(token), "anonymous");
   });
 
@@ -74,7 +65,7 @@ describe("verifyAccessToken のロール判定", () => {
 
   it("audience 不一致 → anonymous", async () => {
     const token = await sign(
-      { "https://hasura.io/jwt/claims": { "x-hasura-default-role": "user" } },
+      { "https://app.shisetsudb.com/token/claims": { role: "user" } },
       {
         aud: "https://wrong/",
       }
@@ -84,7 +75,7 @@ describe("verifyAccessToken のロール判定", () => {
 
   it("期限切れ → anonymous", async () => {
     const token = await sign(
-      { "https://hasura.io/jwt/claims": { "x-hasura-default-role": "user" } },
+      { "https://app.shisetsudb.com/token/claims": { role: "user" } },
       { expired: true }
     );
     assert.equal(await resolveRole(token), "anonymous");
