@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { collectPaginated, drainPaginationEvents, resetPaginationEvents } from "./paginate.ts";
+import {
+  collectPaginated,
+  drainPaginationEvents,
+  recordSkip,
+  resetPaginationEvents,
+} from "./paginate.ts";
 
 test("maxPages 回抽出し、最後のページでは goNext を呼ばない", async () => {
   const nextCalls: number[] = [];
@@ -110,6 +115,23 @@ test("goNext の throw で打ち切ると phase=goNext で記録する", async (
   assert.equal(events.length, 1);
   assert.equal(events[0]?.phase, "goNext");
   assert.equal(events[0]?.page, 2);
+});
+
+test("recordSkip はページ送りを止めずに phase=skip で記録する", async () => {
+  resetPaginationEvents();
+  const items = await collectPaginated<number>({
+    label: "施設C",
+    maxPages: 3,
+    extractPage: async (i) => {
+      if (i === 1) recordSkip("施設C", i + 1, "バッチ 2 を飛ばした");
+      return [i];
+    },
+    goNext: async () => true,
+  });
+  assert.deepEqual(items, [0, 1, 2]);
+  assert.deepEqual(drainPaginationEvents(), [
+    { label: "施設C", page: 2, phase: "skip", message: "バッチ 2 を飛ばした" },
+  ]);
 });
 
 test("正常終了なら truncation イベントは無い / drain でバッファが空になる", async () => {

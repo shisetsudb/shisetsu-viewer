@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 import { format } from "date-fns";
 
 import { defineScraper } from "../common/defineScraper.ts";
-import { collectPaginated } from "../common/paginate.ts";
+import { collectPaginated, recordSkip } from "../common/paginate.ts";
 import { type RawSlot, rawSlotsToOutput } from "../common/reservation.ts";
 import type { Division, Status } from "../common/types.ts";
 
@@ -140,7 +140,7 @@ async function toggleCells(
   return toggled;
 }
 
-async function extractWeek(page: Page, weekIndex: number): Promise<BunkyoSlot[]> {
+async function extractWeek(page: Page, label: string, weekIndex: number): Promise<BunkyoSlot[]> {
   const output: BunkyoSlot[] = [];
 
   await page.locator("tbody tr td label").first().waitFor({
@@ -155,12 +155,13 @@ async function extractWeek(page: Page, weekIndex: number): Promise<BunkyoSlot[]>
       if (batchSize === 0) break;
 
       // waitForURL より heading を待つ方が堅牢
+      let extracted = false;
       try {
         await page.locator("button").filter({ hasText: "次へ進む" }).click();
         await page.getByRole("heading", { name: "時間帯別空き状況" }).waitFor({ timeout: 30000 });
 
-        const slotData = await extractTimeSlots(page);
-        output.push(...slotData);
+        output.push(...(await extractTimeSlots(page)));
+        extracted = true;
 
         await page.locator("button").filter({ hasText: "前に戻る" }).click();
         await page.locator("tbody tr td label").first().waitFor({
@@ -168,10 +169,6 @@ async function extractWeek(page: Page, weekIndex: number): Promise<BunkyoSlot[]>
           timeout: 30000,
         });
       } catch (batchErr) {
-        console.warn(
-          `Failed to extract batch ${offset / MAX_SELECTIONS + 1} at week ${weekIndex + 1}, skipping batch.`,
-          batchErr
-        );
         // SelectTime に残っている可能性がある
         try {
           await page.locator("button").filter({ hasText: "前に戻る" }).click({ timeout: 5000 });
@@ -181,6 +178,19 @@ async function extractWeek(page: Page, weekIndex: number): Promise<BunkyoSlot[]>
           });
         } catch {
           throw batchErr;
+        }
+        if (!extracted) {
+          const batch = offset / MAX_SELECTIONS + 1;
+          const message = batchErr instanceof Error ? batchErr.message : String(batchErr);
+          recordSkip(
+            label,
+            weekIndex + 1,
+            `バッチ ${batch}（${batchSize} セル）を飛ばした: ${message}`
+          );
+          console.warn(
+            `Failed to extract batch ${batch} at week ${weekIndex + 1}, skipping batch.`,
+            batchErr
+          );
         }
       }
 
@@ -248,7 +258,7 @@ export const scraper = defineScraper({
     return collectPaginated({
       maxPages: pageCount,
       label: target.facilityName,
-      extractPage: (weekIndex) => extractWeek(page, weekIndex),
+      extractPage: (weekIndex) => extractWeek(page, target.facilityName, weekIndex),
       goNext: async () => {
         const nextButton = page.locator("button").filter({ hasText: "次の期間" });
         if ((await nextButton.count()) === 0) return false;

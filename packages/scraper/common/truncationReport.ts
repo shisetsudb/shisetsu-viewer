@@ -54,7 +54,7 @@ export function buildTruncationReport(
   if (rows.length === 0) return null;
 
   const lines = [
-    "ページ送りが途中で打ち切られた施設です。テストは成功扱いで、打ち切り前の部分結果だけが保存されています。",
+    "ページ送りを途中で打ち切った（段階 extract / goNext）か、ページの一部を飛ばした（段階 skip）施設です。テストは成功扱いで、取れた部分だけが保存されています。",
     "",
     "サイトの公開期間の終わりで止まっているだけなら、その scraper の `goNext` / `extractPage` が throw せず `false` / `null` を返すように直してください。",
     "",

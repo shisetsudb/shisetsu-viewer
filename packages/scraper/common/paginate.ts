@@ -1,17 +1,21 @@
 /**
- * collectPaginated がページ送りを途中で打ち切ったときの記録。
+ * collectPaginated がページ送りを途中で打ち切った、またはページの一部を飛ばしたときの記録。
  * 打ち切り自体は resilience（部分結果を保存）として許容するが、
  * 「なぜ打ち切ったか」を可観測にして partial-extraction 検出や修復に役立てる。
  */
 export interface PaginationTruncation {
   readonly label: string;
   readonly page: number;
-  readonly phase: "extract" | "goNext";
+  readonly phase: "extract" | "goNext" | "skip";
   readonly message: string;
 }
 
 // Playwright は 1 worker プロセス内でテストを逐次実行するため、モジュールグローバルで安全。
 let truncationBuffer: PaginationTruncation[] = [];
+
+export function recordSkip(label: string, page: number, message: string): void {
+  truncationBuffer.push({ label, page, phase: "skip", message });
+}
 
 /** 蓄積された打ち切りイベントを消去する（各テストの開始時に呼ぶ）。 */
 export function resetPaginationEvents(): void {
