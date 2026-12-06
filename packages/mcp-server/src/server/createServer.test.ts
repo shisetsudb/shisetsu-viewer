@@ -4,7 +4,7 @@ import { createMcpHandler } from "@modelcontextprotocol/server";
 import { describe, expect, it } from "vitest";
 
 import type { DataSource, WritableDataSource } from "../data/dataSource.ts";
-import { createServer } from "./createServer.ts";
+import { createServer, reservationAccessOf, type ReservationAccess } from "./createServer.ts";
 
 const ERAS: [string, VersionNegotiationMode][] = [
   ["2026-07-28", { pin: "2026-07-28" }],
@@ -15,7 +15,7 @@ const sentMethods: string[] = [];
 
 async function connect(
   mode: VersionNegotiationMode,
-  options: { dataSource: DataSource; allowReservations: boolean; write?: WritableDataSource }
+  options: { dataSource: DataSource; reservations: ReservationAccess; write?: WritableDataSource }
 ): Promise<Client> {
   const handler = createMcpHandler(() => createServer(options));
   const transport = new StreamableHTTPClientTransport(new URL("https://mcp.test/mcp"), {
@@ -40,14 +40,14 @@ const write = {} as WritableDataSource;
 describe.each(ERAS)("%s のクライアント", (era, mode) => {
   it("2026-07-28 なら initialize を送らず、2025 系なら送る", async () => {
     sentMethods.length = 0;
-    const client = await connect(mode, { dataSource, allowReservations: false });
+    const client = await connect(mode, { dataSource, reservations: "none" });
     await client.listTools();
     await client.close();
     expect(sentMethods.includes("initialize")).toBe(era !== "2026-07-28");
   });
 
   async function registeredToolNames(options: {
-    allowReservations: boolean;
+    reservations: ReservationAccess;
     write?: WritableDataSource;
   }): Promise<string[]> {
     const client = await connect(mode, { dataSource, ...options });
@@ -56,20 +56,26 @@ describe.each(ERAS)("%s のクライアント", (era, mode) => {
     return tools.map((t) => t.name).sort();
   }
 
-  it("allowReservations が false（anonymous）なら予約系ツールを隠す", async () => {
-    const names = await registeredToolNames({ allowReservations: false });
+  it("anonymous なら予約系ツールを隠す", async () => {
+    const names = await registeredToolNames({ reservations: "none" });
     expect(names).toEqual(["get_institution_detail", "list_institutions"]);
   });
 
-  it("allowReservations が true（user）なら予約系ツールを出し、書き込み系は出さない", async () => {
-    const names = await registeredToolNames({ allowReservations: true });
+  it("trial なら予約検索だけを出し、施設ごとの予約状況は出さない", async () => {
+    const names = await registeredToolNames({ reservations: "search" });
+    expect(names).toContain("search_reservations");
+    expect(names).not.toContain("get_institution_reservations");
+  });
+
+  it("user なら予約系ツールを出し、書き込み系は出さない", async () => {
+    const names = await registeredToolNames({ reservations: "all" });
     expect(names).toContain("get_institution_reservations");
     expect(names).toContain("search_reservations");
     expect(names).not.toContain("upsert_reservations");
   });
 
   it("WritableDataSource を渡したときだけ書き込み系ツールを出す", async () => {
-    const names = await registeredToolNames({ allowReservations: true, write });
+    const names = await registeredToolNames({ reservations: "all", write });
     expect(names).toContain("upsert_reservations");
     expect(names).toContain("upsert_institutions");
   });
@@ -87,7 +93,7 @@ describe.each(ERAS)("%s のクライアント", (era, mode) => {
           pageInfo: { hasNextPage: false, endCursor: null },
         }),
       } as unknown as DataSource,
-      allowReservations: false,
+      reservations: "none",
     });
     const result = await client.callTool({ name: "list_institutions", arguments: {} });
     expect(result.structuredContent).toEqual(expected);
@@ -99,7 +105,7 @@ describe.each(ERAS)("%s のクライアント", (era, mode) => {
   it("施設が無ければ isError を返す", async () => {
     const client = await connect(mode, {
       dataSource: { getInstitutionDetail: async () => null } as unknown as DataSource,
-      allowReservations: false,
+      reservations: "none",
     });
     const result = await client.callTool({
       name: "get_institution_detail",
@@ -107,5 +113,16 @@ describe.each(ERAS)("%s のクライアント", (era, mode) => {
     });
     expect(result.isError).toBe(true);
     await client.close();
+  });
+});
+
+describe("reservationAccessOf", () => {
+  it.each([
+    [null, "none"],
+    [{ sub: "a", role: "anonymous", trial: false }, "none"],
+    [{ sub: "a", role: "user", trial: true }, "search"],
+    [{ sub: "a", role: "user", trial: false }, "all"],
+  ] as const)("%o → %s", (principal, expected) => {
+    expect(reservationAccessOf(principal)).toBe(expected);
   });
 });

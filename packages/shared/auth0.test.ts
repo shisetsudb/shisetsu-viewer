@@ -10,7 +10,7 @@ import {
   type JWTVerifyGetKey,
 } from "jose";
 
-import { resolveRole, verifyAccessToken } from "./auth0.ts";
+import { verifyAccessToken } from "./auth0.ts";
 
 const ENV = { AUTH0_DOMAIN: "trfv.jp.auth0.com", AUTH0_AUDIENCE: "https://api.example/" };
 const ISSUER = `https://${ENV.AUTH0_DOMAIN}/`;
@@ -39,31 +39,37 @@ async function sign(claims: Record<string, unknown>, opts?: { aud?: string; expi
     .sign(privateKey);
 }
 
-describe("resolveRole", () => {
+async function resolveRole(token: string | undefined) {
+  return (await verifyAccessToken(token, ENV, getKey))?.role ?? "anonymous";
+}
+
+describe("verifyAccessToken のロール判定", () => {
   it("x-hasura-default-role: user → user", async () => {
     const token = await sign({
       "https://hasura.io/jwt/claims": { "x-hasura-default-role": "user" },
     });
-    assert.equal(await resolveRole(token, ENV, getKey), "user");
+    assert.equal(await resolveRole(token), "user");
   });
 
   it("x-hasura-default-role: anonymous → anonymous", async () => {
     const token = await sign({
       "https://hasura.io/jwt/claims": { "x-hasura-default-role": "anonymous" },
     });
-    assert.equal(await resolveRole(token, ENV, getKey), "anonymous");
+    assert.equal(await resolveRole(token), "anonymous");
   });
 
   it("カスタムクレーム role: user → user", async () => {
     const token = await sign({ "https://app.shisetsudb.com/token/claims": { role: "user" } });
-    assert.equal(await resolveRole(token, ENV, getKey), "user");
+    assert.equal(await resolveRole(token), "user");
   });
 
-  it("trial: true でも role: user なら user（トライアル利用者も予約検索を使える）", async () => {
+  it("trial: true でも role は user で、trial を別に返す", async () => {
     const token = await sign({
       "https://app.shisetsudb.com/token/claims": { role: "user", trial: true },
     });
-    assert.equal(await resolveRole(token, ENV, getKey), "user");
+    const principal = await verifyAccessToken(token, ENV, getKey);
+    assert.equal(principal?.role, "user");
+    assert.equal(principal?.trial, true);
   });
 
   it("audience 不一致 → anonymous", async () => {
@@ -73,7 +79,7 @@ describe("resolveRole", () => {
         aud: "https://wrong/",
       }
     );
-    assert.equal(await resolveRole(token, ENV, getKey), "anonymous");
+    assert.equal(await resolveRole(token), "anonymous");
   });
 
   it("期限切れ → anonymous", async () => {
@@ -81,15 +87,15 @@ describe("resolveRole", () => {
       { "https://hasura.io/jwt/claims": { "x-hasura-default-role": "user" } },
       { expired: true }
     );
-    assert.equal(await resolveRole(token, ENV, getKey), "anonymous");
+    assert.equal(await resolveRole(token), "anonymous");
   });
 
   it("トークン無し → anonymous", async () => {
-    assert.equal(await resolveRole(undefined, ENV, getKey), "anonymous");
+    assert.equal(await resolveRole(undefined), "anonymous");
   });
 
   it("壊れた文字列 → anonymous", async () => {
-    assert.equal(await resolveRole("not.a.jwt", ENV, getKey), "anonymous");
+    assert.equal(await resolveRole("not.a.jwt"), "anonymous");
   });
 });
 
@@ -102,6 +108,7 @@ describe("verifyAccessToken", () => {
     assert.deepEqual(await verifyAccessToken(token, ENV, getKey), {
       sub: "auth0|abc",
       role: "user",
+      trial: false,
     });
   });
 
@@ -110,6 +117,7 @@ describe("verifyAccessToken", () => {
     assert.deepEqual(await verifyAccessToken(token, ENV, getKey), {
       sub: undefined,
       role: "user",
+      trial: false,
     });
   });
 

@@ -7,10 +7,10 @@ import {
   type OAuthHelpers,
 } from "@cloudflare/workers-oauth-provider";
 import { createMcpHandler } from "@modelcontextprotocol/server";
-import { resolveRole } from "@shisetsu-viewer/shared/auth0";
+import { verifyAccessToken } from "@shisetsu-viewer/shared/auth0";
 
 import { createHttpDataSource } from "../data/httpDataSource.ts";
-import { createServer } from "../server/createServer.ts";
+import { createServer, reservationAccessOf } from "../server/createServer.ts";
 import {
   type Auth0Env,
   base64url,
@@ -144,7 +144,7 @@ const mcpHandler = {
     // ロールと DataSource はモジュールスコープに置かない。isolate 内で並行する他リクエストの
     // 認証状態に差し替わり、per-user 権限が破れる。
     const { upstreamAccessToken } = ctx.props as { upstreamAccessToken: string };
-    const role = await resolveRole(upstreamAccessToken, env);
+    const principal = await verifyAccessToken(upstreamAccessToken, env);
 
     // 利用者の IP は Service Binding では自動で付かない。api の RATE_LIMITER が無認証の要求を IP で数える
     const dataSource = createHttpDataSource(
@@ -158,7 +158,7 @@ const mcpHandler = {
     const handler = createMcpHandler(({ era }) => {
       // legacy が来なくなったのをこのログで確かめてから legacy: "reject" に切り替える
       console.log(JSON.stringify({ mcpEra: era, userAgent: request.headers.get("user-agent") }));
-      return createServer({ dataSource, allowReservations: role === "user" });
+      return createServer({ dataSource, reservations: reservationAccessOf(principal) });
     });
     return handler.fetch(request);
   },
