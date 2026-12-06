@@ -172,6 +172,30 @@ function pushIn(
   }
 }
 
+async function fetchPage<Row, Item>(
+  db: D1Database,
+  sql: string,
+  args: unknown[],
+  limit: number,
+  toItem: (row: Row) => Item,
+  cursorOf: (last: Row) => Record<string, string>
+): Promise<Page<Item>> {
+  const { results } = await db
+    .prepare(sql)
+    .bind(...args, limit + 1)
+    .all<Row>();
+  const hasNextPage = results.length > limit;
+  const rows = hasNextPage ? results.slice(0, limit) : results;
+  const last = rows.at(-1);
+  return {
+    items: rows.map(toItem),
+    pageInfo: {
+      hasNextPage,
+      endCursor: hasNextPage && last ? encodeCursor(cursorOf(last)) : null,
+    },
+  };
+}
+
 const INSTITUTION_COLUMNS = `
   i.*, b.prefecture AS b_prefecture, b.municipality AS b_municipality, b.name AS b_name,
   b.kana AS b_kana, b.system_name AS b_system_name, b.address AS b_address,
@@ -230,33 +254,20 @@ export async function listInstitutions(
     ${where}
     ORDER BY b.municipality, b.kana, b.id, i.institution_kana, i.id
     LIMIT ?`;
-  args.push(limit + 1);
-
-  const { results } = await db
-    .prepare(sql)
-    .bind(...args)
-    .all<InstitutionRow>();
-  const hasNextPage = results.length > limit;
-  const page = hasNextPage ? results.slice(0, limit) : results;
-  const last = page.at(-1);
-  return {
-    items: page.map((row) =>
-      params.detail ? toInstitutionDetail(row) : toInstitutionSummary(row)
-    ),
-    pageInfo: {
-      hasNextPage,
-      endCursor:
-        hasNextPage && last
-          ? encodeCursor({
-              municipality: last.b_municipality,
-              building_kana: last.b_kana,
-              building_id: last.building_id,
-              institution_kana: last.institution_kana,
-              id: last.id,
-            })
-          : null,
-    },
-  };
+  return fetchPage(
+    db,
+    sql,
+    args,
+    limit,
+    (row: InstitutionRow) => (params.detail ? toInstitutionDetail(row) : toInstitutionSummary(row)),
+    (last) => ({
+      municipality: last.b_municipality,
+      building_kana: last.b_kana,
+      building_id: last.building_id,
+      institution_kana: last.institution_kana,
+      id: last.id,
+    })
+  );
 }
 
 export async function getInstitutionDetail(
@@ -322,25 +333,11 @@ export async function listBuildings(
     ${where}
     ORDER BY municipality, kana, id
     LIMIT ?`;
-  args.push(limit + 1);
-
-  const { results } = await db
-    .prepare(sql)
-    .bind(...args)
-    .all<BuildingRow>();
-  const hasNextPage = results.length > limit;
-  const page = hasNextPage ? results.slice(0, limit) : results;
-  const last = page.at(-1);
-  return {
-    items: page.map(toBuildingDto),
-    pageInfo: {
-      hasNextPage,
-      endCursor:
-        hasNextPage && last
-          ? encodeCursor({ municipality: last.municipality, kana: last.kana, id: last.id })
-          : null,
-    },
-  };
+  return fetchPage(db, sql, args, limit, toBuildingDto, (last) => ({
+    municipality: last.municipality,
+    kana: last.kana,
+    id: last.id,
+  }));
 }
 
 export async function getBuildingDetail(
@@ -466,22 +463,14 @@ export async function listInstitutionReservations(
     WHERE ${conditions.join(" AND ")}
     ORDER BY date
     LIMIT ?`;
-  args.push(limit + 1);
-
-  const { results } = await db
-    .prepare(sql)
-    .bind(...args)
-    .all<ReservationRow>();
-  const hasNextPage = results.length > limit;
-  const rows = hasNextPage ? results.slice(0, limit) : results;
-  const last = rows.at(-1);
-  return {
-    items: rows.map((row) => toReservationDto(row, since)),
-    pageInfo: {
-      hasNextPage,
-      endCursor: hasNextPage && last ? encodeCursor({ date: last.date }) : null,
-    },
-  };
+  return fetchPage(
+    db,
+    sql,
+    args,
+    limit,
+    (row: ReservationRow) => toReservationDto(row, since),
+    (last) => ({ date: last.date })
+  );
 }
 
 interface SearchRow extends ReservationRow {
@@ -562,17 +551,12 @@ export async function searchReservations(
     WHERE ${conditions.join(" AND ")}
     ORDER BY r.date, r.institution_id
     LIMIT ?`;
-  args.push(limit + 1);
-
-  const { results } = await db
-    .prepare(sql)
-    .bind(...args)
-    .all<SearchRow>();
-  const hasNextPage = results.length > limit;
-  const rows = hasNextPage ? results.slice(0, limit) : results;
-  const last = rows.at(-1);
-  return {
-    items: rows.map((row) => ({
+  return fetchPage(
+    db,
+    sql,
+    args,
+    limit,
+    (row: SearchRow) => ({
       reservation: toReservationDto(row, since),
       institution: {
         id: row.i_id,
@@ -584,15 +568,9 @@ export async function searchReservations(
         division_labels: parseJsonObject(row.i_division_labels),
         reservation_system: row.i_reservation_system,
       },
-    })),
-    pageInfo: {
-      hasNextPage,
-      endCursor:
-        hasNextPage && last
-          ? encodeCursor({ date: last.date, institution_id: last.institution_id })
-          : null,
-    },
-  };
+    }),
+    (last) => ({ date: last.date, institution_id: last.institution_id })
+  );
 }
 
 /**
@@ -622,29 +600,18 @@ export async function exportReservations(
     ${where}
     ORDER BY institution_id, date
     LIMIT ?`;
-  args.push(limit + 1);
-
-  const { results } = await db
-    .prepare(sql)
-    .bind(...args)
-    .all<{ institution_id: string; date: string; reservation: string }>();
-  const hasNextPage = results.length > limit;
-  const rows = hasNextPage ? results.slice(0, limit) : results;
-  const last = rows.at(-1);
-  return {
-    items: rows.map((row) => ({
+  return fetchPage(
+    db,
+    sql,
+    args,
+    limit,
+    (row: { institution_id: string; date: string; reservation: string }) => ({
       institution_id: row.institution_id,
       date: row.date,
       reservation: parseReservation(row.reservation),
-    })),
-    pageInfo: {
-      hasNextPage,
-      endCursor:
-        hasNextPage && last
-          ? encodeCursor({ institution_id: last.institution_id, date: last.date })
-          : null,
-    },
-  };
+    }),
+    (last) => ({ institution_id: last.institution_id, date: last.date })
+  );
 }
 
 export async function listScrapeRuns(db: D1Database): Promise<ScrapeRun[]> {

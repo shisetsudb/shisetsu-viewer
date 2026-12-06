@@ -1,19 +1,16 @@
 import type { McpServer } from "@modelcontextprotocol/server";
+import { MAX_RESERVATION_ROWS } from "@shisetsu-viewer/shared";
 import { z } from "zod";
 
 import type { WritableDataSource } from "../../data/dataSource.ts";
 import { dateSchema, institutionIdSchema } from "../../queries/schemas.ts";
 import { jsonResult } from "./result.ts";
 
-// api は 1 リクエスト 500 行まで（MAX_RESERVATION_ROWS）
-const CHUNK_SIZE = 500;
-
 export function registerUpsertReservations(server: McpServer, write: WritableDataSource): void {
   server.registerTool(
     "upsert_reservations",
     {
-      description:
-        "予約データを一括 upsert します（admin のみ）。500件ずつチャンク処理で送信します。",
+      description: `予約データを一括 upsert します（admin のみ）。${MAX_RESERVATION_ROWS}件ずつチャンク処理で送信します。`,
       annotations: {
         title: "予約データ一括更新",
         readOnlyHint: false,
@@ -48,8 +45,8 @@ export function registerUpsertReservations(server: McpServer, write: WritableDat
       let rowsWritten = 0;
       let deferred = false;
 
-      for (let i = 0; i < args.data.length; i += CHUNK_SIZE) {
-        const chunk = args.data.slice(i, i + CHUNK_SIZE);
+      for (let i = 0; i < args.data.length; i += MAX_RESERVATION_ROWS) {
+        const chunk = args.data.slice(i, i + MAX_RESERVATION_ROWS);
         const res = await write.upsertReservations({
           reservationSystem: args.reservationSystem,
           runId,

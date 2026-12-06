@@ -1,6 +1,9 @@
 import {
+  DATE_RE,
   getPrimaryReservationSystem,
   getReservationSystem,
+  ID_PATTERN,
+  MAX_RESERVATION_ROWS,
   type UpsertReservationsRequest,
 } from "@shisetsu-viewer/shared";
 import { verifyAccessToken, type Principal } from "@shisetsu-viewer/shared/auth0";
@@ -29,9 +32,7 @@ import {
 } from "./db/upsert.ts";
 import {
   BUILDING_ROW,
-  DATE_RE,
   HOLIDAY_ROW,
-  ID_PATTERN,
   INSTITUTION_ROW,
   RESERVATION_ROW,
   parseRows,
@@ -53,8 +54,6 @@ export interface Env {
   CF_VERSION_METADATA?: WorkerVersionMetadata;
 }
 
-// Workers Free の CPU / D1 バインド上限に余裕を持たせる
-const MAX_RESERVATION_ROWS = 500;
 // ADMIN_API_KEY 漏洩時に D1 無料枠を一撃で使い切られないための上限。実運用の 3 倍以上
 const MAX_INSTITUTION_ROWS = 2_000;
 const MAX_BUILDING_ROWS = 1_000;
