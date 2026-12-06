@@ -19,6 +19,7 @@ export interface Principal {
   // Auth0 の access token には常にあるが、ロールの判定はこれに依存させない
   sub: string | undefined;
   role: Role;
+  trial: boolean;
 }
 
 export async function verifyAccessToken(
@@ -34,16 +35,9 @@ export async function verifyAccessToken(
       audience: env.AUTH0_AUDIENCE,
       algorithms: ["RS256"],
     });
-    return { sub: payload.sub, role: readClaims(payload).role };
+    const { role, trial } = readClaims(payload);
+    return { sub: payload.sub, role, trial };
   } catch {
     return null;
   }
-}
-
-export async function resolveRole(
-  token: string | undefined,
-  env: Auth0Env,
-  getKey?: JWTVerifyGetKey
-): Promise<Role> {
-  return (await verifyAccessToken(token, env, getKey))?.role ?? "anonymous";
 }

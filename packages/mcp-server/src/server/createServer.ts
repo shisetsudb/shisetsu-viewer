@@ -1,4 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/server";
+import type { Principal } from "@shisetsu-viewer/shared/auth0";
 
 import type { DataSource, WritableDataSource } from "../data/dataSource.ts";
 import { registerGuidePrompt } from "./prompts/guide.ts";
@@ -12,9 +13,16 @@ import { registerSearchReservations } from "./tools/searchReservations.ts";
 import { registerUpsertInstitutions } from "./tools/upsertInstitutions.ts";
 import { registerUpsertReservations } from "./tools/upsertReservations.ts";
 
+export type ReservationAccess = "none" | "search" | "all";
+
+export function reservationAccessOf(principal: Principal | null): ReservationAccess {
+  if (principal?.role !== "user") return "none";
+  return principal.trial ? "search" : "all";
+}
+
 export function createServer(options: {
   dataSource: DataSource;
-  allowReservations: boolean;
+  reservations: ReservationAccess;
   write?: WritableDataSource | undefined;
 }): McpServer {
   const server = new McpServer({
@@ -31,8 +39,10 @@ export function createServer(options: {
   registerListInstitutions(server, options.dataSource);
   registerGetInstitutionDetail(server, options.dataSource);
 
-  if (options.allowReservations) {
+  if (options.reservations === "all") {
     registerGetInstitutionReservations(server, options.dataSource);
+  }
+  if (options.reservations !== "none") {
     registerSearchReservations(server, options.dataSource);
   }
 
