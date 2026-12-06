@@ -2,6 +2,7 @@ import fs from "fs/promises";
 
 import { getMunicipalityKeyByScraperTarget, getScraperTargets } from "@shisetsu-viewer/shared";
 
+import { writeTruncationRecord } from "../common/truncationRecord.ts";
 import { fetchInstitutionKeyMap, upsertReservations } from "./backend/api.ts";
 import { buildReservationRows } from "./backend/transform.ts";
 import type { FileData } from "./backend/types.ts";
@@ -40,6 +41,14 @@ for (const target of targets) {
   const { rows, unmatchedKeys } = buildReservationRows(fileData, keyMap);
   if (unmatchedKeys.length > 0) {
     console.warn(`${target}: unmatched facility keys: ${unmatchedKeys.join(", ")}`);
+    // 失敗させない。照合できた部屋の予約は保存したいうえ、ジョブが落ちると scrape の retry まで走る
+    await writeTruncationRecord({
+      municipality: target,
+      facility: "施設マスタとの照合",
+      context: {},
+      truncations: [],
+      unmatchedKeys,
+    });
   }
   console.log(`${target}: total: ${rows.length}`);
 

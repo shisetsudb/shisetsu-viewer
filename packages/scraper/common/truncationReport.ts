@@ -89,6 +89,28 @@ function missingRoomSection(records: readonly TruncationRecord[]): string[] {
   return lines;
 }
 
+function unmatchedKeySection(records: readonly TruncationRecord[]): string[] {
+  const rows = records
+    .flatMap((record) => record.unmatchedKeys.map((key) => ({ record, key })))
+    .sort(
+      (a, b) =>
+        a.record.municipality.localeCompare(b.record.municipality) || a.key.localeCompare(b.key)
+    );
+  if (rows.length === 0) return [];
+
+  const lines = [
+    "出力の施設キーが施設マスタにありません。その部屋の予約は保存されていません。部屋名が変わっていれば、施設マスタ（`data/institutions`）を直してください。",
+    "",
+    "| 自治体 | 施設キー |",
+    "|---|---|",
+    ...rows
+      .slice(0, MAX_ROWS)
+      .map(({ record, key }) => `| ${esc(record.municipality)} | ${esc(key)} |`),
+  ];
+  if (rows.length > MAX_ROWS) lines.push("", `_他 ${rows.length - MAX_ROWS} 件は省略_`);
+  return lines;
+}
+
 export function buildTruncationReport(
   collected: readonly CollectedTruncation[],
   retriedShards: readonly ShardRef[]
@@ -97,9 +119,11 @@ export function buildTruncationReport(
   const records = collected
     .filter((c) => c.phase === "retry" || !retriedShards.some((r) => sameShard(r, c)))
     .map((c) => c.record);
-  const sections = [truncationSection(records), missingRoomSection(records)].filter(
-    (lines) => lines.length > 0
-  );
+  const sections = [
+    truncationSection(records),
+    missingRoomSection(records),
+    unmatchedKeySection(records),
+  ].filter((lines) => lines.length > 0);
   if (sections.length === 0) return null;
   return sections.map((lines) => lines.join("\n")).join("\n\n");
 }
