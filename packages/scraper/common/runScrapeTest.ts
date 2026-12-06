@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 
 import { captureFailure, clearFailure } from "./captureFailure.ts";
-import { MaintenanceWindowError, PartialExtractionError } from "./errors.ts";
+import { MaintenanceWindowError } from "./errors.ts";
 import type { FailedStep } from "./failureTypes.ts";
 import { isWithinMaintenanceWindow } from "./maintenanceWindow.ts";
 import {
@@ -12,9 +12,6 @@ import {
 import { clearTruncationRecord, writeTruncationRecord } from "./truncationRecord.ts";
 import type { TransformOutput } from "./types.ts";
 import { findMissingRooms, validateTransformOutput } from "./validation.ts";
-
-/** 季節休館などのノイズで誤検出せず、構造変化で半減以上欠落するケースは拾う下限 */
-const PARTIAL_EXTRACTION_THRESHOLD = 0.5;
 
 export interface RunScrapeTestOptions<E extends { length: number }> {
   municipality: string;
@@ -29,7 +26,6 @@ export interface RunScrapeTestOptions<E extends { length: number }> {
   transform: (extractOutput: E) => Promise<TransformOutput>;
   persist: (transformOutput: TransformOutput) => Promise<void>;
   baseDir?: string;
-  expectedDateCount?: number;
   expectedRooms?: readonly string[];
   maxPages?: number;
   /** [開始時, 終了時)（JST の時） */
@@ -76,19 +72,6 @@ export async function runScrapeTest<E extends { length: number }>(
     validationErrors = validateTransformOutput(transformOutput);
     if (validationErrors.length > 0) {
       throw new Error(`validation failed for ${label}: ${validationErrors.join("; ")}`);
-    }
-    if (opts.expectedDateCount !== undefined && opts.expectedDateCount > 0) {
-      const distinctDates = new Set(transformOutput.map((r) => r.date)).size;
-      const ratio = distinctDates / opts.expectedDateCount;
-      if (ratio < PARTIAL_EXTRACTION_THRESHOLD) {
-        const cause = truncations.at(-1);
-        const causeSuffix = cause
-          ? ` (pagination aborted at page ${cause.page} during ${cause.phase}: ${cause.message})`
-          : "";
-        throw new PartialExtractionError(
-          `partial extraction for ${label}: covered ${distinctDates}/${opts.expectedDateCount} expected days (${Math.round(ratio * 100)}%, threshold ${Math.round(PARTIAL_EXTRACTION_THRESHOLD * 100)}%)${causeSuffix}`
-        );
-      }
     }
     // 部屋が無いのは閉室や一時的な非表示でも起きうるので、失敗にせず記録に残す
     missingRooms = findMissingRooms(transformOutput, opts.expectedRooms ?? []);

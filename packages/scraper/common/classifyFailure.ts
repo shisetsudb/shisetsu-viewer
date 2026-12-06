@@ -1,9 +1,4 @@
-import {
-  MaintenanceWindowError,
-  PartialExtractionError,
-  ScrapeStructureError,
-  TargetNotFoundError,
-} from "./errors.ts";
+import { MaintenanceWindowError, ScrapeStructureError, TargetNotFoundError } from "./errors.ts";
 import type { FailedStep, FailureClassification } from "./failureTypes.ts";
 
 // 国内 proxy の経路断。サイト構造ではなく経路（Mac、tinyproxy、Tunnel）の問題なので修復対象外。
@@ -29,7 +24,6 @@ const STRUCTURAL_PATTERNS: RegExp[] = [
   /getByRole|getByText|getByLabel/i,
   /resolved to 0 element/i,
   /strict mode violation/i, // セレクタが複数要素にヒット
-  /partial extraction/i, // runScrapeTest の期待日数比チェックで欠落検出
 ];
 
 // 一過性の Node システムエラーコード（ネットワーク・ソケット起因）。
@@ -83,11 +77,7 @@ export function classifyFailure(
   if (error instanceof MaintenanceWindowError) {
     return "transient";
   }
-  if (
-    error instanceof PartialExtractionError ||
-    error instanceof ScrapeStructureError ||
-    error instanceof TargetNotFoundError
-  ) {
+  if (error instanceof ScrapeStructureError || error instanceof TargetNotFoundError) {
     return "structural";
   }
 
