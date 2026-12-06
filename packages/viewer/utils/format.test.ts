@@ -4,7 +4,6 @@ import {
   formatDate,
   formatDatetime,
   formatMonthDate,
-  formatNumberWithCommas,
   formatPrice,
   formatShortDatetime,
 } from "./format";
@@ -65,21 +64,6 @@ describe("formatDatetime", () => {
   });
   test("無効な文字列は空文字を返す（throw しない）", () => {
     withErrorMock(() => expect(formatDatetime("not-a-date")).toBe(""));
-  });
-});
-
-describe("formatNumberWithCommas", () => {
-  test("empty string", () => {
-    expect(formatNumberWithCommas("")).toBe("");
-  });
-  test("zero number", () => {
-    expect(formatNumberWithCommas(0)).toBe("0");
-  });
-  test("string number", () => {
-    expect(formatNumberWithCommas("12345")).toBe("12,345");
-  });
-  test("number number", () => {
-    expect(formatNumberWithCommas(12345)).toBe("12,345");
   });
 });
 

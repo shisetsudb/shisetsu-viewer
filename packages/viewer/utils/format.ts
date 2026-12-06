@@ -70,14 +70,9 @@ export const formatShortDatetime = (datetime: string | undefined): string => {
   return parsed ? shortDatetimeFormat.format(parsed) : "";
 };
 
-export const formatNumberWithCommas = (value: string | number): string => {
+export const formatPrice = (value: string | number): string => {
   if (value !== 0 && !value) {
     return "";
   }
-  return Number(value).toLocaleString("ja-JP");
-};
-
-export const formatPrice = (value: string | number): string => {
-  const formatted = formatNumberWithCommas(value);
-  return formatted ? `¥${formatted}` : "";
+  return `¥${Number(value).toLocaleString("ja-JP")}`;
 };

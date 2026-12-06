@@ -178,7 +178,7 @@ const ReservationSearchFilters = [
 
 export type ReservationSearchFilter = (typeof ReservationSearchFilters)[number];
 
-export const getResevationSearchFilterFromUrlParam = (
+export const getReservationSearchFilterFromUrlParam = (
   filters: (string | null)[] | null | undefined
 ): ReservationSearchFilter[] => {
   return (filters ?? []).filter((filter) =>
@@ -190,7 +190,7 @@ type ReservationSearchParams = {
   municipalities: ReturnType<typeof getMunicipalitiesFromUrlParam>;
   startDate: Date;
   endDate: Date;
-  filter: ReturnType<typeof getResevationSearchFilterFromUrlParam>;
+  filter: ReturnType<typeof getReservationSearchFilterFromUrlParam>;
   availableInstruments: ReturnType<typeof getAvailableInstrumentFromUrlParam>;
   institutionSizes: ReturnType<typeof getInstitutionSizeFromUrlParam>;
 };
@@ -219,7 +219,7 @@ export const toReservationSearchParams = (
       (isSameDay(dt, maxDate) || isBefore(dt, maxDate))
         ? dt
         : addMonths(minDate, 1),
-    filter: getResevationSearchFilterFromUrlParam(f),
+    filter: getReservationSearchFilterFromUrlParam(f),
     availableInstruments: getAvailableInstrumentFromUrlParam(a),
     institutionSizes: getInstitutionSizeFromUrlParam(i),
   };
