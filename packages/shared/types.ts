@@ -119,6 +119,13 @@ export const InstitutionSize = {
 } as const;
 export type InstitutionSize = (typeof InstitutionSize)[keyof typeof InstitutionSize];
 
+export const INSTITUTION_SIZE_LABELS = {
+  [InstitutionSize.LARGE]: "大（100㎡~）",
+  [InstitutionSize.MEDIUM]: "中（50㎡~100㎡）",
+  [InstitutionSize.SMALL]: "小（~50㎡）",
+  [InstitutionSize.UNKNOWN]: "不明",
+} as const satisfies Partial<Record<InstitutionSize, string>>;
+
 export type UsageFeeEntry = {
   division: string;
   fee: number;

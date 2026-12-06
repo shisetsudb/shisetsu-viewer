@@ -1,6 +1,7 @@
 import {
   DATE_RE,
   ID_RE,
+  INSTITUTION_SIZE_LABELS,
   InstitutionSize,
   MUNICIPALITIES,
   RESERVATION_SYSTEMS,
@@ -15,14 +16,12 @@ const RESERVATION_SYSTEM_HELP = Object.values(RESERVATION_SYSTEMS)
   .map((system) => `${system.key} (${system.label})`)
   .join(", ");
 
-const INSTITUTION_SIZE_LABELS = {
-  [InstitutionSize.LARGE]: "100人以上",
-  [InstitutionSize.MEDIUM]: "50〜99人",
-  [InstitutionSize.SMALL]: "50人未満",
-};
-
-export const INSTITUTION_SIZE_HELP = Object.entries(INSTITUTION_SIZE_LABELS)
-  .map(([size, label]) => `${size} (${label})`)
+export const INSTITUTION_SIZE_HELP = [
+  InstitutionSize.LARGE,
+  InstitutionSize.MEDIUM,
+  InstitutionSize.SMALL,
+]
+  .map((size) => `${size} (${INSTITUTION_SIZE_LABELS[size]})`)
   .join(", ");
 
 // z.string().uuid() は使わない。施設 ID に RFC 4122 非準拠の UUID が含まれ、厳格検証で弾かれる。

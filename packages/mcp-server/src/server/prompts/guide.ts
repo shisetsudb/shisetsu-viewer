@@ -1,5 +1,5 @@
 import type { McpServer } from "@modelcontextprotocol/server";
-import { MUNICIPALITIES } from "@shisetsu-viewer/shared";
+import { INSTITUTION_SIZE_LABELS, MUNICIPALITIES } from "@shisetsu-viewer/shared";
 
 function buildMunicipalityTable(): string {
   return Object.values(MUNICIPALITIES)
@@ -32,9 +32,9 @@ ${buildMunicipalityTable()}
 同じ建物の部屋は \`building_id\` が同じです。\`buildingId\` に指定すると、その建物の部屋だけに絞れます。\`reservationSystem\` には予約システムのキー（例: \`tokyo-kita\`）を指定します。
 
 ### 施設サイズ
-- \`INSTITUTION_SIZE_LARGE\` — 100人以上
-- \`INSTITUTION_SIZE_MEDIUM\` — 50〜99人
-- \`INSTITUTION_SIZE_SMALL\` — 50人未満
+- \`INSTITUTION_SIZE_LARGE\` — ${INSTITUTION_SIZE_LABELS.INSTITUTION_SIZE_LARGE}
+- \`INSTITUTION_SIZE_MEDIUM\` — ${INSTITUTION_SIZE_LABELS.INSTITUTION_SIZE_MEDIUM}
+- \`INSTITUTION_SIZE_SMALL\` — ${INSTITUTION_SIZE_LABELS.INSTITUTION_SIZE_SMALL}
 
 ### 日付形式
 すべて \`YYYY-MM-DD\` 形式（例: 2026-03-15）

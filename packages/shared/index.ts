@@ -5,6 +5,7 @@ export {
   AvailabilityDivision,
   EquipmentDivision,
   InstitutionSize,
+  INSTITUTION_SIZE_LABELS,
 } from "./types.ts";
 
 export type {
