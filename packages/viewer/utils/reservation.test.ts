@@ -2,13 +2,16 @@ import { addMonths } from "date-fns";
 import { describe, expect, test } from "vitest";
 
 import { ReservationDivision } from "../constants/enums";
+import { createMockReservationSearchHit } from "../test/mocks/data";
 import { RESERVATION_MUNICIPALITIES } from "./municipality";
 import {
+  findFetchedAt,
   formatReservationMap,
   getResevationSearchFilterFromUrlParam,
   sortByReservationDivision,
   toReservationSearchParams,
   toReservationSearchQueryParams,
+  withFetchedAt,
 } from "./reservation";
 
 describe("sortByReservationDivision", () => {
@@ -57,6 +60,44 @@ describe("sortByReservationDivision", () => {
     const result = sortByReservationDivision(obj);
     expect(result[0]![0]).toBe(ReservationDivision.INVALID);
     expect(result[1]![0]).toBe(ReservationDivision.MORNING);
+  });
+});
+
+const SCRAPE_RUNS = [
+  {
+    reservation_system: "tokyo-kita",
+    municipality: "MUNICIPALITY_KITA",
+    fetched_at: "2025-06-15T01:23:45.000Z",
+  },
+  {
+    reservation_system: "tokyo-kita-cocokita",
+    municipality: "MUNICIPALITY_KITA",
+    fetched_at: "2025-06-14T00:00:00.000Z",
+  },
+];
+
+describe("findFetchedAt", () => {
+  test("予約システムが一致する取得記録の日時を返す", () => {
+    expect(findFetchedAt(SCRAPE_RUNS, "tokyo-kita-cocokita")).toBe("2025-06-14T00:00:00.000Z");
+  });
+
+  test("予約システムがないか取得記録がなければ undefined を返す", () => {
+    expect(findFetchedAt(SCRAPE_RUNS, null)).toBeUndefined();
+    expect(findFetchedAt(SCRAPE_RUNS, "tokyo-koutou")).toBeUndefined();
+  });
+});
+
+describe("withFetchedAt", () => {
+  test("部屋と日付から行の id を作り、指定した予約システムの取得日時を付ける", () => {
+    const hit = createMockReservationSearchHit();
+
+    expect(withFetchedAt([hit], SCRAPE_RUNS, () => "tokyo-kita")).toEqual([
+      {
+        id: "b3ed861c-c057-4b71-8678-93b7fea06202_2024-10-01",
+        fetched_at: "2025-06-15T01:23:45.000Z",
+        ...hit,
+      },
+    ]);
   });
 });
 

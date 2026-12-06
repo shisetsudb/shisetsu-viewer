@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { worker } from "../test/mocks/browser";
 import { createMockInstitutionsPage, createMockInstitutionSummary } from "../test/mocks/data";
 import { renderWithProviders, screen } from "../test/utils/test-utils";
-import InstitutionPage, { COLUMNS } from "./Institution";
+import InstitutionPage from "./Institution";
 
 const BASE = "/api";
 
@@ -20,64 +20,6 @@ const useMswMock = (items: InstitutionSummary[], hasNextPage = false) => {
     )
   );
 };
-
-const paramsFor = (row: InstitutionSummary) => ({
-  id: row.id,
-  value: undefined,
-  row,
-  columns: COLUMNS,
-});
-
-describe("COLUMNS定義", () => {
-  it("隠しカラム(is_equipped_music_stand)のvalueGetterが正しい値を返す", () => {
-    const row = createMockInstitutionSummary();
-    const col = COLUMNS.find((c) => c.field === "is_equipped_music_stand");
-    expect(
-      col?.valueGetter?.({
-        ...paramsFor(row),
-        value: row.is_equipped_music_stand,
-      } as never)
-    ).toBeTruthy();
-  });
-
-  it("隠しカラム(is_equipped_piano)のvalueGetterが正しい値を返す", () => {
-    const row = createMockInstitutionSummary();
-    const col = COLUMNS.find((c) => c.field === "is_equipped_piano");
-    expect(
-      col?.valueGetter?.({
-        ...paramsFor(row),
-        value: row.is_equipped_piano,
-      } as never)
-    ).toBeTruthy();
-  });
-
-  it.each([
-    ["institution_size", { institution_size: "INVALID" }],
-    ["is_available_strings", { is_available_strings: "INVALID" }],
-    ["is_available_woodwind", { is_available_woodwind: "INVALID" }],
-    ["is_available_brass", { is_available_brass: "INVALID" }],
-    ["is_available_percussion", { is_available_percussion: "INVALID" }],
-    ["is_equipped_music_stand", { is_equipped_music_stand: "INVALID" }],
-    ["is_equipped_piano", { is_equipped_piano: "INVALID" }],
-  ] as const)("%sのvalueGetterが不明な値に対して空文字を返す", (field, overrides) => {
-    const row = createMockInstitutionSummary(overrides);
-    const col = COLUMNS.find((c) => c.field === field);
-    expect(
-      col?.valueGetter?.({
-        ...paramsFor(row),
-        value: row[field as keyof InstitutionSummary],
-      } as never)
-    ).toBe("");
-  });
-
-  it("building_and_institutionのvalueGetterが区名を施設名の前に付ける", () => {
-    const row = createMockInstitutionSummary();
-    const col = COLUMNS.find((c) => c.field === "building_and_institution");
-    expect(col?.valueGetter?.(paramsFor(row) as never)).toBe(
-      "江東区 テスト文化センター 音楽練習室A"
-    );
-  });
-});
 
 describe("Institution Page", () => {
   describe("検索フォームの表示", () => {

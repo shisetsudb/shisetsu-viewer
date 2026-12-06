@@ -2,6 +2,8 @@ import { describe, expect, test } from "vitest";
 
 import {
   getMunicipalitiesFromUrlParam,
+  isReservationExcluded,
+  isSupportedMunicipality,
   RESERVATION_EXCLUDED_MUNICIPALITIES,
   RESERVATION_MUNICIPALITIES,
   SupportedMunicipalities,
@@ -149,5 +151,27 @@ describe("RESERVATION_EXCLUDED_MUNICIPALITIES", () => {
     expect(RESERVATION_EXCLUDED_MUNICIPALITIES).not.toContain("MUNICIPALITY_BUNKYO");
     expect(RESERVATION_EXCLUDED_MUNICIPALITIES).not.toContain("MUNICIPALITY_TOSHIMA");
     expect(RESERVATION_EXCLUDED_MUNICIPALITIES).not.toContain("MUNICIPALITY_EDOGAWA");
+  });
+});
+
+describe("isSupportedMunicipality", () => {
+  test("対応する自治体のキーなら true を返す", () => {
+    expect(isSupportedMunicipality("MUNICIPALITY_KOUTOU")).toBe(true);
+  });
+
+  test("対応していない文字列なら false を返す", () => {
+    expect(isSupportedMunicipality("MUNICIPALITY_UNKNOWN")).toBe(false);
+    expect(isSupportedMunicipality("")).toBe(false);
+  });
+});
+
+describe("isReservationExcluded", () => {
+  test("予約状況を扱わない自治体なら true を返す", () => {
+    expect(isReservationExcluded("MUNICIPALITY_SUGINAMI")).toBe(true);
+  });
+
+  test("予約状況を扱う自治体と対応していない文字列なら false を返す", () => {
+    expect(isReservationExcluded("MUNICIPALITY_KOUTOU")).toBe(false);
+    expect(isReservationExcluded("MUNICIPALITY_UNKNOWN")).toBe(false);
   });
 });

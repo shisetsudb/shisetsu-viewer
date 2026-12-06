@@ -1,24 +1,15 @@
 import type { InstitutionDetail } from "@shisetsu-viewer/shared";
 import { formatISO } from "date-fns";
-import {
-  Suspense,
-  use,
-  useCallback,
-  useState,
-  ViewTransition,
-  type ChangeEvent,
-  type ReactNode,
-} from "react";
+import { use, useCallback, type ReactNode } from "react";
 import { Redirect, useParams } from "wouter";
 
 import { fetchInstitutionDetail, fetchInstitutionReservations } from "../api/endpoints";
 import { Breadcrumbs } from "../components/Breadcrumbs";
+import { DetailPageLayout } from "../components/DetailPageLayout";
 import { IconButton } from "../components/IconButton";
 import { OpenInNewIcon } from "../components/icons";
 import { Input } from "../components/Input";
 import { Skeleton } from "../components/Skeleton";
-import { Tab } from "../components/Tab";
-import { TabGroup, TabPanel } from "../components/TabGroup";
 import {
   Table,
   TableBody,
@@ -28,25 +19,23 @@ import {
   TableRow,
 } from "../components/Table";
 import { ROUTES } from "../constants/routes";
-import { WIDTHS } from "../constants/styles";
-import { useAuth } from "../contexts/Auth";
 import { useCachedPromise } from "../hooks/useCachedPromise";
 import { useInfiniteScroll } from "../hooks/useInfiniteScroll";
 import { useIsMobile } from "../hooks/useIsMobile";
-import { FETCH_MORE, usePages } from "../hooks/usePages";
+import { usePages } from "../hooks/usePages";
 import { useScrapeRuns } from "../hooks/useScrapeRuns";
+import { useToday } from "../hooks/useToday";
 import { AvailabilityDivisionMap, EquipmentDivisionMap } from "../utils/enums";
 import { formatMonthDate, formatShortDatetime } from "../utils/format";
 import { isValidUuid } from "../utils/id";
 import { formatUsageFee } from "../utils/institution";
 import {
-  RESERVATION_EXCLUDED_MUNICIPALITIES,
   getReservationDivisionLabel,
   getReservationStatusLabel,
-  SupportedMunicipality,
+  isReservationExcluded,
   SupportedMunicipalityMap,
 } from "../utils/municipality";
-import { sortByReservationDivision } from "../utils/reservation";
+import { findFetchedAt, sortByReservationDivision } from "../utils/reservation";
 
 import styles from "./Detail.module.css";
 
@@ -285,12 +274,8 @@ const ReservationTabContent = ({
 };
 
 const ReservationTab = ({ id, institution }: { id: string; institution: InstitutionDetail }) => {
-  const municipality = institution.municipality as SupportedMunicipality;
-  const reservationSystem = institution.reservation_system;
   const isMobile = useIsMobile();
-  // モジュール読み込み時に確定させると、長寿命タブで日付がずれる。
-  const [today] = useState(() => new Date());
-
+  const today = useToday();
   const startDate = formatISO(today, { representation: "date" });
 
   const scrapeRunsPromise = useScrapeRuns();
@@ -308,14 +293,12 @@ const ReservationTab = ({ id, institution }: { id: string; institution: Institut
   const { sentinelRef, sentinelIndex } = useInfiniteScroll(fetchMore, reservations.length);
 
   const fetchedAt = formatShortDatetime(
-    reservationSystem
-      ? scrapeRuns.items.find((r) => r.reservation_system === reservationSystem)?.fetched_at
-      : undefined
+    findFetchedAt(scrapeRuns.items, institution.reservation_system)
   );
 
   return (
     <div className={styles["reservationContainer"]}>
-      {!reservations.length || RESERVATION_EXCLUDED_MUNICIPALITIES.includes(municipality) ? (
+      {!reservations.length || isReservationExcluded(institution.municipality) ? (
         <div className={styles["reservationNoData"]}>表示するデータが存在しません</div>
       ) : isMobile ? (
         <div className={styles["reservationCardList"]}>
@@ -434,8 +417,6 @@ const ReservationTab = ({ id, institution }: { id: string; institution: Institut
   );
 };
 
-type TabType = "institution" | "reservation";
-
 const DetailPage = () => {
   const { id } = useParams();
   if (!id || !isValidUuid(id)) {
@@ -444,69 +425,17 @@ const DetailPage = () => {
   return <DetailContent id={id} />;
 };
 
-// fallback と中身を別々に包む。Suspense ごと包むと同じ要素の update になり、
-// Skeleton の大きさから中身の大きさへ伸び縮みして、文字が拡大して見える。
 const DetailContent = ({ id }: { id: string }) => {
-  const [tab, setTab] = useState<TabType>("institution");
-  const {
-    userInfo: { anonymous, trial },
-  } = useAuth();
-
-  const handleTabChange = useCallback(
-    (_: ChangeEvent<unknown>, newValue: string) => setTab(newValue as TabType),
-    []
-  );
-
   const institution = useCachedPromise(`institution:${id}`, () => fetchInstitutionDetail(id));
 
   return (
-    <main className={styles["pageBox"]}>
-      <div className={styles["title"]}>
-        <Suspense
-          fallback={
-            <ViewTransition>
-              <Skeleton height={40} width={WIDTHS.large} />
-            </ViewTransition>
-          }
-        >
-          <ViewTransition>
-            <Title institution={institution} />
-          </ViewTransition>
-        </Suspense>
-      </div>
-      <TabGroup className={styles["tabGroup"] ?? ""} onChange={handleTabChange} value={tab}>
-        <Tab label="施設情報" value="institution" />
-        <Tab disabled={anonymous || trial} label="予約状況" value="reservation" />
-      </TabGroup>
-      <TabPanel className={styles["tabPanel"] ?? ""} currentValue={tab} tabValue="institution">
-        <Suspense
-          fallback={
-            <ViewTransition>
-              <InstitutionTab institution={undefined} loading={true} />
-            </ViewTransition>
-          }
-        >
-          <ViewTransition>
-            <InstitutionTabContent institution={institution} />
-          </ViewTransition>
-        </Suspense>
-      </TabPanel>
-      <TabPanel className={styles["tabPanel"] ?? ""} currentValue={tab} tabValue="reservation">
-        {!(anonymous || trial) && (
-          <Suspense
-            fallback={
-              <ViewTransition>
-                <ReservationLoading />
-              </ViewTransition>
-            }
-          >
-            <ViewTransition update={{ [FETCH_MORE]: "none", default: "auto" }}>
-              <ReservationTabContent id={id} institution={institution} />
-            </ViewTransition>
-          </Suspense>
-        )}
-      </TabPanel>
-    </main>
+    <DetailPageLayout
+      title={<Title institution={institution} />}
+      info={<InstitutionTabContent institution={institution} />}
+      infoFallback={<InstitutionTab institution={undefined} loading={true} />}
+      reservation={<ReservationTabContent id={id} institution={institution} />}
+      reservationFallback={<ReservationLoading />}
+    />
   );
 };
 
