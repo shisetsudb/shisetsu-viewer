@@ -8,7 +8,7 @@
   "workers_dev": true,
   "routes": [{ "pattern": "mcp.shisetsudb.com", "custom_domain": true }],
   "vars": {
-    // api の resolveRole が issuer をこの値で検証するので、packages/api/wrangler.jsonc と一致させる
+    // resolveRole が issuer をこの値で検証するので、packages/api/wrangler.jsonc と一致させる
     "AUTH0_DOMAIN": "auth.shisetsudb.com",
     "AUTH0_AUDIENCE": "https://api.shisetsudb.com/",
   },

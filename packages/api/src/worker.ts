@@ -3,10 +3,10 @@ import {
   getReservationSystem,
   type UpsertReservationsRequest,
 } from "@shisetsu-viewer/shared";
+import { verifyAccessToken, type Principal } from "@shisetsu-viewer/shared/auth0";
 import { createLocalJWKSet, type JWTVerifyGetKey } from "jose";
 
 import { authorizeAdmin } from "./auth/adminAuth.ts";
-import { verifyAccessToken, type Principal } from "./auth/auth0.ts";
 import {
   exportReservations,
   getBuildingDetail,

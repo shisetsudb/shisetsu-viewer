@@ -7,7 +7,7 @@ import {
   type OAuthHelpers,
 } from "@cloudflare/workers-oauth-provider";
 import { createMcpHandler } from "@modelcontextprotocol/server";
-import { resolveRole } from "@shisetsu-viewer/api/auth/auth0";
+import { resolveRole } from "@shisetsu-viewer/shared/auth0";
 
 import { createHttpDataSource } from "../data/httpDataSource.ts";
 import { createServer } from "../server/createServer.ts";

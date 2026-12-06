@@ -5,8 +5,7 @@
   "type": "module",
   "main": "src/worker.ts",
   "exports": {
-    ".": "./src/worker.ts",
-    "./auth/auth0": "./src/auth/auth0.ts"
+    ".": "./src/worker.ts"
   },
   "scripts": {
     "typecheck": "wrangler types && tsc",

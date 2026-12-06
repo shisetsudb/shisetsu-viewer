@@ -1,7 +1,6 @@
-import { readClaims, type Role } from "@shisetsu-viewer/shared";
 import { createRemoteJWKSet, jwtVerify, type JWTVerifyGetKey } from "jose";
 
-export type { Role };
+import { readClaims, type Role } from "./auth.ts";
 
 // ユーザー非依存なので、可変シングルトン禁止の例外としてモジュールスコープに置く
 let jwks: JWTVerifyGetKey | null = null;
