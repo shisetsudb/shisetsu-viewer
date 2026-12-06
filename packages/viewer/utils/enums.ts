@@ -1,4 +1,6 @@
-import { AvailabilityDivision, EquipmentDivision, InstitutionSize } from "../constants/enums";
+import { INSTITUTION_SIZE_LABELS } from "@shisetsu-viewer/shared";
+
+import { AvailabilityDivision, EquipmentDivision } from "../constants/enums";
 
 // DTO の列は string 型で届くので、定義にない値でも引けるようにする。
 const labelMap = <K extends string>(
@@ -17,9 +19,4 @@ export const EquipmentDivisionMap = labelMap({
   [EquipmentDivision.UNKNOWN]: "不明",
 });
 
-export const InstitutionSizeMap = labelMap({
-  [InstitutionSize.LARGE]: "大（100㎡~）",
-  [InstitutionSize.MEDIUM]: "中（50㎡~100㎡）",
-  [InstitutionSize.SMALL]: "小（~50㎡）",
-  [InstitutionSize.UNKNOWN]: "不明",
-});
+export const InstitutionSizeMap = labelMap(INSTITUTION_SIZE_LABELS);
