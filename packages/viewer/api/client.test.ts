@@ -2,7 +2,7 @@ import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 
 import { worker } from "../test/mocks/browser";
-import { apiGet } from "./client";
+import { ApiError, apiGet } from "./client";
 
 const ENDPOINT = "https://api.test.example";
 
@@ -70,6 +70,15 @@ describe("apiGet", () => {
     );
 
     await expect(apiGet(`${ENDPOINT}/v1/x`, {})).rejects.toThrow(/403/);
+  });
+
+  it("非 2xx は status を持つ ApiError を throw する", async () => {
+    worker.use(http.get(`${ENDPOINT}/v1/x`, () => new HttpResponse("not found", { status: 404 })));
+
+    const error = await apiGet(`${ENDPOINT}/v1/x`, {}).catch((e: unknown) => e);
+
+    expect(error).toBeInstanceOf(ApiError);
+    expect(error).toHaveProperty("status", 404);
   });
 
   it("2xx は JSON を返す", async () => {

@@ -237,6 +237,48 @@ describe("Building Page", () => {
     expect(screen.getByText("06/15 10:23").elements()).toHaveLength(0);
   });
 
+  it("存在しない建物の場合、見つからない旨をページ内に表示し、タブを出さない", async () => {
+    const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const consoleLogSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    worker.use(
+      http.get(
+        `${BASE}/v1/buildings/:id`,
+        () => new HttpResponse("building not found", { status: 404 })
+      )
+    );
+
+    await renderBuilding();
+
+    await expect
+      .element(screen.getByRole("heading", { name: "施設が見つかりません" }))
+      .toBeInTheDocument();
+    await expect.element(screen.getByRole("tab", { name: "施設情報" })).not.toBeInTheDocument();
+    await expect.element(screen.getByRole("alert")).not.toBeInTheDocument();
+
+    consoleSpy.mockRestore();
+    consoleLogSpy.mockRestore();
+  });
+
+  it("建物の取得がサーバーエラーで失敗した場合、汎用のエラーメッセージを表示する", async () => {
+    const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const consoleLogSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    worker.use(
+      http.get(`${BASE}/v1/buildings/:id`, () => new HttpResponse("error", { status: 500 }))
+    );
+
+    await renderBuilding();
+
+    await expect
+      .element(screen.getByRole("alert"))
+      .toHaveTextContent(
+        "予期せぬエラーが発生しました。再読み込みしてください。何度も発生する場合は管理者にお問い合わせください。"
+      );
+    await expect.element(screen.getByText("施設が見つかりません")).not.toBeInTheDocument();
+
+    consoleSpy.mockRestore();
+    consoleLogSpy.mockRestore();
+  });
+
   it("予約状況を扱わない自治体の建物では、データなしメッセージを表示する", async () => {
     useMswBuildingMock(createMockBuildingDetail({ municipality: "MUNICIPALITY_SUGINAMI" }), [
       createMockReservationSearchHit(),

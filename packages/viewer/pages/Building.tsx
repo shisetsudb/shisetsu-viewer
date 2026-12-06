@@ -161,6 +161,7 @@ const BuildingContent = ({ id }: { id: string }) => {
 
   return (
     <DetailPageLayout
+      resetKey={id}
       title={<Title building={building} />}
       info={<InfoTabContent building={building} />}
       infoFallback={<InfoLoading />}

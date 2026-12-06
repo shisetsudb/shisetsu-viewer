@@ -430,6 +430,7 @@ const DetailContent = ({ id }: { id: string }) => {
 
   return (
     <DetailPageLayout
+      resetKey={id}
       title={<Title institution={institution} />}
       info={<InstitutionTabContent institution={institution} />}
       infoFallback={<InstitutionTab institution={undefined} loading={true} />}

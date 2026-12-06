@@ -2,6 +2,9 @@ import { Component, type ReactNode, type ErrorInfo } from "react";
 
 import { Snackbar } from "../Snackbar";
 
+export const UNEXPECTED_ERROR_MESSAGE =
+  "予期せぬエラーが発生しました。再読み込みしてください。何度も発生する場合は管理者にお問い合わせください。";
+
 type Props = {
   children?: ReactNode;
   resetKey?: unknown;
@@ -35,12 +38,7 @@ export class ErrorBoundary extends Component<Props, State> {
     const { error } = this.state;
     if (error) {
       if (this.props.fallback) return this.props.fallback(error);
-      return (
-        <Snackbar
-          message="予期せぬエラーが発生しました。再読み込みしてください。何度も発生する場合は管理者にお問い合わせください。"
-          open={true}
-        />
-      );
+      return <Snackbar message={UNEXPECTED_ERROR_MESSAGE} open={true} />;
     }
 
     return this.props.children;

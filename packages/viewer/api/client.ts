@@ -17,13 +17,23 @@ function buildSearchParams(params: QueryParams): URLSearchParams {
   return sp;
 }
 
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(status: number, body: string) {
+    super(`API error ${status}: ${body.slice(0, 200)}`);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
 export async function apiGet<T>(url: string, params: QueryParams): Promise<T> {
   const sp = buildSearchParams(params);
   const qs = sp.size > 0 ? `?${sp.toString()}` : "";
   const res = await fetch(`${url}${qs}`, { headers: { Accept: "application/json" } });
   if (!res.ok) {
     const body = await res.text().catch(() => "");
-    throw new Error(`API error ${res.status}: ${body.slice(0, 200)}`);
+    throw new ApiError(res.status, body);
   }
   // BFF を経由せず SPA の index.html を掴むと 2xx の HTML が返る。
   // res.json() の "Unexpected token '<'" では原因が分からない。
