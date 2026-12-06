@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { APP_CLAIMS, HASURA_CLAIMS, readClaims } from "./auth.ts";
+import { APP_CLAIMS, readClaims } from "./auth.ts";
 
 describe("readClaims", () => {
   it("app の role が user なら user", () => {
@@ -11,14 +11,8 @@ describe("readClaims", () => {
     });
   });
 
-  it("app の role が anonymous なら、Hasura が user でも anonymous", () => {
-    assert.equal(
-      readClaims({
-        [APP_CLAIMS]: { role: "anonymous" },
-        [HASURA_CLAIMS]: { "x-hasura-default-role": "user" },
-      }).role,
-      "anonymous"
-    );
+  it("app の role が anonymous なら anonymous", () => {
+    assert.equal(readClaims({ [APP_CLAIMS]: { role: "anonymous" } }).role, "anonymous");
   });
 
   it("trial はロールに影響しない", () => {
@@ -28,10 +22,9 @@ describe("readClaims", () => {
     });
   });
 
-  it("app クレームが無ければ Hasura の既定ロールを見る", () => {
-    assert.equal(readClaims({ [HASURA_CLAIMS]: { "x-hasura-default-role": "user" } }).role, "user");
+  it("Hasura のクレームだけでは user にしない", () => {
     assert.equal(
-      readClaims({ [HASURA_CLAIMS]: { "x-hasura-default-role": "anonymous" } }).role,
+      readClaims({ "https://hasura.io/jwt/claims": { "x-hasura-default-role": "user" } }).role,
       "anonymous"
     );
   });
