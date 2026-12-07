@@ -91,14 +91,14 @@ describe("toMunicipalityUrlParam", () => {
 
 describe("RESERVATION_MUNICIPALITIES", () => {
   test("excludes reservation-excluded municipalities", () => {
-    expect(RESERVATION_MUNICIPALITIES).toHaveLength(18);
+    expect(RESERVATION_MUNICIPALITIES).toHaveLength(19);
     expect(RESERVATION_MUNICIPALITIES).not.toContain("MUNICIPALITY_SUGINAMI");
   });
 });
 
 describe("SupportedMunicipalities", () => {
-  test("has 19 entries", () => {
-    expect(SupportedMunicipalities).toHaveLength(20);
+  test("has 21 entries", () => {
+    expect(SupportedMunicipalities).toHaveLength(21);
   });
 
   test("contains all expected municipalities", () => {
@@ -130,8 +130,8 @@ describe("SupportedMunicipalityMap", () => {
     expect(SupportedMunicipalityMap["MUNICIPALITY_KAWASAKI"]).toBe("川崎市");
   });
 
-  test("has 19 entries matching SupportedMunicipalities", () => {
-    expect(Object.keys(SupportedMunicipalityMap)).toHaveLength(20);
+  test("has 21 entries matching SupportedMunicipalities", () => {
+    expect(Object.keys(SupportedMunicipalityMap)).toHaveLength(21);
   });
 });
 
