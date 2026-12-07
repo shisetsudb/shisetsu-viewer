@@ -11,7 +11,6 @@ export interface TruncationRecord {
   readonly maxPages: number | null;
   readonly truncations: readonly PaginationTruncation[];
   readonly missingRooms: readonly string[];
-  readonly unmatchedKeys: readonly string[];
   readonly capturedAt: string;
 }
 
@@ -38,7 +37,6 @@ export async function writeTruncationRecord(
     maxPages?: number;
     truncations: readonly PaginationTruncation[];
     missingRooms?: readonly string[];
-    unmatchedKeys?: readonly string[];
     now?: () => Date;
   }
 ): Promise<void> {
@@ -49,7 +47,6 @@ export async function writeTruncationRecord(
     maxPages: input.maxPages ?? null,
     truncations: input.truncations,
     missingRooms: input.missingRooms ?? [],
-    unmatchedKeys: input.unmatchedKeys ?? [],
     capturedAt: (input.now ?? (() => new Date()))().toISOString(),
   };
   try {
