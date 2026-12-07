@@ -13,9 +13,7 @@ export type ClaimsInfo = {
 };
 
 function readTrial(value: unknown): TrialStatus {
-  if (value === "active" || value === "expired") return value;
-  // boolean は Action を差し替える前に発行されたトークン
-  return value === true ? "active" : "none";
+  return value === "active" || value === "expired" ? value : "none";
 }
 
 /** 署名の検証は呼び出し側の責任 */
