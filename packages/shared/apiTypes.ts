@@ -1,4 +1,4 @@
-import type { Building, Institution } from "./types.ts";
+import type { Building, Hall, Institution } from "./types.ts";
 
 // 大文字も文字クラスに含める。i フラグは MCP ツールの JSON Schema の pattern に載らない
 export const ID_PATTERN =
@@ -39,11 +39,13 @@ export type InstitutionSummary = Pick<
   | "is_available_woodwind"
   | "is_available_brass"
   | "is_available_percussion"
+  | "is_available_practice"
   | "is_equipped_music_stand"
   | "is_equipped_piano"
 > & { updated_at: string };
 
 export type InstitutionDetail = InstitutionWithBuilding & {
+  hall: Hall | null;
   reservation_system: string | null;
   updated_at: string;
 };

@@ -1,4 +1,4 @@
-import type { Building, Institution } from "@shisetsu-viewer/shared";
+import type { Building, Hall, Institution } from "@shisetsu-viewer/shared";
 import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
 
@@ -16,6 +16,7 @@ const INST_ID = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 
 beforeEach(async () => {
   await env.DB.exec("DELETE FROM reservations");
+  await env.DB.exec("DELETE FROM halls");
   await env.DB.exec("DELETE FROM institutions");
   await env.DB.exec("DELETE FROM buildings");
   await env.DB.exec("DELETE FROM holidays");
@@ -188,12 +189,23 @@ const base: Institution = {
   is_available_woodwind: "AVAILABILITY_DIVISION_UNKNOWN",
   is_available_brass: "AVAILABILITY_DIVISION_UNKNOWN",
   is_available_percussion: "AVAILABILITY_DIVISION_UNKNOWN",
+  is_available_practice: "AVAILABILITY_DIVISION_AVAILABLE",
   is_equipped_music_stand: "EQUIPMENT_DIVISION_UNKNOWN",
   is_equipped_piano: "EQUIPMENT_DIVISION_UNKNOWN",
   website_url: "",
   layout_image_url: "",
   lottery_period: "",
   note: "",
+};
+
+const hall: Hall = {
+  seats: 646,
+  stage_width: 14.5,
+  stage_depth: null,
+  is_equipped_acoustic_shell: "EQUIPMENT_DIVISION_EQUIPPED",
+  piano: "スタインウェイ D-274",
+  dressing_rooms: null,
+  is_equipped_loading_dock: "EQUIPMENT_DIVISION_UNKNOWN",
 };
 
 describe("upsertInstitutions", () => {
@@ -261,6 +273,40 @@ describe("upsertInstitutions", () => {
       building_system_name: "赤羽会館",
       address: "北区赤羽南1-13-1",
     });
+  });
+
+  it("hall を付けると詳細 API の hall に出て、付けなければ null", async () => {
+    await upsertInstitutions(env.DB, [base]);
+    expect((await getInstitutionDetail(env.DB, INST_ID))?.hall).toBeNull();
+
+    await upsertInstitutions(env.DB, [{ ...base, hall }]);
+    expect((await getInstitutionDetail(env.DB, INST_ID))?.hall).toEqual(hall);
+  });
+
+  it("同じ hall の再送は rows_written = 0、1 列変えると更新される", async () => {
+    await upsertInstitutions(env.DB, [{ ...base, hall }]);
+    expect((await upsertInstitutions(env.DB, [{ ...base, hall }])).rowsWritten).toBe(0);
+
+    const res = await upsertInstitutions(env.DB, [{ ...base, hall: { ...hall, seats: 650 } }]);
+    expect(res.rowsWritten).toBeGreaterThanOrEqual(1);
+    expect((await getInstitutionDetail(env.DB, INST_ID))?.hall?.seats).toBe(650);
+  });
+
+  it("hall を外して送ると halls の行を消す", async () => {
+    await upsertInstitutions(env.DB, [{ ...base, hall }]);
+    await upsertInstitutions(env.DB, [base]);
+    expect((await getInstitutionDetail(env.DB, INST_ID))?.hall).toBeNull();
+    const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM halls`).first<{ n: number }>();
+    expect(row?.n).toBe(0);
+  });
+
+  it("練習に使えるかが詳細 API まで round-trip する", async () => {
+    await upsertInstitutions(env.DB, [
+      { ...base, is_available_practice: "AVAILABILITY_DIVISION_UNAVAILABLE" },
+    ]);
+    expect((await getInstitutionDetail(env.DB, INST_ID))?.is_available_practice).toBe(
+      "AVAILABILITY_DIVISION_UNAVAILABLE"
+    );
   });
 
   it("建物の欄を送ってきても無視する", async () => {

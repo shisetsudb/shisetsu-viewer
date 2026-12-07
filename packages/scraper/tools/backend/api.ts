@@ -157,8 +157,9 @@ export async function exportInstitutions(
         building_kana: _buildingKana,
         building_system_name: _buildingSystemName,
         address: _address,
+        hall,
         ...room
-      }): Institution => room
+      }): Institution => (hall ? { ...room, hall } : room)
     ),
   };
 }

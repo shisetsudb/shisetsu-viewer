@@ -11,6 +11,7 @@ import {
   type ReservationExportRow,
   type ReservationSearchHit,
   type ReservationSearchQueryParams,
+  type Hall,
   type Holiday,
   type ScrapeRun,
   type UsageFeeEntry,
@@ -84,6 +85,7 @@ interface InstitutionRow {
   is_available_woodwind: string;
   is_available_brass: string;
   is_available_percussion: string;
+  is_available_practice: string;
   is_equipped_music_stand: string;
   is_equipped_piano: string;
   website_url: string;
@@ -91,7 +93,27 @@ interface InstitutionRow {
   lottery_period: string;
   note: string;
   division_labels: string;
+  h_seats: number | null;
+  h_stage_width: number | null;
+  h_stage_depth: number | null;
+  h_is_equipped_acoustic_shell: string | null;
+  h_piano: string | null;
+  h_dressing_rooms: number | null;
+  h_is_equipped_loading_dock: string | null;
   updated_at: string;
+}
+
+function toHall(row: InstitutionRow): Hall | null {
+  if (row.h_seats === null) return null;
+  return {
+    seats: row.h_seats,
+    stage_width: row.h_stage_width,
+    stage_depth: row.h_stage_depth,
+    is_equipped_acoustic_shell: row.h_is_equipped_acoustic_shell ?? "",
+    piano: row.h_piano ?? "",
+    dressing_rooms: row.h_dressing_rooms,
+    is_equipped_loading_dock: row.h_is_equipped_loading_dock ?? "",
+  };
 }
 
 function toInstitutionDetail(row: InstitutionRow): InstitutionDetail {
@@ -117,6 +139,7 @@ function toInstitutionDetail(row: InstitutionRow): InstitutionDetail {
     is_available_woodwind: row.is_available_woodwind,
     is_available_brass: row.is_available_brass,
     is_available_percussion: row.is_available_percussion,
+    is_available_practice: row.is_available_practice,
     is_equipped_music_stand: row.is_equipped_music_stand,
     is_equipped_piano: row.is_equipped_piano,
     website_url: row.website_url,
@@ -124,6 +147,7 @@ function toInstitutionDetail(row: InstitutionRow): InstitutionDetail {
     lottery_period: row.lottery_period,
     note: row.note,
     division_labels: parseJsonObject(row.division_labels),
+    hall: toHall(row),
     reservation_system: row.b_reservation_system,
     updated_at: row.updated_at,
   };
@@ -141,6 +165,7 @@ function toInstitutionSummary(row: InstitutionRow): InstitutionSummary {
     is_available_woodwind: row.is_available_woodwind,
     is_available_brass: row.is_available_brass,
     is_available_percussion: row.is_available_percussion,
+    is_available_practice: row.is_available_practice,
     is_equipped_music_stand: row.is_equipped_music_stand,
     is_equipped_piano: row.is_equipped_piano,
     updated_at: row.updated_at,
@@ -199,13 +224,17 @@ async function fetchPage<Row, Item>(
 const INSTITUTION_COLUMNS = `
   i.*, b.prefecture AS b_prefecture, b.municipality AS b_municipality, b.name AS b_name,
   b.kana AS b_kana, b.system_name AS b_system_name, b.address AS b_address,
-  b.reservation_system AS b_reservation_system`;
+  b.reservation_system AS b_reservation_system,
+  h.seats AS h_seats, h.stage_width AS h_stage_width, h.stage_depth AS h_stage_depth,
+  h.is_equipped_acoustic_shell AS h_is_equipped_acoustic_shell, h.piano AS h_piano,
+  h.dressing_rooms AS h_dressing_rooms, h.is_equipped_loading_dock AS h_is_equipped_loading_dock`;
 
 // CROSS JOIN で建物を外側に固定する。統計が無いとプランナーが部屋を外側に選び、全件を並べ替えて LIMIT で止まらない
 const INSTITUTION_LIST_FROM = `
   SELECT ${INSTITUTION_COLUMNS}
   FROM buildings b
-  CROSS JOIN institutions i ON i.building_id = b.id`;
+  CROSS JOIN institutions i ON i.building_id = b.id
+  LEFT JOIN halls h ON h.institution_id = i.id`;
 
 const INSTITUTION_CURSOR_KEYS = [
   "municipality",
@@ -278,6 +307,7 @@ export async function getInstitutionDetail(
     .prepare(
       `SELECT ${INSTITUTION_COLUMNS}
        FROM institutions i JOIN buildings b ON b.id = i.building_id
+       LEFT JOIN halls h ON h.institution_id = i.id
        WHERE i.id = ?`
     )
     .bind(id)
