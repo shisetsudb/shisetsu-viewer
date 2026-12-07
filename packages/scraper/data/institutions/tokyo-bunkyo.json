@@ -1905,6 +1905,59 @@
     "note": ""
   },
   {
+    "id": "4390b9cf-6c82-48de-8165-bd697cbb21bf",
+    "building_id": "22df0f1a-abb1-4005-b774-9645b7157361",
+    "institution": "小ホール",
+    "institution_kana": "ショウホール",
+    "institution_system_name": "小ホール",
+    "capacity": 341,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 25000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 43000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 56000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 30000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 51000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 67000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.b-academy.jp/rental/bc/smallhall.html",
+    "layout_image_url": "https://www.b-academy.jp/rental/upload/smallzaseki.pdf",
+    "lottery_period": "7ヵ月前15日-21日",
+    "note": "席数341。料金は入場料3,000円以下の場合。舞台のみのリハーサルは半額。ピアノ（スタインウェイ D-274、ヤマハ CF-Ⅲ）と譜面台は有料"
+  },
+  {
     "id": "3d9568fe-e3f5-4d60-8455-913a4ec57403",
     "building_id": "ac4e98d8-431b-43ab-bd87-b9c68c6da6fe",
     "institution": "学習室",

@@ -90,6 +90,16 @@
     "reservation_system": "tokyo-arakawa"
   },
   {
+    "id": "9a7ba700-ff91-4337-bc4f-691556e0719c",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ARAKAWA",
+    "name": "サンパール荒川",
+    "kana": "サンパールアラカワ",
+    "system_name": "サンパール荒川",
+    "address": "荒川区荒川一丁目1番1号",
+    "reservation_system": "tokyo-arakawa"
+  },
+  {
     "id": "346e4103-079b-4f96-8529-e3e5a0346224",
     "prefecture": "PREFECTURE_TOKYO",
     "municipality": "MUNICIPALITY_ARAKAWA",
