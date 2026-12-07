@@ -3831,5 +3831,58 @@
     "layout_image_url": "",
     "lottery_period": "2ヶ月前の同じ日（一般団体は1ヶ月前の同じ日）",
     "note": ""
+  },
+  {
+    "id": "7cf738b6-c49f-4f58-aa68-ffc4f934b582",
+    "building_id": "9a7ba700-ff91-4337-bc4f-691556e0719c",
+    "institution": "小ホール",
+    "institution_kana": "ショウホール",
+    "institution_system_name": "小ホール全面（定員：３００名）",
+    "capacity": 300,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 15600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 18200,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 18200,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 19500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 22800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 22800,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.sunpearl-arakawa.com/about/hall_small/",
+    "layout_image_url": "https://www.sunpearl-arakawa.com/src/pdf/hall_small_zaseki.pdf",
+    "lottery_period": "12ヶ月前の月の1日（区外は11ヶ月前の月の1日）",
+    "note": "席数300（移動席）。使える楽器に制限があり、予約時に要相談。ピアノ（ヤマハ セミコンサート）は有料"
   }
 ]

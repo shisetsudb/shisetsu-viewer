@@ -120,6 +120,16 @@
     "reservation_system": "tokyo-bunkyo"
   },
   {
+    "id": "22df0f1a-abb1-4005-b774-9645b7157361",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_BUNKYO",
+    "name": "文京シビックホール",
+    "kana": "ブンキョウシビックホール",
+    "system_name": "シビックホール小ホール",
+    "address": "文京区春日1-16-21",
+    "reservation_system": "tokyo-bunkyo"
+  },
+  {
     "id": "ac4e98d8-431b-43ab-bd87-b9c68c6da6fe",
     "prefecture": "PREFECTURE_TOKYO",
     "municipality": "MUNICIPALITY_BUNKYO",
