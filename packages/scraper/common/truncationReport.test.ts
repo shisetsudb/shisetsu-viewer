@@ -27,6 +27,7 @@ function collected(
         { label, page: 12, phase: "goNext", message: "Timeout 15000ms exceeded.\nCall log:" },
       ],
       missingRooms: [],
+      unmatchedKeys: [],
       capturedAt: "2026-10-23T00:00:00.000Z",
     },
   };
@@ -96,5 +97,21 @@ test("打ち切りが無く出力に無い部屋だけでもレポートを返�
     []
   );
   assert.match(report ?? "", /\| tokyo-meguro \| 東山社会教育館 \| 音楽室 \|/);
+  assert.doesNotMatch(report ?? "", /\| 位置 \|/);
+});
+
+test("施設マスタに無い施設キーを別の表に出す", () => {
+  const entry = collected("scrape", "tokyo-kita", "1", "施設マスタとの照合");
+  const report = buildTruncationReport(
+    [
+      {
+        ...entry,
+        record: { ...entry.record, truncations: [], unmatchedKeys: ["会館A-新しい部屋"] },
+      },
+    ],
+    []
+  );
+  assert.match(report ?? "", /\| 自治体 \| 施設キー \|\n/);
+  assert.match(report ?? "", /\| tokyo-kita \| 会館A-新しい部屋 \|/);
   assert.doesNotMatch(report ?? "", /\| 位置 \|/);
 });
