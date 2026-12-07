@@ -8,7 +8,7 @@ describe("Authentication Flow", () => {
     it("匿名ユーザーの場合、保護されたコンテンツを表示しない", async () => {
       await renderWithProviders(<AuthGuard Component={<div>Protected Content</div>} />, {
         authConfig: {
-          userInfo: { anonymous: true, trial: false },
+          userInfo: { anonymous: true, trial: "none" },
         },
       });
 
@@ -18,7 +18,7 @@ describe("Authentication Flow", () => {
     it("認証済みユーザーの場合、保護されたコンテンツを表示する", async () => {
       await renderWithProviders(<AuthGuard Component={<div>Protected Content</div>} />, {
         authConfig: {
-          userInfo: { anonymous: false, trial: false },
+          userInfo: { anonymous: false, trial: "none" },
         },
       });
 

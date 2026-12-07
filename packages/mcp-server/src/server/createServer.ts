@@ -17,7 +17,7 @@ export type ReservationAccess = "none" | "search" | "all";
 
 export function reservationAccessOf(principal: Principal | null): ReservationAccess {
   if (principal?.role !== "user") return "none";
-  return principal.trial ? "search" : "all";
+  return principal.trial === "active" ? "search" : "all";
 }
 
 export function createServer(options: {

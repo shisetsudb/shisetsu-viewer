@@ -51,6 +51,7 @@ export const DetailPageLayout = ({
   const {
     userInfo: { anonymous, trial },
   } = useAuth();
+  const reservationDisabled = anonymous || trial === "active";
 
   const handleTabChange = useCallback(
     (_: ChangeEvent<unknown>, newValue: string) => setTab(newValue),
@@ -73,7 +74,7 @@ export const DetailPageLayout = ({
         </div>
         <TabGroup className={styles["tabGroup"] ?? ""} onChange={handleTabChange} value={tab}>
           <Tab label="施設情報" value="institution" />
-          <Tab disabled={anonymous || trial} label="予約状況" value="reservation" />
+          <Tab disabled={reservationDisabled} label="予約状況" value="reservation" />
         </TabGroup>
         <TabPanel className={styles["tabPanel"] ?? ""} currentValue={tab} tabValue="institution">
           <Suspense fallback={<ViewTransition>{infoFallback}</ViewTransition>}>
@@ -81,7 +82,7 @@ export const DetailPageLayout = ({
           </Suspense>
         </TabPanel>
         <TabPanel className={styles["tabPanel"] ?? ""} currentValue={tab} tabValue="reservation">
-          {!(anonymous || trial) && (
+          {!reservationDisabled && (
             <Suspense fallback={<ViewTransition>{reservationFallback}</ViewTransition>}>
               <ViewTransition update={{ [FETCH_MORE]: "none", default: "auto" }}>
                 {reservation}

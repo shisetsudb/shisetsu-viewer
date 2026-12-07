@@ -169,7 +169,7 @@ describe("Detail Page", () => {
       await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: true, trial: false } },
+        authConfig: { userInfo: { anonymous: true, trial: "none" } },
       });
 
       const reservationTab = screen.getByRole("tab", { name: "予約状況" });
@@ -182,7 +182,7 @@ describe("Detail Page", () => {
       await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: false, trial: true } },
+        authConfig: { userInfo: { anonymous: false, trial: "active" } },
       });
 
       const reservationTab = screen.getByRole("tab", { name: "予約状況" });
@@ -195,7 +195,7 @@ describe("Detail Page", () => {
       await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: false, trial: false } },
+        authConfig: { userInfo: { anonymous: false, trial: "none" } },
       });
 
       const reservationTab = screen.getByRole("tab", { name: "予約状況" });
@@ -221,7 +221,7 @@ describe("Detail Page", () => {
       const { user } = await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: false, trial: false } },
+        authConfig: { userInfo: { anonymous: false, trial: "none" } },
       });
 
       await expect
@@ -265,7 +265,7 @@ describe("Detail Page", () => {
       const { user } = await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: false, trial: false } },
+        authConfig: { userInfo: { anonymous: false, trial: "none" } },
       });
 
       await user.click(screen.getByRole("tab", { name: "予約状況" }));
@@ -287,7 +287,7 @@ describe("Detail Page", () => {
       const { user } = await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: false, trial: false } },
+        authConfig: { userInfo: { anonymous: false, trial: "none" } },
       });
 
       await expect
@@ -307,7 +307,7 @@ describe("Detail Page", () => {
       const { user } = await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: false, trial: false } },
+        authConfig: { userInfo: { anonymous: false, trial: "none" } },
       });
 
       await expect
@@ -327,7 +327,7 @@ describe("Detail Page", () => {
       const { user } = await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: false, trial: false } },
+        authConfig: { userInfo: { anonymous: false, trial: "none" } },
       });
 
       await expect
@@ -345,7 +345,7 @@ describe("Detail Page", () => {
       const { user } = await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: false, trial: false } },
+        authConfig: { userInfo: { anonymous: false, trial: "none" } },
       });
 
       await expect
@@ -368,7 +368,7 @@ describe("Detail Page", () => {
       const { user } = await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: false, trial: false } },
+        authConfig: { userInfo: { anonymous: false, trial: "none" } },
       });
 
       await expect
@@ -398,7 +398,7 @@ describe("Detail Page", () => {
       await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: false, trial: false } },
+        authConfig: { userInfo: { anonymous: false, trial: "none" } },
       });
 
       await expect
@@ -466,7 +466,7 @@ describe("Detail Page", () => {
       const { user } = await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: false, trial: false } },
+        authConfig: { userInfo: { anonymous: false, trial: "none" } },
       });
 
       await expect
@@ -487,7 +487,7 @@ describe("Detail Page", () => {
       const { user } = await renderWithProviders(<DetailPage />, {
         initialEntries: [`/institution/${VALID_UUID}`],
         route: "/institution/:id",
-        authConfig: { userInfo: { anonymous: false, trial: false } },
+        authConfig: { userInfo: { anonymous: false, trial: "none" } },
       });
 
       const institutionTab = screen.getByRole("tab", { name: "施設情報" });

@@ -29,7 +29,7 @@ describe("HeaderMenuButton", () => {
 
   it("anonymousユーザーの場合、予約検索がリンクでなくspanで表示される", async () => {
     const { user } = await renderWithProviders(<HeaderMenuButton />, {
-      authConfig: { userInfo: { anonymous: true, trial: false } },
+      authConfig: { userInfo: { anonymous: true, trial: "none" } },
     });
 
     await user.click(screen.getByRole("button", { name: "メニュー" }));
@@ -41,7 +41,7 @@ describe("HeaderMenuButton", () => {
 
   it("認証済みユーザーの場合、予約検索がリンクで表示される", async () => {
     const { user } = await renderWithProviders(<HeaderMenuButton />, {
-      authConfig: { userInfo: { anonymous: false, trial: false } },
+      authConfig: { userInfo: { anonymous: false, trial: "none" } },
     });
 
     await user.click(screen.getByRole("button", { name: "メニュー" }));
@@ -53,12 +53,24 @@ describe("HeaderMenuButton", () => {
 
   it("トライアルユーザーの場合、予約検索にトライアル表示が付く", async () => {
     const { user } = await renderWithProviders(<HeaderMenuButton />, {
-      authConfig: { userInfo: { anonymous: false, trial: true } },
+      authConfig: { userInfo: { anonymous: false, trial: "active" } },
     });
 
     await user.click(screen.getByRole("button", { name: "メニュー" }));
 
     await expect.element(screen.getByText("予約検索（トライアル）")).toBeInTheDocument();
+  });
+
+  it("トライアルが期限切れの場合、予約検索に終了表示が付き、リンクにならない", async () => {
+    const { user } = await renderWithProviders(<HeaderMenuButton />, {
+      authConfig: { userInfo: { anonymous: true, trial: "expired" } },
+    });
+
+    await user.click(screen.getByRole("button", { name: "メニュー" }));
+
+    const reservationText = screen.getByText("予約検索（トライアル終了）");
+    await expect.element(reservationText).toBeInTheDocument();
+    expect(reservationText.element().tagName).toBe("SPAN");
   });
 
   it("施設検索リンクが常に表示される", async () => {

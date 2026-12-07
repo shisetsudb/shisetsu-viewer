@@ -7,7 +7,7 @@ describe("readClaims", () => {
   it("app の role が user なら user", () => {
     assert.deepEqual(readClaims({ [APP_CLAIMS]: { role: "user" } }), {
       role: "user",
-      trial: false,
+      trial: "none",
     });
   });
 
@@ -16,10 +16,23 @@ describe("readClaims", () => {
   });
 
   it("trial はロールに影響しない", () => {
-    assert.deepEqual(readClaims({ [APP_CLAIMS]: { role: "user", trial: true } }), {
+    assert.deepEqual(readClaims({ [APP_CLAIMS]: { role: "user", trial: "active" } }), {
       role: "user",
-      trial: true,
+      trial: "active",
     });
+    assert.deepEqual(readClaims({ [APP_CLAIMS]: { role: "anonymous", trial: "expired" } }), {
+      role: "anonymous",
+      trial: "expired",
+    });
+  });
+
+  it("boolean の trial は旧形式として読む", () => {
+    assert.equal(readClaims({ [APP_CLAIMS]: { role: "user", trial: true } }).trial, "active");
+    assert.equal(readClaims({ [APP_CLAIMS]: { role: "user", trial: false } }).trial, "none");
+  });
+
+  it("未知の trial は none", () => {
+    assert.equal(readClaims({ [APP_CLAIMS]: { role: "user", trial: "promoted" } }).trial, "none");
   });
 
   it("Hasura のクレームだけでは user にしない", () => {
@@ -30,6 +43,6 @@ describe("readClaims", () => {
   });
 
   it("クレームが無ければ anonymous", () => {
-    assert.deepEqual(readClaims({}), { role: "anonymous", trial: false });
+    assert.deepEqual(readClaims({}), { role: "anonymous", trial: "none" });
   });
 });

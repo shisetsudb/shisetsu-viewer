@@ -1,4 +1,4 @@
-import { readClaims } from "@shisetsu-viewer/shared";
+import { readClaims, type TrialStatus } from "@shisetsu-viewer/shared";
 
 import { fromBase64Url, type Session } from "./session.ts";
 
@@ -150,7 +150,7 @@ export async function revokeRefreshToken(
 }
 
 // 署名は検証しない。トークンエンドポイントから TLS で直接受け取ったものだけを読み、検証は api が行う。
-export function readRole(accessToken: string): { anonymous: boolean; trial: boolean } {
+export function readRole(accessToken: string): { anonymous: boolean; trial: TrialStatus } {
   try {
     const [, payload] = accessToken.split(".");
     if (!payload) throw new Error("JWT ではありません");
@@ -161,6 +161,6 @@ export function readRole(accessToken: string): { anonymous: boolean; trial: bool
     const { role, trial } = readClaims(claims);
     return { anonymous: role !== "user", trial };
   } catch {
-    return { anonymous: true, trial: false };
+    return { anonymous: true, trial: "none" };
   }
 }

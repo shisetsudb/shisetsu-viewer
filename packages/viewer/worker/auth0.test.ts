@@ -133,7 +133,7 @@ describe("readRole", () => {
   it("role が user なら anonymous ではない", () => {
     expect(readRole(fakeAccessToken({ [APP]: { role: "user" } }))).toEqual({
       anonymous: false,
-      trial: false,
+      trial: "none",
     });
   });
 
@@ -142,9 +142,9 @@ describe("readRole", () => {
   });
 
   it("trial を UI 向けに別に返す", () => {
-    expect(readRole(fakeAccessToken({ [APP]: { role: "anonymous", trial: true } }))).toEqual({
+    expect(readRole(fakeAccessToken({ [APP]: { role: "anonymous", trial: "active" } }))).toEqual({
       anonymous: true,
-      trial: true,
+      trial: "active",
     });
   });
 
@@ -153,6 +153,6 @@ describe("readRole", () => {
   });
 
   it("JWT として読めなければ anonymous に倒す", () => {
-    expect(readRole("not-a-jwt")).toEqual({ anonymous: true, trial: false });
+    expect(readRole("not-a-jwt")).toEqual({ anonymous: true, trial: "none" });
   });
 });

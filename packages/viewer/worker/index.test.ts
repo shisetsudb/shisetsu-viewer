@@ -203,7 +203,7 @@ describe("/auth/me", () => {
     const { worker } = unreachable();
     const response = await send(worker, new Request("https://app.test/auth/me"));
 
-    expect(await response.json()).toEqual({ authenticated: false, anonymous: true, trial: false });
+    expect(await response.json()).toEqual({ authenticated: false, anonymous: true, trial: "none" });
     expect(response.headers.get("Cache-Control")).toBe("no-store");
   });
 
@@ -214,7 +214,7 @@ describe("/auth/me", () => {
       new Request("https://app.test/auth/me", { headers: { Cookie: await sessionCookie() } })
     );
 
-    expect(await response.json()).toEqual({ authenticated: true, anonymous: false, trial: false });
+    expect(await response.json()).toEqual({ authenticated: true, anonymous: false, trial: "none" });
     expect(calls).toHaveLength(0);
   });
 
@@ -232,7 +232,7 @@ describe("/auth/me", () => {
   });
 
   it("失効間際なら refresh し、新しい Cookie を返す", async () => {
-    const refreshed = fakeAccessToken({ [APP]: { role: "anonymous", trial: true } });
+    const refreshed = fakeAccessToken({ [APP]: { role: "anonymous", trial: "active" } });
     const { worker, calls } = fakeAuth0(
       () => new Response(JSON.stringify({ access_token: refreshed, expires_in: 86400 }))
     );
@@ -244,7 +244,11 @@ describe("/auth/me", () => {
     );
 
     expect(calls[0]?.body).toMatchObject({ grant_type: "refresh_token", refresh_token: "rt" });
-    expect(await response.json()).toEqual({ authenticated: true, anonymous: true, trial: true });
+    expect(await response.json()).toEqual({
+      authenticated: true,
+      anonymous: true,
+      trial: "active",
+    });
     const session = await unseal<Session>(
       await keys(),
       "__Host-session",

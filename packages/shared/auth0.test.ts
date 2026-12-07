@@ -54,13 +54,13 @@ describe("verifyAccessToken のロール判定", () => {
     assert.equal(await resolveRole(token), "user");
   });
 
-  it("trial: true でも role は user で、trial を別に返す", async () => {
+  it("trial が active でも role は user で、trial を別に返す", async () => {
     const token = await sign({
-      "https://app.shisetsudb.com/token/claims": { role: "user", trial: true },
+      "https://app.shisetsudb.com/token/claims": { role: "user", trial: "active" },
     });
     const principal = await verifyAccessToken(token, ENV, getKey);
     assert.equal(principal?.role, "user");
-    assert.equal(principal?.trial, true);
+    assert.equal(principal?.trial, "active");
   });
 
   it("audience 不一致 → anonymous", async () => {
@@ -99,7 +99,7 @@ describe("verifyAccessToken", () => {
     assert.deepEqual(await verifyAccessToken(token, ENV, getKey), {
       sub: "auth0|abc",
       role: "user",
-      trial: false,
+      trial: "none",
     });
   });
 
@@ -108,7 +108,7 @@ describe("verifyAccessToken", () => {
     assert.deepEqual(await verifyAccessToken(token, ENV, getKey), {
       sub: undefined,
       role: "user",
-      trial: false,
+      trial: "none",
     });
   });
 

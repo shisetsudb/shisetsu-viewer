@@ -195,7 +195,7 @@ async function handleMe(
   if (unavailable) return json({ error: "auth temporarily unavailable" }, { status: 503 });
   const body = session
     ? { authenticated: true, ...readRole(session.accessToken) }
-    : { authenticated: false, anonymous: true, trial: false };
+    : { authenticated: false, anonymous: true, trial: "none" };
   return json(body, { cookies });
 }
 

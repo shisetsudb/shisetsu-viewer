@@ -3,6 +3,7 @@
 // クレームの解釈側は auth.ts の readClaims。auth0PostLogin.test.ts が両者の往復を検証している。
 
 const APP_CLAIMS = "https://app.shisetsudb.com/token/claims";
+const TRIAL_MS = 7 * 24 * 60 * 60 * 1000;
 
 /**
  * @param {Event} event - Details about the user and the context in which they are logging in.
@@ -40,8 +41,12 @@ exports.onExecutePostLogin = async (event, api) => {
   }
 
   // setAppMetadata は同じ実行中の event.user に反映されないので、初回は値を直接決める
-  const role = isFirstLogin ? "user" : event.user.app_metadata?.role || "anonymous";
-  const trial = isFirstLogin ? true : event.user.app_metadata?.trial || false;
+  const storedRole = isFirstLogin ? "user" : event.user.app_metadata?.role || "anonymous";
+  const inTrial = isFirstLogin || event.user.app_metadata?.trial === true;
+  // 期限は app_metadata に書かず created_at から毎回求める。昇格は管理画面で trial を false にするだけで済む
+  const expired = inTrial && Date.now() - Date.parse(event.user.created_at) > TRIAL_MS;
+  const role = expired ? "anonymous" : storedRole;
+  const trial = !inTrial ? "none" : expired ? "expired" : "active";
 
   // ID トークンは誰も読まない（ブラウザは BFF の Cookie しか持たない）ので、アクセストークンにだけ載せる
   api.accessToken.setCustomClaim(APP_CLAIMS, { role, trial });

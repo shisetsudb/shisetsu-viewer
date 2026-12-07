@@ -17,7 +17,7 @@ describe("AuthGuard Component", () => {
       initialEntries: ["/protected"],
       route: "/protected",
       authConfig: {
-        userInfo: { anonymous: true, trial: false },
+        userInfo: { anonymous: true, trial: "none" },
       },
     });
 
@@ -27,7 +27,7 @@ describe("AuthGuard Component", () => {
   it("anonymous=falseの場合にラップされたComponentをレンダリングする", async () => {
     await renderWithProviders(<AuthGuard Component={<div>保護されたページ</div>} />, {
       authConfig: {
-        userInfo: { anonymous: false, trial: false },
+        userInfo: { anonymous: false, trial: "none" },
       },
     });
 
