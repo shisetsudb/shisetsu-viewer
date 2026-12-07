@@ -97,6 +97,27 @@ test("Playwright TimeoutError は name で分類（navigation は transient、�
   assert.equal(classifyFailure("extract", locatorTimeout), "structural");
 });
 
+test("クリック後の遷移待ちで止まった TimeoutError は step を問わず transient", () => {
+  const stalledNavigation = Object.assign(
+    new Error(
+      "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '次の施設' })\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n"
+    ),
+    { name: "TimeoutError" }
+  );
+  assert.equal(classifyFailure("extract", stalledNavigation), "transient");
+  assert.equal(classifyFailure("prepare", stalledNavigation), "transient");
+});
+
+test("クリック前に要素を待って止まった TimeoutError は structural", () => {
+  const missingButton = Object.assign(
+    new Error(
+      "locator.click: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: '次の施設' })\n"
+    ),
+    { name: "TimeoutError" }
+  );
+  assert.equal(classifyFailure("extract", missingButton), "structural");
+});
+
 test("国内 proxy の接続失敗は infra", () => {
   assert.equal(
     classifyFailure(
