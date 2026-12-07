@@ -1,0 +1,172 @@
+[
+  {
+    "id": "9a9f25ef-9d92-4807-b7e9-958bb2933ad3",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "板橋地域センター",
+    "kana": "イタバシチイキセンター",
+    "system_name": "板橋地域センター",
+    "address": "東京都板橋区板橋3丁目14番15号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "7239d548-e136-4415-8399-b1ebbcad6ef4",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "熊野地域センター",
+    "kana": "クマノチイキセンター",
+    "system_name": "熊野地域センター",
+    "address": "東京都板橋区熊野町40番9号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "fc106d7f-9f08-4c3f-b764-55c9a45647fb",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "仲町地域センター",
+    "kana": "ナカチョウチイキセンター",
+    "system_name": "仲町地域センター",
+    "address": "東京都板橋区仲町20番5号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "dd693214-6940-4423-856d-563a977c04e8",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "向原ホール",
+    "kana": "ムカイハラホール",
+    "system_name": "向原ホール",
+    "address": "東京都板橋区向原一丁目18番17号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "969e561f-1932-4328-9102-191ce947db97",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "志村コミュニティホール",
+    "kana": "シムラコミュニティホール",
+    "system_name": "志村コミュニティホール",
+    "address": "東京都板橋区小豆沢1丁目8番1号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "c46e72ca-c6fa-44f4-9c02-7d8617cfc50b",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "中台地域センター",
+    "kana": "ナカダイチイキセンター",
+    "system_name": "中台地域センター",
+    "address": "東京都板橋区中台一丁目44番8号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "b161a2b3-f51f-4e99-baba-dc9392071a42",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "蓮根地域センター",
+    "kana": "ハスネチイキセンター",
+    "system_name": "蓮根地域センター",
+    "address": "東京都板橋区坂下2丁目18番1号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "0462d9c2-f629-4de2-9799-13b8fb2b0a37",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "前野ホール",
+    "kana": "マエノホール",
+    "system_name": "前野ホール",
+    "address": "東京都板橋区前野町2丁目43番15号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "52379904-3502-40f1-afe6-8a0f1e3c7fc8",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "桜川地域センター",
+    "kana": "サクラガワチイキセンター",
+    "system_name": "桜川地域センター",
+    "address": "東京都板橋区東新町二丁目45番6号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "936c38a1-1eca-4cb5-9432-b62f3709316c",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "きたのホール",
+    "kana": "キタノホール",
+    "system_name": "きたのホール",
+    "address": "東京都板橋区徳丸2丁目12番12号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "e4d14258-5a61-478c-8c89-bb507297794e",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "仲宿集会所",
+    "kana": "ナカジュクシュウカイジョ",
+    "system_name": "仲宿集会所",
+    "address": "東京都板橋区仲宿3番1号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "b7604bf9-7dbd-46b0-8d1b-44c195b261be",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "成増生涯学習センター",
+    "kana": "ナリマスショウガイガクシュウセンター",
+    "system_name": "成増生涯学習センター",
+    "address": "東京都板橋区成増一丁目12番4号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "23f4b51d-1bff-4e02-a15d-7ab6e68fd29c",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "グリーンカレッジホール",
+    "kana": "グリーンカレッジホール",
+    "system_name": "グリーンカレッジホール",
+    "address": "東京都板橋区志村3-32-6",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "3a22b6e3-2adb-4d63-86e8-dbbfb6760b57",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "成増アクトホール",
+    "kana": "ナリマスアクトホール",
+    "system_name": "成増アクトホール",
+    "address": "東京都板橋区成増三丁目11番3号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "2b526250-b1b2-48f7-a643-00bc99ecf988",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "高島平区民館",
+    "kana": "タカシマダイラクミンカン",
+    "system_name": "高島平区民館",
+    "address": "東京都板橋区高島平3-12-28",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "0726d2e6-ef63-41b4-93fb-0879e13a4198",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "板橋区立文化会館",
+    "kana": "イタバシクリツブンカカイカン",
+    "system_name": "文化会館",
+    "address": "東京都板橋区大山東町51番1号",
+    "reservation_system": "tokyo-itabashi"
+  },
+  {
+    "id": "78f156b9-25a1-4e8b-970c-5a5852302bc9",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ITABASHI",
+    "name": "板橋区立グリーンホール",
+    "kana": "イタバシクリツグリーンホール",
+    "system_name": "グリーンホール",
+    "address": "東京都板橋区栄町36-1",
+    "reservation_system": "tokyo-itabashi"
+  }
+]

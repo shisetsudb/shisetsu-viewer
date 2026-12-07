@@ -108,6 +108,13 @@ export const MUNICIPALITIES = {
     label: "世田谷区",
     reservationExcluded: false,
   },
+  MUNICIPALITY_ITABASHI: {
+    key: "MUNICIPALITY_ITABASHI",
+    slug: "itabashi",
+    prefecture: "tokyo",
+    label: "板橋区",
+    reservationExcluded: false,
+  },
   MUNICIPALITY_TAITO: {
     key: "MUNICIPALITY_TAITO",
     slug: "taito",
@@ -792,6 +799,29 @@ const KATSUSHIKA_LABELS = {
   },
 } as const satisfies ReservationLabels;
 
+const ITABASHI_LABELS = {
+  reservationStatus: {
+    [ReservationStatus.VACANT]: "空き",
+    [ReservationStatus.STATUS_1]: "予約あり",
+    [ReservationStatus.STATUS_2]: "休館日",
+    [ReservationStatus.STATUS_3]: "利用不可",
+  },
+  reservationDivision: {
+    [ReservationDivision.MORNING]: "9:00-12:00",
+    [ReservationDivision.AFTERNOON]: "13:00-17:00",
+    [ReservationDivision.AFTERNOON_ONE]: "12:00-14:00",
+    [ReservationDivision.AFTERNOON_TWO]: "14:30-16:30",
+    [ReservationDivision.EVENING]: "18:00-21:30",
+    [ReservationDivision.EVENING_ONE]: "17:00-19:00",
+    [ReservationDivision.EVENING_TWO]: "19:30-21:30",
+  },
+  feeDivision: {
+    [FeeDivision.MORNING]: "午前",
+    [FeeDivision.AFTERNOON]: "午後",
+    [FeeDivision.EVENING]: "夜間",
+  },
+} as const satisfies ReservationLabels;
+
 export interface ReservationSystemConfig extends ReservationLabels {
   /** scraper の target 名。scraped なら同名のディレクトリがある */
   readonly key: string;
@@ -995,6 +1025,14 @@ export const RESERVATION_SYSTEMS = {
     ...KATSUSHIKA_LABELS,
     label: "かつしかシンフォニーヒルズ・リリオホール",
     url: "https://reserve.aserv.jp/k-mil/",
+    scraped: true,
+  },
+  "tokyo-itabashi": {
+    key: "tokyo-itabashi",
+    municipality: "MUNICIPALITY_ITABASHI",
+    ...ITABASHI_LABELS,
+    label: "ITA-リザーブ",
+    url: "https://www.itabashi-shisetsu-yoyaku.jp/eshisetsu/menu/Welcome.cgi",
     scraped: true,
   },
   "tokyo-taito": {
