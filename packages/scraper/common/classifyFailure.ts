@@ -93,6 +93,10 @@ export function classifyFailure(
     if (failedStep === "prepare" && /goto|networkidle|navigation/i.test(message)) {
       return "transient";
     }
+    // クリックは済んでいて、その後の遷移をサーバーが返さないだけ。セレクタは生きている。
+    if (/click action done[\s\S]*waiting for scheduled navigations to finish/.test(message)) {
+      return "transient";
+    }
     return "structural";
   }
 
