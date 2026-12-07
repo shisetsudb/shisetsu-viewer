@@ -7,9 +7,9 @@ import { MenuIcon } from "../icons";
 
 import styles from "./HeaderMenuButton.module.css";
 
-const DisabledReservationItem = ({ expired = false }: { expired?: boolean }) => (
+const DisabledReservationItem = () => (
   <span className={styles["menuItemDisabled"]} role="menuitem">
-    {`予約検索${expired ? "（トライアル終了）" : ""}`}
+    予約検索
   </span>
 );
 
@@ -17,7 +17,7 @@ const ReservationItem = ({ onClick }: { onClick: () => void }) => {
   const {
     userInfo: { anonymous, trial },
   } = useAuth();
-  if (anonymous) return <DisabledReservationItem expired={trial === "expired"} />;
+  if (anonymous && trial !== "expired") return <DisabledReservationItem />;
   return (
     <Link
       className={styles["menuItemLink"]}
@@ -25,7 +25,7 @@ const ReservationItem = ({ onClick }: { onClick: () => void }) => {
       role="menuitem"
       to={ROUTES.reservation}
     >
-      {`予約検索${trial === "active" ? "（トライアル）" : ""}`}
+      {`予約検索${{ active: "（トライアル）", expired: "（トライアル終了）", none: "" }[trial]}`}
     </Link>
   );
 };

@@ -61,16 +61,16 @@ describe("HeaderMenuButton", () => {
     await expect.element(screen.getByText("予約検索（トライアル）")).toBeInTheDocument();
   });
 
-  it("トライアルが期限切れの場合、予約検索に終了表示が付き、リンクにならない", async () => {
+  it("トライアルが期限切れの場合、予約検索は終了表示付きのリンクになる", async () => {
     const { user } = await renderWithProviders(<HeaderMenuButton />, {
       authConfig: { userInfo: { anonymous: true, trial: "expired" } },
     });
 
     await user.click(screen.getByRole("button", { name: "メニュー" }));
 
-    const reservationText = screen.getByText("予約検索（トライアル終了）");
-    await expect.element(reservationText).toBeInTheDocument();
-    expect(reservationText.element().tagName).toBe("SPAN");
+    const reservationLink = screen.getByText("予約検索（トライアル終了）");
+    await expect.element(reservationLink).toBeInTheDocument();
+    await expect.poll(() => reservationLink.element().tagName).toBe("A");
   });
 
   it("施設検索リンクが常に表示される", async () => {

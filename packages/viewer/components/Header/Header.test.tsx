@@ -70,15 +70,15 @@ describe("Header Component", () => {
     await expect.element(screen.getByText("予約検索（トライアル）")).toBeInTheDocument();
   });
 
-  it("trial が期限切れの場合、予約検索に（トライアル終了）が付き、リンクにならない", async () => {
+  it("trial が期限切れの場合、予約検索は（トライアル終了）付きのリンクになる", async () => {
     mockUseIsMobile.mockReturnValue(false);
     await renderWithProviders(<Header />, {
       authConfig: { userInfo: { anonymous: true, trial: "expired" } },
     });
 
-    const reservationText = screen.getByText("予約検索（トライアル終了）");
-    await expect.element(reservationText).toBeInTheDocument();
-    expect(reservationText.element().closest("a")).toBeNull();
+    await expect
+      .element(screen.getByRole("link", { name: "予約検索（トライアル終了）" }))
+      .toBeInTheDocument();
   });
 
   it("モバイルではナビゲーションリンクを表示しない", async () => {

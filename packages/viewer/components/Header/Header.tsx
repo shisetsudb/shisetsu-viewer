@@ -13,7 +13,8 @@ const ReservationLink = () => {
   const {
     userInfo: { anonymous, trial },
   } = useAuth();
-  if (anonymous) return <span>{`予約検索${trial === "expired" ? "（トライアル終了）" : ""}`}</span>;
+  if (trial === "expired") return <Link to={ROUTES.reservation}>予約検索（トライアル終了）</Link>;
+  if (anonymous) return <span>予約検索</span>;
   return (
     <Link to={ROUTES.reservation}>{`予約検索${trial === "active" ? "（トライアル）" : ""}`}</Link>
   );
