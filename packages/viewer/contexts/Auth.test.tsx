@@ -8,13 +8,13 @@ describe("loadAuthState", () => {
   it("/auth/me の応答を認証状態にする", async () => {
     worker.use(
       http.get("/auth/me", () =>
-        HttpResponse.json({ authenticated: true, anonymous: false, trial: true })
+        HttpResponse.json({ authenticated: true, anonymous: false, trial: "active" })
       )
     );
 
     await expect(loadAuthState()).resolves.toEqual({
       authenticated: true,
-      userInfo: { anonymous: false, trial: true },
+      userInfo: { anonymous: false, trial: "active" },
     });
   });
 
@@ -23,7 +23,7 @@ describe("loadAuthState", () => {
 
     await expect(loadAuthState()).resolves.toEqual({
       authenticated: false,
-      userInfo: { anonymous: true, trial: false },
+      userInfo: { anonymous: true, trial: "none" },
     });
   });
 });

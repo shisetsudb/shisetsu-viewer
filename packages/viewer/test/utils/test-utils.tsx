@@ -1,3 +1,4 @@
+import type { TrialStatus } from "@shisetsu-viewer/shared";
 import { ReactElement, ReactNode, Suspense, useState } from "react";
 import { render } from "vitest-browser-react";
 import { page, userEvent as browserUserEvent } from "vitest/browser";
@@ -9,7 +10,7 @@ import { AuthContext } from "../../contexts/Auth";
 export type AuthMockConfig = {
   pending?: boolean;
   authenticated?: boolean;
-  userInfo?: { anonymous: boolean; trial: boolean };
+  userInfo?: { anonymous: boolean; trial: TrialStatus };
 };
 
 export const MockAuthProvider = ({
@@ -24,7 +25,7 @@ export const MockAuthProvider = ({
       ? new Promise<never>(() => {})
       : Promise.resolve({
           authenticated: config.authenticated ?? true,
-          userInfo: config.userInfo ?? { anonymous: false, trial: false },
+          userInfo: config.userInfo ?? { anonymous: false, trial: "none" },
         })
   );
   return (

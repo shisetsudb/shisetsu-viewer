@@ -1,4 +1,4 @@
-import type { BuildingDetail, ReservationSearchHit } from "@shisetsu-viewer/shared";
+import type { BuildingDetail, ReservationSearchHit, TrialStatus } from "@shisetsu-viewer/shared";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Route, useLocation } from "wouter";
@@ -51,7 +51,7 @@ const useMswBuildingMock = (
   );
 };
 
-const renderBuilding = (authConfig?: { userInfo: { anonymous: boolean; trial: boolean } }) =>
+const renderBuilding = (authConfig?: { userInfo: { anonymous: boolean; trial: TrialStatus } }) =>
   renderWithProviders(
     <>
       <Route path="/building/:id">
@@ -140,7 +140,7 @@ describe("Building Page", () => {
   it("anonymousユーザーの場合、「予約状況」タブが無効になる", async () => {
     useMswBuildingMock();
 
-    await renderBuilding({ userInfo: { anonymous: true, trial: false } });
+    await renderBuilding({ userInfo: { anonymous: true, trial: "none" } });
 
     await expect.element(screen.getByRole("tab", { name: "予約状況" })).toBeDisabled();
   });
@@ -148,7 +148,7 @@ describe("Building Page", () => {
   it("trialユーザーの場合、「予約状況」タブが無効になる", async () => {
     useMswBuildingMock();
 
-    await renderBuilding({ userInfo: { anonymous: false, trial: true } });
+    await renderBuilding({ userInfo: { anonymous: false, trial: "active" } });
 
     await expect.element(screen.getByRole("tab", { name: "予約状況" })).toBeDisabled();
   });

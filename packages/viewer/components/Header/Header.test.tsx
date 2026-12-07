@@ -39,7 +39,7 @@ describe("Header Component", () => {
   it("デスクトップで予約検索リンクを表示する", async () => {
     mockUseIsMobile.mockReturnValue(false);
     await renderWithProviders(<Header />, {
-      authConfig: { userInfo: { anonymous: false, trial: false } },
+      authConfig: { userInfo: { anonymous: false, trial: "none" } },
     });
 
     const reservationLink = screen.getByText("予約検索");
@@ -52,7 +52,7 @@ describe("Header Component", () => {
   it("anonymousユーザーの場合、予約検索はリンクではなくspanとして表示される", async () => {
     mockUseIsMobile.mockReturnValue(false);
     await renderWithProviders(<Header />, {
-      authConfig: { userInfo: { anonymous: true, trial: false } },
+      authConfig: { userInfo: { anonymous: true, trial: "none" } },
     });
 
     const reservationText = screen.getByText("予約検索");
@@ -64,10 +64,21 @@ describe("Header Component", () => {
   it("trialユーザーの場合、予約検索に（トライアル）が付与される", async () => {
     mockUseIsMobile.mockReturnValue(false);
     await renderWithProviders(<Header />, {
-      authConfig: { userInfo: { anonymous: false, trial: true } },
+      authConfig: { userInfo: { anonymous: false, trial: "active" } },
     });
 
     await expect.element(screen.getByText("予約検索（トライアル）")).toBeInTheDocument();
+  });
+
+  it("trial が期限切れの場合、予約検索は（トライアル終了）付きのリンクになる", async () => {
+    mockUseIsMobile.mockReturnValue(false);
+    await renderWithProviders(<Header />, {
+      authConfig: { userInfo: { anonymous: true, trial: "expired" } },
+    });
+
+    await expect
+      .element(screen.getByRole("link", { name: "予約検索（トライアル終了）" }))
+      .toBeInTheDocument();
   });
 
   it("モバイルではナビゲーションリンクを表示しない", async () => {

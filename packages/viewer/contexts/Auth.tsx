@@ -1,20 +1,20 @@
+import type { TrialStatus } from "@shisetsu-viewer/shared";
 import { createContext, use, useState, type ReactNode } from "react";
 
 type AuthState = {
   authenticated: boolean;
-  // trial は UI だけが使い、api の認可には影響しない。
-  userInfo: { anonymous: boolean; trial: boolean };
+  userInfo: { anonymous: boolean; trial: TrialStatus };
 };
 
 type MeResponse = {
   authenticated: boolean;
   anonymous: boolean;
-  trial: boolean;
+  trial: TrialStatus;
 };
 
 const ANONYMOUS: AuthState = {
   authenticated: false,
-  userInfo: { anonymous: true, trial: false },
+  userInfo: { anonymous: true, trial: "none" },
 };
 
 export const AuthContext = createContext<Promise<AuthState>>(Promise.resolve(ANONYMOUS));

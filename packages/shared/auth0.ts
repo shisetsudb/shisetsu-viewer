@@ -1,6 +1,6 @@
 import { createRemoteJWKSet, jwtVerify, type JWTVerifyGetKey } from "jose";
 
-import { readClaims, type Role } from "./auth.ts";
+import { readClaims, type Role, type TrialStatus } from "./auth.ts";
 
 // ユーザー非依存なので、可変シングルトン禁止の例外としてモジュールスコープに置く
 let jwks: JWTVerifyGetKey | null = null;
@@ -19,7 +19,7 @@ export interface Principal {
   // Auth0 の access token には常にあるが、ロールの判定はこれに依存させない
   sub: string | undefined;
   role: Role;
-  trial: boolean;
+  trial: TrialStatus;
 }
 
 export async function verifyAccessToken(

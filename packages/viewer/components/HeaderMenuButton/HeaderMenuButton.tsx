@@ -17,7 +17,7 @@ const ReservationItem = ({ onClick }: { onClick: () => void }) => {
   const {
     userInfo: { anonymous, trial },
   } = useAuth();
-  if (anonymous) return <DisabledReservationItem />;
+  if (anonymous && trial !== "expired") return <DisabledReservationItem />;
   return (
     <Link
       className={styles["menuItemLink"]}
@@ -25,7 +25,7 @@ const ReservationItem = ({ onClick }: { onClick: () => void }) => {
       role="menuitem"
       to={ROUTES.reservation}
     >
-      {`予約検索${trial ? "（トライアル）" : ""}`}
+      {`予約検索${{ active: "（トライアル）", expired: "（トライアル終了）", none: "" }[trial]}`}
     </Link>
   );
 };

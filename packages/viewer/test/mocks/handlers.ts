@@ -18,7 +18,7 @@ export const handlers = [
     HttpResponse.json({
       authenticated: true,
       anonymous: false,
-      trial: false,
+      trial: "none",
     })
   ),
 

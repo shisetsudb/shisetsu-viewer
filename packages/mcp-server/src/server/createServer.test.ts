@@ -119,9 +119,10 @@ describe.each(ERAS)("%s のクライアント", (era, mode) => {
 describe("reservationAccessOf", () => {
   it.each([
     [null, "none"],
-    [{ sub: "a", role: "anonymous", trial: false }, "none"],
-    [{ sub: "a", role: "user", trial: true }, "search"],
-    [{ sub: "a", role: "user", trial: false }, "all"],
+    [{ sub: "a", role: "anonymous", trial: "none" }, "none"],
+    [{ sub: "a", role: "anonymous", trial: "expired" }, "none"],
+    [{ sub: "a", role: "user", trial: "active" }, "search"],
+    [{ sub: "a", role: "user", trial: "none" }, "all"],
   ] as const)("%o → %s", (principal, expected) => {
     expect(reservationAccessOf(principal)).toBe(expected);
   });
