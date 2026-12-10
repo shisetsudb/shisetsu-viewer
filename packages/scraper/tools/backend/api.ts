@@ -18,17 +18,33 @@ function requireEnv(name: string): string {
   return value;
 }
 
+class RetryableError extends Error {}
+
+async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fn();
+    } catch (error) {
+      if (attempt >= MAX_RETRIES || !(error instanceof RetryableError)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, BASE_DELAY_MS * Math.pow(2, attempt)));
+    }
+  }
+}
+
 // OIDC の環境変数は job に `permissions: id-token: write` があるときだけ注入される。
 async function getAuthHeaders(): Promise<Record<string, string>> {
   const requestUrl = process.env["ACTIONS_ID_TOKEN_REQUEST_URL"];
   const requestToken = process.env["ACTIONS_ID_TOKEN_REQUEST_TOKEN"];
   if (requestUrl && requestToken) {
     const audience = process.env["OIDC_AUDIENCE"] ?? "https://api.shisetsudb.com";
-    const res = await fetch(`${requestUrl}&audience=${encodeURIComponent(audience)}`, {
-      headers: { Authorization: `bearer ${requestToken}` },
+    const value = await withRetry(async () => {
+      const res = await fetch(`${requestUrl}&audience=${encodeURIComponent(audience)}`, {
+        headers: { Authorization: `bearer ${requestToken}` },
+      });
+      if (res.status >= 500) throw new RetryableError(`OIDC token fetch failed: ${res.status}`);
+      if (!res.ok) throw new Error(`OIDC token fetch failed: ${res.status}`);
+      return ((await res.json()) as { value: string }).value;
     });
-    if (!res.ok) throw new Error(`OIDC token fetch failed: ${res.status}`);
-    const { value } = (await res.json()) as { value: string };
     return { Authorization: `Bearer ${value}` };
   }
   return { "X-Admin-Key": requireEnv("ADMIN_API_KEY") };
@@ -43,30 +59,18 @@ interface UpsertResponse {
 async function putJson<T>(path: string, body: unknown): Promise<T> {
   const endpoint = requireEnv("API_ENDPOINT");
   const headers = { "Content-Type": "application/json", ...(await getAuthHeaders()) };
-  let lastError: unknown;
-  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-    try {
-      const res = await fetch(`${endpoint}${path}`, {
-        method: "PUT",
-        headers,
-        body: JSON.stringify(body),
-      });
-      if (res.status >= 500) throw new Error(`HTTP error! status: ${res.status}`);
-      if (!res.ok && res.status !== 202) {
-        throw new Error(`API error ${res.status}: ${await res.text()}`);
-      }
-      return (await res.json()) as T;
-    } catch (error) {
-      lastError = error;
-      const retryable = error instanceof Error && error.message.startsWith("HTTP error!");
-      if (attempt < MAX_RETRIES && retryable) {
-        await new Promise((resolve) => setTimeout(resolve, BASE_DELAY_MS * Math.pow(2, attempt)));
-      } else {
-        throw error;
-      }
+  return withRetry(async () => {
+    const res = await fetch(`${endpoint}${path}`, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify(body),
+    });
+    if (res.status >= 500) throw new RetryableError(`HTTP error! status: ${res.status}`);
+    if (!res.ok && res.status !== 202) {
+      throw new Error(`API error ${res.status}: ${await res.text()}`);
     }
-  }
-  throw lastError;
+    return (await res.json()) as T;
+  });
 }
 
 export async function upsertReservations(
