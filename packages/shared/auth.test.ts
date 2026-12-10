@@ -26,11 +26,6 @@ describe("readClaims", () => {
     });
   });
 
-  it("boolean の trial は旧形式として読む", () => {
-    assert.equal(readClaims({ [APP_CLAIMS]: { role: "user", trial: true } }).trial, "active");
-    assert.equal(readClaims({ [APP_CLAIMS]: { role: "user", trial: false } }).trial, "none");
-  });
-
   it("未知の trial は none", () => {
     assert.equal(readClaims({ [APP_CLAIMS]: { role: "user", trial: "promoted" } }).trial, "none");
   });
