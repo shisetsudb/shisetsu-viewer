@@ -54,9 +54,7 @@ const positiveInt = (description: string) =>
   z.number().int().positive().optional().describe(description);
 
 export const headcountFilterSchemas = {
-  minCapacity: positiveInt(
-    "練習会場として使える人数（定員）の下限。練習に貸さないホールは外れる"
-  ),
+  minCapacity: positiveInt("練習会場として使える人数（定員）の下限。練習に貸さないホールは外れる"),
   minSeats: positiveInt("ホールの客席数の下限。本番会場を探すときに使い、ホールでない部屋は外れる"),
 };
 
