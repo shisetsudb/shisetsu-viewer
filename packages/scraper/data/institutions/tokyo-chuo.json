@@ -113,7 +113,7 @@
     "institution": "ホール全体（舞台・客席付）",
     "institution_kana": "ホールゼンタイ（ブタイ・キャクセキヅケ）",
     "institution_system_name": "ホール全体（舞台・客席付）",
-    "capacity": 240,
+    "capacity": null,
     "area": 274,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -153,13 +153,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://chuo-shakyo.jp/facility/tsukishima#hole",
     "layout_image_url": "https://chuo-shakyo.jp/wp-content/themes/chuo-shakyo-wp-theme/assets/pdf/tsukishima-overall.pdf",
     "lottery_period": "6か月前1日に会館で抽選会",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 240,
+      "stage_width": null,
+      "stage_depth": 5.38,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "5c73ce5e-d414-42ef-b58a-597ca5820001",
@@ -275,7 +284,7 @@
     "institution": "ホール全体（舞台・客席付）",
     "institution_kana": "ホールゼンタイ（ブタイ・キャクセキヅケ）",
     "institution_system_name": "ホール全体（舞台・客席付）",
-    "capacity": 204,
+    "capacity": null,
     "area": 230.5,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -315,13 +324,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://chuo-shakyo.jp/facility/nihonbashi#hole",
     "layout_image_url": "https://chuo-shakyo.jp/wp-content/themes/chuo-shakyo-wp-theme/assets/pdf/nihonbashi-overall.pdf",
     "lottery_period": "6か月前1日に会館で抽選会",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 204,
+      "stage_width": 7.2,
+      "stage_depth": 4.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "150750fa-0f55-405f-8a2b-fbfb61078d8b",

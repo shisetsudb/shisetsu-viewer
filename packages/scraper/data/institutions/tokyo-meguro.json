@@ -59,7 +59,7 @@
     "institution": "大ホール",
     "institution_kana": "ダイホール",
     "institution_system_name": "大ホール",
-    "capacity": 1200,
+    "capacity": null,
     "area": 1307,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -99,13 +99,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/hall_l.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/hall_l_area.pdf",
     "lottery_period": "12ヶ月前抽選",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 1200,
+      "stage_width": 18.0,
+      "stage_depth": 14.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274（2台）、ヤマハ S6A、スタインウェイ M-60",
+      "dressing_rooms": 6,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "83c255ea-9992-432c-aedb-90ff36fa3478",
@@ -113,7 +122,7 @@
     "institution": "小ホール",
     "institution_kana": "ショウホール",
     "institution_system_name": "小ホール",
-    "capacity": 200,
+    "capacity": null,
     "area": 260,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -153,13 +162,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/hall_s.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/hall_s_area.pdf",
     "lottery_period": "6ヶ月前抽選",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 200,
+      "stage_width": 11.7,
+      "stage_depth": 6.2,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "ヤマハ S6A",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "234b27d8-5738-47b0-911a-66a398a3f89e",
@@ -653,7 +671,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 417,
+    "capacity": null,
     "area": 359,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -693,13 +711,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://megurokuchushokigyocenter.jp/facility/room",
     "layout_image_url": "https://megurokuchushokigyocenter.jp/wp-content/uploads/documents/heimenzu.pdf",
     "lottery_period": "4ヶ月前1日-末日抽選、3ヶ月前5日から先着",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 421,
+      "stage_width": 10.8,
+      "stage_depth": 5.4,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CF",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "e07d0beb-80c6-4104-807f-cd5ff410cc9b",

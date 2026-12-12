@@ -1945,7 +1945,7 @@
     "institution": "小ホール",
     "institution_kana": "ショウホール",
     "institution_system_name": "小ホール",
-    "capacity": 341,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1991,7 +1991,16 @@
     "website_url": "https://www.b-academy.jp/rental/bc/smallhall.html",
     "layout_image_url": "https://www.b-academy.jp/rental/upload/smallzaseki.pdf",
     "lottery_period": "7ヵ月前15日-21日",
-    "note": "席数341。料金は入場料3,000円以下の場合。舞台のみのリハーサルは半額。ピアノ（スタインウェイ D-274、ヤマハ CF-Ⅲ）と譜面台は有料"
+    "note": "席数341。料金は入場料3,000円以下の場合。舞台のみのリハーサルは半額。ピアノ（スタインウェイ D-274、ヤマハ CF-Ⅲ）と譜面台は有料",
+    "hall": {
+      "seats": 341,
+      "stage_width": 12.9,
+      "stage_depth": 4.9,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "スタインウェイ D-274、ヤマハ CF-III",
+      "dressing_rooms": 4,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "3d9568fe-e3f5-4d60-8455-913a4ec57403",
