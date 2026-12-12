@@ -347,6 +347,7 @@ describe("admin PUT の行の検証", () => {
     is_available_woodwind: "AVAILABILITY_DIVISION_AVAILABLE",
     is_available_brass: "AVAILABILITY_DIVISION_UNAVAILABLE",
     is_available_percussion: "AVAILABILITY_DIVISION_UNKNOWN",
+    is_available_practice: "AVAILABILITY_DIVISION_AVAILABLE",
     is_equipped_music_stand: "EQUIPMENT_DIVISION_EQUIPPED",
     is_equipped_piano: "EQUIPMENT_DIVISION_UNEQUIPPED",
     website_url: "",
@@ -354,6 +355,15 @@ describe("admin PUT の行の検証", () => {
     lottery_period: "",
     note: "",
     division_labels: { RESERVATION_DIVISION_MORNING: "9:00-12:00" },
+  };
+  const hall = {
+    seats: 300,
+    stage_width: null,
+    stage_depth: null,
+    is_equipped_acoustic_shell: "EQUIPMENT_DIVISION_UNKNOWN",
+    piano: "",
+    dressing_rooms: null,
+    is_equipped_loading_dock: "EQUIPMENT_DIVISION_UNKNOWN",
   };
 
   it("予約の date が YYYY-MM-DD でない行があれば、行番号と欄を 400 で返し、どの行も書かない", async () => {
@@ -400,6 +410,10 @@ describe("admin PUT の行の検証", () => {
       ["weekday_usage_fee", [{ division: "RESERVATION_DIVISION_MORNING", fee: 1000 }]],
       ["holiday_usage_fee", [{ division: "FEE_DIVISION_MORNING", fee: "1000" }]],
       ["division_labels", { FEE_DIVISION_MORNING: "9:00-12:00" }],
+      ["is_available_practice", "EQUIPMENT_DIVISION_EQUIPPED"],
+      ["hall", { seats: 300 }],
+      ...[0, -1, 12.5].map((seats) => ["hall", { ...hall, seats }] as const),
+      ["hall", { ...hall, dressing_rooms: 0 }],
     ] as const) {
       const res = await putAdmin("institutions", [institution, { ...institution, [field]: value }]);
       expect(res.status).toBe(400);

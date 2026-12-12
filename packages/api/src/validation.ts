@@ -10,6 +10,7 @@ import {
   ReservationDivision,
   ReservationStatus,
   type Building,
+  type Hall,
   type Holiday,
   type Institution,
   type UpsertReservationsRequest,
@@ -23,6 +24,7 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 const isString: Check = (value) => typeof value === "string";
 const isNumber: Check = (value) => typeof value === "number" && Number.isFinite(value);
+const isPositiveInteger: Check = (value) => Number.isInteger(value) && (value as number) > 0;
 const nullable =
   (check: Check): Check =>
   (value) =>
@@ -66,6 +68,16 @@ export const RESERVATION_ROW: Schema<UpsertReservationsRequest["rows"][number]> 
   reservation: recordOf(reservationDivision, oneOf(Object.values(ReservationStatus))),
 };
 
+const HALL: Schema<Hall> = {
+  seats: isPositiveInteger,
+  stage_width: nullable(isNumber),
+  stage_depth: nullable(isNumber),
+  is_equipped_acoustic_shell: equipment,
+  piano: isString,
+  dressing_rooms: nullable(isPositiveInteger),
+  is_equipped_loading_dock: equipment,
+};
+
 export const INSTITUTION_ROW: Schema<Institution> = {
   id,
   building_id: id,
@@ -83,6 +95,7 @@ export const INSTITUTION_ROW: Schema<Institution> = {
   is_available_woodwind: availability,
   is_available_brass: availability,
   is_available_percussion: availability,
+  is_available_practice: availability,
   is_equipped_music_stand: equipment,
   is_equipped_piano: equipment,
   website_url: isString,
@@ -90,6 +103,7 @@ export const INSTITUTION_ROW: Schema<Institution> = {
   lottery_period: isString,
   note: isString,
   division_labels: nullable(recordOf(reservationDivision, isString)),
+  hall: nullable(shape<Hall>(HALL)),
 };
 
 export const BUILDING_ROW: Schema<Building> = {

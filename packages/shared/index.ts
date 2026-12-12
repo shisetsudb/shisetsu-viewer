@@ -15,6 +15,7 @@ export type {
   TransformOutput,
   UsageFeeEntry,
   Building,
+  Hall,
   Institution,
 } from "./types.ts";
 

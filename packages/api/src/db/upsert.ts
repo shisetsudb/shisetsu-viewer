@@ -70,6 +70,7 @@ const INSTITUTION_COLUMNS = [
   "is_available_woodwind",
   "is_available_brass",
   "is_available_percussion",
+  "is_available_practice",
   "is_equipped_music_stand",
   "is_equipped_piano",
   "website_url",
@@ -79,6 +80,16 @@ const INSTITUTION_COLUMNS = [
   "division_labels",
 ] as const;
 
+const HALL_COLUMNS = [
+  "seats",
+  "stage_width",
+  "stage_depth",
+  "is_equipped_acoustic_shell",
+  "piano",
+  "dressing_rooms",
+  "is_equipped_loading_dock",
+] as const;
+
 const JSON_COLUMN_DEFAULTS: Readonly<Record<string, unknown>> = {
   fee_divisions: [],
   weekday_usage_fee: [],
@@ -86,8 +97,8 @@ const JSON_COLUMN_DEFAULTS: Readonly<Record<string, unknown>> = {
   division_labels: {},
 };
 
-function upsertSql(table: string, columns: readonly string[]): string {
-  const insertCols = ["id", ...columns];
+function upsertSql(table: string, columns: readonly string[], key = "id"): string {
+  const insertCols = [key, ...columns];
   const selectExprs = insertCols.map((c) => `je.value ->> '$.${c}'`);
   const setClause = columns.map((c) => `${c} = excluded.${c}`).join(",\n         ");
   const changeGuard = columns
@@ -97,7 +108,7 @@ function upsertSql(table: string, columns: readonly string[]): string {
        SELECT ${selectExprs.join(", ")}
        FROM json_each(?1) AS je
        WHERE TRUE
-       ON CONFLICT (id) DO UPDATE SET
+       ON CONFLICT (${key}) DO UPDATE SET
          ${setClause},
          updated_at = ${NOW}
        WHERE ${changeGuard}`;
@@ -105,6 +116,9 @@ function upsertSql(table: string, columns: readonly string[]): string {
 
 const BUILDING_UPSERT_SQL = upsertSql("buildings", BUILDING_COLUMNS);
 const INSTITUTION_UPSERT_SQL = upsertSql("institutions", INSTITUTION_COLUMNS);
+const HALL_UPSERT_SQL = upsertSql("halls", HALL_COLUMNS, "institution_id");
+const HALL_DELETE_SQL = `DELETE FROM halls
+       WHERE institution_id IN (SELECT je.value FROM json_each(?1) AS je)`;
 
 export async function upsertBuildings(db: D1Database, rows: Building[]): Promise<UpsertResult> {
   if (rows.length === 0) return { rowsWritten: 0 };
@@ -137,8 +151,20 @@ export async function upsertInstitutions(
       return record;
     })
   );
-  const result = await db.prepare(INSTITUTION_UPSERT_SQL).bind(payload).run();
-  return { rowsWritten: rowsWritten(result) };
+  const halls = rows.flatMap((row) => {
+    if (!row.hall) return [];
+    const record: Record<string, unknown> = { institution_id: row.id };
+    for (const c of HALL_COLUMNS) record[c] = row.hall[c] ?? null;
+    return [record];
+  });
+  const notHalls = rows.filter((row) => !row.hall).map((row) => row.id);
+  // halls は institutions を外部キーで指すので、部屋を先に書く
+  const results = await db.batch([
+    db.prepare(INSTITUTION_UPSERT_SQL).bind(payload),
+    db.prepare(HALL_UPSERT_SQL).bind(JSON.stringify(halls)),
+    db.prepare(HALL_DELETE_SQL).bind(JSON.stringify(notHalls)),
+  ]);
+  return { rowsWritten: results.reduce((sum, result) => sum + rowsWritten(result), 0) };
 }
 
 export async function upsertHolidays(

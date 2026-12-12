@@ -143,6 +143,16 @@ export type Building = {
   reservation_system: string | null;
 };
 
+export type Hall = {
+  seats: number;
+  stage_width: number | null; // m
+  stage_depth: number | null; // m
+  is_equipped_acoustic_shell: string;
+  piano: string;
+  dressing_rooms: number | null;
+  is_equipped_loading_dock: string;
+};
+
 export type Institution = {
   id: string;
   building_id: string;
@@ -159,6 +169,7 @@ export type Institution = {
   is_available_woodwind: string;
   is_available_brass: string;
   is_available_percussion: string;
+  is_available_practice: string;
   is_equipped_music_stand: string;
   is_equipped_piano: string;
   website_url: string;
@@ -167,6 +178,7 @@ export type Institution = {
   note: string;
   /** キーに無い区分は予約システムの reservationDivision に落ちる。同じ予約システムでも部屋ごとに時刻が違うとき用 */
   division_labels?: Partial<Record<string, string>>;
+  hall?: Hall | null;
 };
 
 export type Division = ReservationDivision;
