@@ -1706,6 +1706,210 @@
     }
   },
   {
+    "id": "612bcb77-94cc-4c87-8853-57c32c104c9d",
+    "building_id": "72dbb913-628d-4c5c-addb-a10bb846ec59",
+    "institution": "モーツァルトホール（全席）",
+    "institution_kana": "モーツァルトホールゼンセキ",
+    "institution_system_name": "ホール（全席）",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 60000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 120000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 150000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 72000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 144000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 180000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "http://www.k-mil.gr.jp/institution/symphony/index.html",
+    "layout_image_url": "http://www.k-mil.gr.jp/institution/symphony/pdf_202506/mz_heimen.pdf",
+    "lottery_period": "19ヶ月前の1日-10日抽選（文化・芸術目的）、18ヶ月前の1日から随時",
+    "note": "1,318席（オーケストラピット使用時1,178席）。随時予約は2023-03-23から窓口・電話のみ（Web は抽選申込みだけ）。練習目的で舞台のみの利用は別枠（6ヶ月前の1日から）。料金は通常利用（物品販売・営業目的は2倍）。ピアノ スタインウェイ D-274・ベーゼンドルファー 290（各10,000円）、ティンパニー、音響反射板（10,000円）",
+    "division_labels": {
+      "RESERVATION_DIVISION_MORNING": "9:00-12:00",
+      "RESERVATION_DIVISION_AFTERNOON": "13:00-17:00",
+      "RESERVATION_DIVISION_EVENING": "18:00-22:00"
+    },
+    "hall": {
+      "seats": 1318,
+      "stage_width": 20.1,
+      "stage_depth": 15.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、ベーゼンドルファー 290 Imperial",
+      "dressing_rooms": 7,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
+  },
+  {
+    "id": "96cc5566-5d11-4b3c-b6c8-cb6e5c54a352",
+    "building_id": "72dbb913-628d-4c5c-addb-a10bb846ec59",
+    "institution": "モーツァルトホール（1階のみ）",
+    "institution_kana": "モーツァルトホール1カイノミ",
+    "institution_system_name": "ホール（１階のみ）",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 42000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 84000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 105000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 50400,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 100800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 126000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "http://www.k-mil.gr.jp/institution/symphony/index.html",
+    "layout_image_url": "http://www.k-mil.gr.jp/institution/symphony/pdf_202506/mz_heimen.pdf",
+    "lottery_period": "19ヶ月前の1日-10日抽選（文化・芸術目的）、18ヶ月前の1日から随時",
+    "note": "1階席のみ770席（オーケストラピット使用時630席）。随時予約は2023-03-23から窓口・電話のみ（Web は抽選申込みだけ）。練習目的で舞台のみの利用は別枠（6ヶ月前の1日から）。料金は通常利用（物品販売・営業目的は2倍）。ピアノ スタインウェイ D-274・ベーゼンドルファー 290（各10,000円）、ティンパニー、音響反射板（10,000円）",
+    "division_labels": {
+      "RESERVATION_DIVISION_MORNING": "9:00-12:00",
+      "RESERVATION_DIVISION_AFTERNOON": "13:00-17:00",
+      "RESERVATION_DIVISION_EVENING": "18:00-22:00"
+    },
+    "hall": {
+      "seats": 770,
+      "stage_width": 20.1,
+      "stage_depth": 15.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、ベーゼンドルファー 290 Imperial",
+      "dressing_rooms": 7,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
+  },
+  {
+    "id": "790c3c46-0dbb-4194-afed-bdca264cc077",
+    "building_id": "72dbb913-628d-4c5c-addb-a10bb846ec59",
+    "institution": "アイリスホール",
+    "institution_kana": "アイリスホール",
+    "institution_system_name": "ホール(全席)",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 13000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 26000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 33000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 15600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 31200,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 39000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "http://www.k-mil.gr.jp/institution/symphony/index.html",
+    "layout_image_url": "http://www.k-mil.gr.jp/institution/symphony/pdf_202506/iris_butai.pdf",
+    "lottery_period": "13ヶ月前の1日-10日抽選（文化・芸術目的）、12ヶ月前の1日から随時",
+    "note": "298席（可動席127を収納すると171席）。オープンステージ、反響板は常設。練習目的で舞台のみの利用は別枠（6ヶ月前の1日から）。料金は通常利用（物品販売・営業目的は2倍）。ピアノ スタインウェイ D-274（10,000円）・ヤマハ CFIIIS（5,000円）、ティンパニー",
+    "division_labels": {
+      "RESERVATION_DIVISION_MORNING": "9:00-12:00",
+      "RESERVATION_DIVISION_AFTERNOON": "13:00-17:00",
+      "RESERVATION_DIVISION_EVENING": "18:00-22:00"
+    },
+    "hall": {
+      "seats": 298,
+      "stage_width": 11.3,
+      "stage_depth": 7.144,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、ヤマハ CFIIIS",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
+  },
+  {
     "id": "491b83c9-571c-4801-be02-c5d7274c3be0",
     "building_id": "7099e766-7dd7-4d57-812d-7aa352c5cd15",
     "institution": "リハーサル室",
@@ -1762,6 +1966,74 @@
       "RESERVATION_DIVISION_MORNING": "9:00-12:00",
       "RESERVATION_DIVISION_AFTERNOON": "13:00-17:00",
       "RESERVATION_DIVISION_EVENING": "18:00-22:00"
+    }
+  },
+  {
+    "id": "d3bbaccb-7709-46d5-841a-f8268499b3fc",
+    "building_id": "7099e766-7dd7-4d57-812d-7aa352c5cd15",
+    "institution": "リリオホール",
+    "institution_kana": "リリオホール",
+    "institution_system_name": "リリオホール(全席)",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 20000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 40000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 50000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 24000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 48000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 60000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "http://www.k-mil.gr.jp/institution/lirio/index.html",
+    "layout_image_url": "http://www.k-mil.gr.jp/institution/lirio/pdf/butai.pdf",
+    "lottery_period": "13ヶ月前の1日-10日抽選（文化・芸術目的）、12ヶ月前の1日から随時",
+    "note": "610席（前2列の椅子を外すと562席）。舞台奥行は有効約12m。練習目的で舞台のみの利用は別枠（6ヶ月前の1日から）。ピアノ スタインウェイ D-274（10,000円）・ヤマハ S-6（2,000円）、ティンパニー、仮設反響板。搬入は搬入エレベーター",
+    "division_labels": {
+      "RESERVATION_DIVISION_MORNING": "9:00-12:00",
+      "RESERVATION_DIVISION_AFTERNOON": "13:00-17:00",
+      "RESERVATION_DIVISION_EVENING": "18:00-22:00"
+    },
+    "hall": {
+      "seats": 610,
+      "stage_width": 13,
+      "stage_depth": 16.19,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、ヤマハ S-6",
+      "dressing_rooms": 6,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
     }
   }
 ]
