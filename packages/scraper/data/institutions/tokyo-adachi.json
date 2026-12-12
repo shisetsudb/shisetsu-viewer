@@ -64,7 +64,7 @@
     "institution": "講堂",
     "institution_kana": "コウドウ",
     "institution_system_name": "講堂",
-    "capacity": 198,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -104,7 +104,7 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.adachi-shogakucenter.net/facilities/",
@@ -115,6 +115,15 @@
       "RESERVATION_DIVISION_MORNING": "9:00-12:30",
       "RESERVATION_DIVISION_AFTERNOON": "13:00-17:30",
       "RESERVATION_DIVISION_EVENING": "18:00-21:30"
+    },
+    "hall": {
+      "seats": 198,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "",
+      "dressing_rooms": null,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
     }
   },
   {
@@ -192,7 +201,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 306,
+    "capacity": null,
     "area": 237,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -232,7 +241,7 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.adachi-takenotsukacenter.net/hall/",
@@ -243,6 +252,15 @@
       "RESERVATION_DIVISION_MORNING": "9:00-12:30",
       "RESERVATION_DIVISION_AFTERNOON": "13:00-17:00",
       "RESERVATION_DIVISION_EVENING": "17:30-21:30"
+    },
+    "hall": {
+      "seats": 306,
+      "stage_width": 9.5,
+      "stage_depth": 5.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
     }
   },
   {

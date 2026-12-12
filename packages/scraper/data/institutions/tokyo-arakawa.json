@@ -3309,7 +3309,7 @@
     "institution": "ムーブホール",
     "institution_kana": "ムーブホール",
     "institution_system_name": "ムーブホール",
-    "capacity": 296,
+    "capacity": null,
     "area": 230,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -3355,7 +3355,16 @@
     "website_url": "https://www.sunny-move.jp/move/",
     "layout_image_url": "https://www.sunny-move.jp/move/download/pdf/3f_02_01hall_heimenzu_5retu.pdf",
     "lottery_period": "11ヶ月前",
-    "note": "席数296"
+    "note": "席数296",
+    "hall": {
+      "seats": 296,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、ヤマハ C5",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "9e24b347-d688-489d-81ed-eb91f8bcc972",
@@ -3897,7 +3906,7 @@
     "institution": "小ホール",
     "institution_kana": "ショウホール",
     "institution_system_name": "小ホール全面（定員：３００名）",
-    "capacity": 300,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -3937,12 +3946,21 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.sunpearl-arakawa.com/about/hall_small/",
     "layout_image_url": "https://www.sunpearl-arakawa.com/src/pdf/hall_small_zaseki.pdf",
     "lottery_period": "12ヶ月前の月の1日（区外は11ヶ月前の月の1日）",
-    "note": "席数300（移動席）。使える楽器に制限があり、予約時に要相談。ピアノ（ヤマハ セミコンサート）は有料"
+    "note": "席数300（移動席）。使える楽器に制限があり、予約時に要相談。ピアノ（ヤマハ セミコンサート）は有料",
+    "hall": {
+      "seats": 300,
+      "stage_width": 8.0,
+      "stage_depth": 4.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "ヤマハ セミコンサート",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   }
 ]

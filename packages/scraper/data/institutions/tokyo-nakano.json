@@ -5,7 +5,7 @@
     "institution": "大ホール",
     "institution_kana": "ダイホール",
     "institution_system_name": "大ホール",
-    "capacity": 1292,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [],
@@ -15,13 +15,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
     "website_url": "https://www.naka-lab.jp/facilities/nakano-zero",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "残響時間約2.5秒（500Hz）。クラシック音楽の演奏に適したホール"
+    "note": "残響時間約2.5秒（500Hz）。クラシック音楽の演奏に適したホール",
+    "hall": {
+      "seats": 1292,
+      "stage_width": 18.0,
+      "stage_depth": 14.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、ベーゼンドルファー 290、ヤマハ CF3、ヤマハ C5E",
+      "dressing_rooms": 6,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "0fa139ea-cfc2-45b1-b9ab-9d25629732f5",
@@ -29,7 +38,7 @@
     "institution": "小ホール",
     "institution_kana": "ショウホール",
     "institution_system_name": "小ホール",
-    "capacity": 501,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [],
@@ -39,13 +48,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
     "website_url": "https://www.naka-lab.jp/facilities/nakano-zero",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 501,
+      "stage_width": 12.0,
+      "stage_depth": 7.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、ヤマハ CF",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "087ea7be-ada1-4838-9650-233631a5d4de",
@@ -197,7 +215,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 110,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [],
@@ -207,13 +225,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
     "website_url": "https://www.naka-lab.jp/facilities/geino-theater",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 110,
+      "stage_width": 6.0,
+      "stage_depth": 4.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "ヤマハ A1",
+      "dressing_rooms": 1,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "08cde859-e50f-44b1-ad6a-d86fee90f953",
@@ -221,7 +248,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 216,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [],
@@ -231,13 +258,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
     "website_url": "https://www.naka-lab.jp/facilities/nogata-hall",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 217,
+      "stage_width": 10.5,
+      "stage_depth": 7.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ S6",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "6a88a7e1-52b8-4ec8-9cce-34559b7ca1e8",

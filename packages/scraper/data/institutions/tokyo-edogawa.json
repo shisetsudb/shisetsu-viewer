@@ -113,7 +113,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 501,
+    "capacity": null,
     "area": 714,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -153,13 +153,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_UNAVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.city.edogawa.tokyo.jp/e034/kuseijoho/gaiyo/shisetsuguide/bunya/kuyakusho/c_kasai/room.html",
     "layout_image_url": "https://www.city.edogawa.tokyo.jp/e034/kuseijoho/gaiyo/shisetsuguide/bunya/kuyakusho/c_kasai/map.html",
     "lottery_period": "5ヶ月前抽選",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 501,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "611d59d7-f428-429c-94a0-e3a4b747045b",
@@ -527,7 +536,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 386,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -567,13 +576,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.city.edogawa.tokyo.jp/e035/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_koiwa_urban/guide.html",
     "layout_image_url": "https://www.city.edogawa.tokyo.jp/documents/6717/butai.pdf",
     "lottery_period": "11ヶ月前抽選",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 386,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ベーゼンドルファー 290",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "130d4937-b14b-4ba8-9be5-b9cb81b24ec7",
@@ -725,7 +743,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 300,
+    "capacity": null,
     "area": 501,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -771,7 +789,16 @@
     "website_url": "https://www.city.edogawa.tokyo.jp/e033/kuseijoho/gaiyo/shisetsuguide/bunya/kuyakusho/c_komatsugawa/guide.html",
     "layout_image_url": "https://www.city.edogawa.tokyo.jp/e033/kuseijoho/gaiyo/shisetsuguide/bunya/kuyakusho/c_komatsugawa/map.html",
     "lottery_period": "5ヶ月前抽選",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 300,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "",
+      "dressing_rooms": null,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "f346b65a-a39e-4436-9ab3-c44dd861732b",
@@ -815,7 +842,7 @@
     "institution": "多目的ホール",
     "institution_kana": "タモクテキホール",
     "institution_system_name": "多目的ホール",
-    "capacity": 351,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -837,13 +864,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.city.edogawa.tokyo.jp/e033/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_komatsugawasakura/guide.html",
     "layout_image_url": "https://www.city.edogawa.tokyo.jp/e033/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_komatsugawasakura/map.html",
     "lottery_period": "11ヶ月前抽選",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 351,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "4df188ed-72e6-4d55-9cba-a4f5db2abcc4",
@@ -995,7 +1031,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 320,
+    "capacity": null,
     "area": 310,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1035,13 +1071,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.city.edogawa.tokyo.jp/e037/kuseijoho/gaiyo/shisetsuguide/bunya/kuyakusho/c_shishibone/guide.html",
     "layout_image_url": "https://www.city.edogawa.tokyo.jp/e037/kuseijoho/gaiyo/shisetsuguide/bunya/kuyakusho/c_shishibone/map.html",
     "lottery_period": "5ヶ月前抽選",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 282,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "",
+      "dressing_rooms": null,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "27d0e2e0-3bf0-4536-9a5f-048f6c14c928",
@@ -1337,7 +1382,7 @@
     "institution": "小ホール",
     "institution_kana": "ショウホール",
     "institution_system_name": "小ホール",
-    "capacity": 502,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1377,13 +1422,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://edogawa-bunkacenter.jp/facilities/hall2/",
     "layout_image_url": "https://edogawa-bunkacenter.jp/wp-content/uploads/2026/07/smallhall_seat.pdf",
     "lottery_period": "12ヶ月前抽選",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 502,
+      "stage_width": 12.0,
+      "stage_depth": 12.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ、ヤマハ CF",
+      "dressing_rooms": 4,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "e0564417-1513-4351-b52c-55d47fa11a61",
@@ -1391,7 +1445,7 @@
     "institution": "大ホール",
     "institution_kana": "ダイホール",
     "institution_system_name": "大ホール",
-    "capacity": 1497,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1431,13 +1485,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://edogawa-bunkacenter.jp/facilities/hall/",
     "layout_image_url": "https://edogawa-bunkacenter.jp/wp-content/uploads/2026/07/largehall_seat.pdf",
     "lottery_period": "12ヶ月前抽選",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 1497,
+      "stage_width": 18.0,
+      "stage_depth": 18.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ、ヤマハ CF",
+      "dressing_rooms": 8,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "0dd5f8ee-e798-4747-bef8-e7df5adc8298",
@@ -1571,7 +1634,7 @@
     "institution": "小ホール",
     "institution_kana": "ショウホール",
     "institution_system_name": "小ホール",
-    "capacity": 300,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1611,13 +1674,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.towerhall.jp/1facility/facility-up.html",
     "layout_image_url": "https://www.towerhall.jp/tower/wp-content/uploads/2022/04/hallsmall-za.jpg",
     "lottery_period": "12ヶ月前抽選",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 300,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CFIIIS",
+      "dressing_rooms": 4,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "9ba5c32f-df8e-ff23-0e2f-a36d7fea6e59",
@@ -1625,7 +1697,7 @@
     "institution": "大ホール",
     "institution_kana": "ダイホール",
     "institution_system_name": "大ホール",
-    "capacity": 750,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1665,13 +1737,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.towerhall.jp/1facility/facility-up.html",
     "layout_image_url": "https://www.towerhall.jp/tower/wp-content/uploads/2022/04/hallbig-za.jpg",
     "lottery_period": "12ヶ月前抽選",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 750,
+      "stage_width": 13.8,
+      "stage_depth": 15.2,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ（フルコンサート）、ヤマハ CFIIIS",
+      "dressing_rooms": 5,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "e7c11832-765e-479b-874d-75e30e60cd1e",
@@ -2027,7 +2108,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 348,
+    "capacity": null,
     "area": 80,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
@@ -2067,13 +2148,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.city.edogawa.tokyo.jp/e036/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_tobu_friend/room.html",
     "layout_image_url": "https://www.city.edogawa.tokyo.jp/e036/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_tobu_friend/map.html",
     "lottery_period": "11ヶ月前抽選",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 348,
+      "stage_width": 10.0,
+      "stage_depth": 8.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "8acc3a2e-a240-4a58-b54b-45789079db6f",
