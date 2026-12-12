@@ -24,6 +24,7 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 const isString: Check = (value) => typeof value === "string";
 const isNumber: Check = (value) => typeof value === "number" && Number.isFinite(value);
+const isPositiveInteger: Check = (value) => Number.isInteger(value) && (value as number) > 0;
 const nullable =
   (check: Check): Check =>
   (value) =>
@@ -68,12 +69,12 @@ export const RESERVATION_ROW: Schema<UpsertReservationsRequest["rows"][number]> 
 };
 
 const HALL: Schema<Hall> = {
-  seats: isNumber,
+  seats: isPositiveInteger,
   stage_width: nullable(isNumber),
   stage_depth: nullable(isNumber),
   is_equipped_acoustic_shell: equipment,
   piano: isString,
-  dressing_rooms: nullable(isNumber),
+  dressing_rooms: nullable(isPositiveInteger),
   is_equipped_loading_dock: equipment,
 };
 
