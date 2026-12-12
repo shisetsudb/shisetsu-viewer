@@ -84,6 +84,8 @@ export function createHttpDataSource(
       appendBool(sp, "isAvailableBrass", params.isAvailableBrass);
       appendBool(sp, "isAvailablePercussion", params.isAvailablePercussion);
       appendList(sp, "institutionSizes", params.institutionSizes);
+      appendNum(sp, "minCapacity", params.minCapacity);
+      appendNum(sp, "minSeats", params.minSeats);
       appendNum(sp, "limit", params.limit);
       appendStr(sp, "cursor", params.cursor);
       return getJson<Page<InstitutionSummary>>(`/v1/institutions?${sp.toString()}`);
@@ -137,6 +139,8 @@ export function createHttpDataSource(
       appendBool(sp, "isAvailableBrass", params.isAvailableBrass);
       appendBool(sp, "isAvailablePercussion", params.isAvailablePercussion);
       appendList(sp, "institutionSizes", params.institutionSizes);
+      appendNum(sp, "minCapacity", params.minCapacity);
+      appendNum(sp, "minSeats", params.minSeats);
       appendNum(sp, "limit", params.limit);
       appendStr(sp, "cursor", params.cursor);
       return getJson<Page<ReservationSearchHit>>(`/v1/reservations/search?${sp.toString()}`);

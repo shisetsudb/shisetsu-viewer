@@ -11,11 +11,12 @@ import { Checkbox } from "../components/Checkbox";
 import { CheckboxGroup } from "../components/CheckboxGroup";
 import { INSTITUTION_COLUMNS } from "../components/columns";
 import { type RowParams } from "../components/DataTable";
+import { Input } from "../components/Input";
 import { MultiSelect } from "../components/MultiSelect";
 import { SearchPageLayout, SearchResults } from "../components/SearchPageLayout";
 import { ROUTES } from "../constants/routes";
 import { usePages } from "../hooks/usePages";
-import { ArrayParam, useQueryParams } from "../hooks/useQueryParams";
+import { ArrayParam, PositiveIntParam, useQueryParams } from "../hooks/useQueryParams";
 import { toInstitutionQueryParams, toInstitutionSearchParams } from "../utils/institution";
 import {
   isSupportedMunicipality,
@@ -27,6 +28,8 @@ import {
   AVAILABLE_INSTRUMENT_MAP,
   INSTITUTION_SIZE_MAP,
   buildFilterChips,
+  buildHeadcountChips,
+  parsePositiveInt,
   toggleArrayParam,
 } from "../utils/search";
 
@@ -71,6 +74,8 @@ const InstitutionPage = () => {
       m: ArrayParam,
       a: ArrayParam,
       i: ArrayParam,
+      c: PositiveIntParam,
+      s: PositiveIntParam,
     },
     setLocation,
     search,
@@ -78,7 +83,7 @@ const InstitutionPage = () => {
   );
 
   const institutionSearchParams = useMemo(
-    () => toInstitutionSearchParams(values.m, values.a, values.i),
+    () => toInstitutionSearchParams(values.m, values.a, values.i, values.c, values.s),
     [values]
   );
 
@@ -104,7 +109,8 @@ const InstitutionPage = () => {
     [setLocation]
   );
 
-  const { municipalities, availableInstruments, institutionSizes } = institutionSearchParams;
+  const { municipalities, availableInstruments, institutionSizes, minCapacity, minSeats } =
+    institutionSearchParams;
 
   const handleMunicipalitiesChange = useCallback(
     (next: string[]): void => {
@@ -131,6 +137,20 @@ const InstitutionPage = () => {
     [setQueryParams, institutionSizes]
   );
 
+  const handleMinCapacityChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
+      setQueryParams({ c: parsePositiveInt(event.target.value) });
+    },
+    [setQueryParams]
+  );
+
+  const handleMinSeatsChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
+      setQueryParams({ s: parsePositiveInt(event.target.value) });
+    },
+    [setQueryParams]
+  );
+
   const chips = [
     ...(municipalities.length === SupportedMunicipalities.length
       ? []
@@ -145,6 +165,7 @@ const InstitutionPage = () => {
     ...buildFilterChips(INSTITUTION_SIZE_MAP, institutionSizes, (next) =>
       setQueryParams({ i: next })
     ),
+    ...buildHeadcountChips(minCapacity, minSeats, setQueryParams),
   ];
 
   return (
@@ -180,6 +201,24 @@ const InstitutionPage = () => {
               <Checkbox key={value} label={label} value={value} />
             ))}
           </CheckboxGroup>
+          <Input
+            inputMode="numeric"
+            label="定員（人以上）"
+            min={1}
+            onChange={handleMinCapacityChange}
+            size="small"
+            type="number"
+            value={minCapacity}
+          />
+          <Input
+            inputMode="numeric"
+            label="客席数（席以上）"
+            min={1}
+            onChange={handleMinSeatsChange}
+            size="small"
+            type="number"
+            value={minSeats}
+          />
         </>
       }
       pending={queryKey !== deferredQueryKey}

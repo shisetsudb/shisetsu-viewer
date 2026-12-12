@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import { FeeDivision } from "../constants/enums";
 import {
   formatInstitutionName,
+  formatStage,
   formatUsageFee,
   toInstitutionQueryParams,
   toInstitutionSearchParams,
@@ -150,7 +151,33 @@ describe("toInstitutionSearchParams", () => {
   });
 });
 
+describe("formatStage", () => {
+  const hall = {
+    seats: 300,
+    stage_width: null,
+    stage_depth: null,
+    is_equipped_acoustic_shell: "EQUIPMENT_DIVISION_UNKNOWN",
+    piano: "",
+    dressing_rooms: null,
+    is_equipped_loading_dock: "EQUIPMENT_DIVISION_UNKNOWN",
+  };
+
+  test("間口と奥行の分かる方だけを出す", () => {
+    expect(formatStage({ ...hall, stage_width: 14, stage_depth: 9.5 })).toBe(
+      "間口 14m × 奥行 9.5m"
+    );
+    expect(formatStage({ ...hall, stage_width: 14 })).toBe("間口 14m");
+    expect(formatStage({ ...hall, stage_depth: 9.5 })).toBe("奥行 9.5m");
+    expect(formatStage(hall)).toBe("");
+  });
+});
+
 describe("toInstitutionQueryParams", () => {
+  test("定員と客席数の下限をそのまま渡す", () => {
+    const result = toInstitutionQueryParams(toInstitutionSearchParams(null, null, null, 40, 500));
+    expect(result).toMatchObject({ minCapacity: 40, minSeats: 500 });
+  });
+
   test("passes an empty municipality list when none are selected", () => {
     const result = toInstitutionQueryParams({
       municipalities: [],

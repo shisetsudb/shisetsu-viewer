@@ -98,11 +98,15 @@ function parseBoolParam(url: URL, key: string): boolean | undefined {
   return url.searchParams.get(key) === "true" ? true : undefined;
 }
 
-function parseLimit(url: URL): number | undefined {
-  const raw = url.searchParams.get("limit");
+function parsePositiveInt(url: URL, key: string): number | undefined {
+  const raw = url.searchParams.get(key);
   if (!raw) return undefined;
   const n = Number(raw);
   return Number.isSafeInteger(n) && n > 0 ? n : undefined;
+}
+
+function parseLimit(url: URL): number | undefined {
+  return parsePositiveInt(url, "limit");
 }
 
 function testJwks(env: Env): JWTVerifyGetKey | undefined {
@@ -136,6 +140,8 @@ async function handleListInstitutions(url: URL, env: Env): Promise<Response> {
     isAvailableBrass: parseBoolParam(url, "isAvailableBrass"),
     isAvailablePercussion: parseBoolParam(url, "isAvailablePercussion"),
     institutionSizes: parseListParam(url, "institutionSizes"),
+    minCapacity: parsePositiveInt(url, "minCapacity"),
+    minSeats: parsePositiveInt(url, "minSeats"),
     limit: parseLimit(url),
     cursor: url.searchParams.get("cursor") ?? undefined,
     detail,
@@ -225,6 +231,8 @@ async function handleSearch(
       isAvailableBrass: parseBoolParam(url, "isAvailableBrass"),
       isAvailablePercussion: parseBoolParam(url, "isAvailablePercussion"),
       institutionSizes: parseListParam(url, "institutionSizes"),
+      minCapacity: parsePositiveInt(url, "minCapacity"),
+      minSeats: parsePositiveInt(url, "minSeats"),
       limit: parseLimit(url),
       cursor: url.searchParams.get("cursor") ?? undefined,
     },

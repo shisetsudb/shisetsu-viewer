@@ -58,6 +58,22 @@ export const toInstitutionSizeParam = (
   return params.length > 0 ? params : undefined;
 };
 
+export const parsePositiveInt = (value: string): number | null => {
+  const n = Number(value);
+  return Number.isSafeInteger(n) && n > 0 ? n : null;
+};
+
+export const buildHeadcountChips = (
+  minCapacity: number | undefined,
+  minSeats: number | undefined,
+  onChange: (next: { c?: null; s?: null }) => void
+): { label: string; onDelete: () => void }[] => [
+  ...(minCapacity
+    ? [{ label: `定員 ${minCapacity}人以上`, onDelete: () => onChange({ c: null }) }]
+    : []),
+  ...(minSeats ? [{ label: `客席 ${minSeats}席以上`, onDelete: () => onChange({ s: null }) }] : []),
+];
+
 export const toggleArrayParam = <T extends string>(
   current: T[],
   value: string,

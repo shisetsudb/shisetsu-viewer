@@ -162,6 +162,48 @@ describe("Detail Page", () => {
     });
   });
 
+  describe("ホール", () => {
+    it("ホールなら客席数と舞台などを出す", async () => {
+      useMswDetailMock(
+        createMockInstitutionDetail({
+          hall: {
+            seats: 341,
+            stage_width: 14,
+            stage_depth: 9,
+            is_equipped_acoustic_shell: "EQUIPMENT_DIVISION_EQUIPPED",
+            piano: "スタインウェイ D-274",
+            dressing_rooms: 2,
+            is_equipped_loading_dock: "EQUIPMENT_DIVISION_UNKNOWN",
+          },
+        })
+      );
+
+      await renderWithProviders(<DetailPage />, {
+        initialEntries: [`/institution/${VALID_UUID}`],
+        route: "/institution/:id",
+      });
+
+      await expect.element(screen.getByLabelText("客席数（席）")).toHaveValue("341");
+      await expect.element(screen.getByLabelText("舞台")).toHaveValue("間口 14m × 奥行 9m");
+      await expect.element(screen.getByLabelText("反響板")).toHaveValue("あり");
+      await expect
+        .element(screen.getByLabelText("ピアノ（機種）"))
+        .toHaveValue("スタインウェイ D-274");
+    });
+
+    it("ホールでなければホールの欄を出さない", async () => {
+      useMswDetailMock();
+
+      await renderWithProviders(<DetailPage />, {
+        initialEntries: [`/institution/${VALID_UUID}`],
+        route: "/institution/:id",
+      });
+
+      await expect.element(screen.getByLabelText("練習利用")).toHaveValue("利用可");
+      expect(document.body.textContent).not.toContain("客席数");
+    });
+  });
+
   describe("認証状態による「予約状況」タブの制御", () => {
     it("anonymousユーザーの場合、「予約状況」タブが無効になる", async () => {
       useMswDetailMock();
