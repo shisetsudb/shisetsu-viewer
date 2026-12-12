@@ -399,6 +399,20 @@ describe("toReservationSearchQueryParams", () => {
   const startDate = new Date(2026, 0, 15);
   const endDate = new Date(2026, 1, 15);
 
+  test("定員と客席数の下限をそのまま渡す", () => {
+    const result = toReservationSearchQueryParams({
+      municipalities: [],
+      startDate,
+      endDate,
+      filter: [],
+      availableInstruments: [],
+      institutionSizes: [],
+      minCapacity: 40,
+      minSeats: 500,
+    });
+    expect(result).toMatchObject({ minCapacity: 40, minSeats: 500 });
+  });
+
   test("passes an empty municipality list when none are selected", () => {
     const result = toReservationSearchQueryParams({
       municipalities: [],

@@ -9,6 +9,7 @@ import {
   dateSchema,
   fieldsSchema,
   firstSchema,
+  headcountFilterSchemas,
   institutionSizesSchema,
   instrumentFilterSchemas,
   municipalitySchema,
@@ -30,6 +31,7 @@ export const searchReservationsInput = z.object({
   isEveningVacant: z.boolean().optional().describe("trueで夜間空きのみ"),
   ...instrumentFilterSchemas,
   institutionSizes: institutionSizesSchema,
+  ...headcountFilterSchemas,
   fields: z
     .object({
       reservation: fieldsSchema(RESERVATION_FIELDS, "予約のフィールド"),
@@ -58,6 +60,8 @@ export async function executeSearchReservations(
     buildingId: args.buildingId,
     reservationSystem: args.reservationSystem,
     institutionSizes: args.institutionSizes,
+    minCapacity: args.minCapacity,
+    minSeats: args.minSeats,
     isHoliday: onlyTrue(args.isHoliday),
     isMorningVacant: onlyTrue(args.isMorningVacant),
     isAfternoonVacant: onlyTrue(args.isAfternoonVacant),

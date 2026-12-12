@@ -25,6 +25,7 @@ const MAX_LIMIT = 100;
 // search 系は ORDER BY が全件ソートを誘発しうるので 100 に据え置く
 const MAX_EXPORT_LIMIT = 1000;
 const AVAILABLE = "AVAILABILITY_DIVISION_AVAILABLE";
+const UNAVAILABLE = "AVAILABILITY_DIVISION_UNAVAILABLE";
 const NEWLY_VACANT_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 function newlyVacantSince(): string {
@@ -172,6 +173,22 @@ function toInstitutionSummary(row: InstitutionRow): InstitutionSummary {
   };
 }
 
+function pushHeadcount(
+  conditions: string[],
+  args: unknown[],
+  params: Pick<InstitutionsQueryParams, "minCapacity" | "minSeats">
+): void {
+  if (params.minCapacity !== undefined) {
+    // UNKNOWN は残す。練習に貸すかを確かめられていない部屋を、練習会場の検索から消さない
+    conditions.push(`i.capacity >= ?`, `i.is_available_practice <> ?`);
+    args.push(params.minCapacity, UNAVAILABLE);
+  }
+  if (params.minSeats !== undefined) {
+    conditions.push(`i.id IN (SELECT institution_id FROM halls WHERE seats >= ?)`);
+    args.push(params.minSeats);
+  }
+}
+
 function placeholders(n: number): string {
   return Array.from({ length: n }, () => "?").join(", ");
 }
@@ -271,6 +288,7 @@ export async function listInstitutions(
     }
   }
   pushIn(conditions, args, "i.institution_size", params.institutionSizes);
+  pushHeadcount(conditions, args, params);
   const c = cursorValues(params.cursor, INSTITUTION_CURSOR_KEYS);
   if (c) {
     conditions.push(`(b.municipality, b.kana, b.id, i.institution_kana, i.id) > (?, ?, ?, ?, ?)`);
@@ -558,6 +576,7 @@ export async function searchReservations(
     }
   }
   pushIn(conditions, args, "i.institution_size", params.institutionSizes);
+  pushHeadcount(conditions, args, params);
   if (params.cursor) {
     const c = decodeCursor(params.cursor);
     if (c) {

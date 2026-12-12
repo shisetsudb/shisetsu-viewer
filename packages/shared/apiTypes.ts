@@ -130,6 +130,9 @@ export interface InstitutionsQueryParams {
   isAvailableBrass?: boolean | undefined;
   isAvailablePercussion?: boolean | undefined;
   institutionSizes?: string[] | undefined;
+  /** 練習に貸さない部屋は外す */
+  minCapacity?: number | undefined;
+  minSeats?: number | undefined;
   limit?: number | undefined;
   cursor?: string | undefined;
   /** true なら全列（InstitutionDetail）を返す */
@@ -158,6 +161,9 @@ export interface ReservationSearchQueryParams {
   isAvailableBrass?: boolean | undefined;
   isAvailablePercussion?: boolean | undefined;
   institutionSizes?: string[] | undefined;
+  /** 練習に貸さない部屋は外す */
+  minCapacity?: number | undefined;
+  minSeats?: number | undefined;
   limit?: number | undefined;
   cursor?: string | undefined;
 }

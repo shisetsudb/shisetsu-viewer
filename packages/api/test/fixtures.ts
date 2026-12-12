@@ -32,6 +32,8 @@ export const INSTITUTIONS = [
     institution_system_name: "ongakushitsu",
     institution_size: "INSTITUTION_SIZE_LARGE",
     is_available_brass: "AVAILABILITY_DIVISION_AVAILABLE",
+    capacity: 30,
+    is_available_practice: "AVAILABILITY_DIVISION_AVAILABLE",
   },
   {
     id: "22222222-2222-4222-8222-222222222222",
@@ -41,6 +43,8 @@ export const INSTITUTIONS = [
     institution_system_name: "hall",
     institution_size: "INSTITUTION_SIZE_MEDIUM",
     is_available_brass: "AVAILABILITY_DIVISION_UNAVAILABLE",
+    capacity: 60,
+    is_available_practice: "AVAILABILITY_DIVISION_UNAVAILABLE",
   },
   {
     // 非 RFC UUID（version nibble 不正）
@@ -51,6 +55,8 @@ export const INSTITUTIONS = [
     institution_system_name: "renshuushitsu",
     institution_size: "INSTITUTION_SIZE_SMALL",
     is_available_brass: "AVAILABILITY_DIVISION_AVAILABLE",
+    capacity: 10,
+    is_available_practice: "AVAILABILITY_DIVISION_UNKNOWN",
   },
 ] as const;
 
@@ -88,8 +94,9 @@ export async function seed(db: D1Database): Promise<void> {
         .prepare(
           `INSERT INTO institutions
              (id, building_id, institution, institution_kana,
-              institution_system_name, institution_size, is_available_brass)
-           VALUES (?, ?, ?, ?, ?, ?, ?)`
+              institution_system_name, institution_size, is_available_brass,
+              capacity, is_available_practice)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .bind(
           i.id,
@@ -98,10 +105,17 @@ export async function seed(db: D1Database): Promise<void> {
           i.institution_kana,
           i.institution_system_name,
           i.institution_size,
-          i.is_available_brass
+          i.is_available_brass,
+          i.capacity,
+          i.is_available_practice
         )
     );
   }
+  stmts.push(
+    db
+      .prepare(`INSERT INTO halls (institution_id, seats) VALUES (?, ?)`)
+      .bind(INSTITUTIONS[1].id, 300)
+  );
 
   for (const instId of [INSTITUTIONS[0].id, INSTITUTIONS[1].id]) {
     for (let day = 1; day <= 60; day++) {
