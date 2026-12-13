@@ -398,29 +398,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 6000,
+        "fee": 7700,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 12000,
+        "fee": 15400,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 18000,
+        "fee": 23100,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 7200,
+        "fee": 9300,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 14400,
+        "fee": 18500,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 21600,
+        "fee": 27800,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -431,10 +431,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/aprico/",
-    "layout_image_url": "https://www.ota-bunka.or.jp/files/Aprico_RiyouAnnai2025.pdf",
-    "lottery_period": "6ヶ月前の1日",
-    "note": "2022年1月～2023年2月(予定)まで休館"
+    "website_url": "https://www.ota-bunka.or.jp/facilities/aprico/halls/second_hall/second_hall01",
+    "layout_image_url": "https://www.ota-bunka.or.jp/files/Aprico_SHoll-MapA3.pdf",
+    "lottery_period": "7ヶ月前の15日-6ヶ月前の1日抽選、6ヶ月前の23日ごろから空き施設を窓口で随時",
+    "note": "全面フラットで客席はイスのみ最大175席、舞台は昇降式（間口9.9m・奥行4.7m・高さ0〜50cm）。Web は空き状況のみで、予約は協会の抽選システムと窓口。和太鼓不可。展示室と一体で使うときは演奏不可。料金は公演集会使用の区内（区外は約2割増、物品販売は約5割増）。ピアノ スタインウェイ フルコン（13,000円）"
   },
   {
     "id": "29a46e2c-510b-4f01-a999-5734fab4bafe",
