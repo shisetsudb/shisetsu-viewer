@@ -50,7 +50,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/others.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/application_guide_v2.pdf",
-    "lottery_period": "3ヶ月前の月1日-10日にシステムで抽選",
+    "lottery_period": "3ヶ月前の1日-10日にシステムで抽選、3ヶ月前の15日から空き施設を予約システムで",
     "note": ""
   },
   {
@@ -104,8 +104,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/hall_l.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/hall_l_area.pdf",
-    "lottery_period": "12ヶ月前抽選",
-    "note": "",
+    "lottery_period": "12ヶ月前の1日-8日抽選、12ヶ月前の16日から空き施設を予約システムで",
+    "note": "2027-01-12〜2028-01-07は天井の非構造部材落下防止対策工事で休館",
     "hall": {
       "seats": 1200,
       "stage_width": 18.0,
@@ -167,8 +167,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/hall_s.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/hall_s_area.pdf",
-    "lottery_period": "6ヶ月前抽選",
-    "note": "",
+    "lottery_period": "6ヶ月前の1日-8日抽選、6ヶ月前の16日から空き施設を予約システムで",
+    "note": "2027-01-12〜03-12は舞台機構更新・客席改修、2027-05-06〜07-10は舞台照明更新で休館",
     "hall": {
       "seats": 200,
       "stage_width": 11.7,
@@ -230,7 +230,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/others.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/application_guide_v2.pdf",
-    "lottery_period": "3ヶ月前の月1日-10日にシステムで抽選",
+    "lottery_period": "3ヶ月前の1日-10日にシステムで抽選、3ヶ月前の15日から空き施設を予約システムで",
     "note": ""
   },
   {
@@ -284,7 +284,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/others.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/application_guide_v2.pdf",
-    "lottery_period": "3ヶ月前の月1日-10日にシステムで抽選",
+    "lottery_period": "3ヶ月前の1日-10日にシステムで抽選、3ヶ月前の15日から空き施設を予約システムで",
     "note": ""
   },
   {
@@ -338,7 +338,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/others.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/application_guide_v2.pdf",
-    "lottery_period": "3ヶ月前の月1日-10日にシステムで抽選",
+    "lottery_period": "3ヶ月前の1日-10日にシステムで抽選、3ヶ月前の15日から空き施設を予約システムで",
     "note": ""
   },
   {
@@ -779,7 +779,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/gt.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/gt_stage.pdf",
-    "lottery_period": "6ヶ月前抽選",
+    "lottery_period": "6ヶ月前の1日-8日抽選、6ヶ月前の16日から空き施設を予約システムで",
     "note": ""
   },
   {

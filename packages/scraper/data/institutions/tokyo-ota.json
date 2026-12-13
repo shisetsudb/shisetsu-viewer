@@ -67,13 +67,13 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 4300,
+        "fee": 3800,
         "division": "FEE_DIVISION_TWO_HOUR"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 4300,
+        "fee": 3800,
         "division": "FEE_DIVISION_TWO_HOUR"
       }
     ],
@@ -84,9 +84,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.ota-bunka.or.jp/facilities/plaza",
+    "website_url": "https://www.ota-bunka.or.jp/facilities/plaza/halls/studio/studio01",
     "layout_image_url": "https://www.ota-bunka.or.jp/files/plaza_riyouannai202409.pdf",
-    "lottery_period": "3ヶ月前の1日",
+    "lottery_period": "4ヶ月前16日-末日抽選、3ヶ月前9日から先着",
     "note": "打楽器の使用は他部屋の状況による。",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING": "9:30-11:30",
@@ -102,7 +102,7 @@
     "institution": "第二音楽スタジオ",
     "institution_kana": "ダイニオンガクスタジオ",
     "institution_system_name": "第二音楽スタジオ",
-    "capacity": 13,
+    "capacity": 15,
     "area": 65.2,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
@@ -110,13 +110,13 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 2200,
+        "fee": 1900,
         "division": "FEE_DIVISION_TWO_HOUR"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 2200,
+        "fee": 1900,
         "division": "FEE_DIVISION_TWO_HOUR"
       }
     ],
@@ -127,9 +127,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.ota-bunka.or.jp/facilities/plaza",
+    "website_url": "https://www.ota-bunka.or.jp/facilities/plaza/halls/studio/studio01",
     "layout_image_url": "https://www.ota-bunka.or.jp/files/plaza_riyouannai202409.pdf",
-    "lottery_period": "3ヶ月前の1日",
+    "lottery_period": "4ヶ月前16日-末日抽選、3ヶ月前9日から先着",
     "note": "打楽器の使用は他部屋の状況による。",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING": "9:30-11:30",
@@ -155,29 +155,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 2500,
+        "fee": 3200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4900,
+        "fee": 6200,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 7400,
+        "fee": 9400,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 3000,
+        "fee": 3800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 5900,
+        "fee": 7400,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 8900,
+        "fee": 11200,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -188,9 +188,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.ota-bunka.or.jp/facilities/plaza",
+    "website_url": "https://www.ota-bunka.or.jp/facilities/plaza/halls/rehearsal/rehearsal01",
     "layout_image_url": "https://www.ota-bunka.or.jp/files/plaza_riyouannai202409.pdf",
-    "lottery_period": "3ヶ月前の1日",
+    "lottery_period": "4ヶ月前16日-末日抽選、3ヶ月前9日から先着",
     "note": "打楽器の使用は他部屋の状況による。アンプ不可。"
   },
   {
@@ -530,10 +530,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/bunkanomori/index.html",
+    "website_url": "https://www.ota-bunka.or.jp/facilities/bunka/halls/music_studio/music_studio01",
     "layout_image_url": "https://www.ota-bunka.or.jp/files/ootabunkanomori_riyouannnai_2026.pdf",
-    "lottery_period": "3ヶ月前の1日",
-    "note": "利用料金は2022年4月1日以降のものを記載した。",
+    "lottery_period": "4ヶ月前16日-末日抽選、3ヶ月前9日から先着",
+    "note": "",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING": "9:30-11:30",
       "RESERVATION_DIVISION_AFTERNOON_ONE": "12:00-14:00",
@@ -556,13 +556,13 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1900,
+        "fee": 1800,
         "division": "FEE_DIVISION_TWO_HOUR"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1900,
+        "fee": 1800,
         "division": "FEE_DIVISION_TWO_HOUR"
       }
     ],
@@ -573,9 +573,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/bunkanomori/index.html",
+    "website_url": "https://www.ota-bunka.or.jp/facilities/bunka/halls/music_studio/music_studio01",
     "layout_image_url": "https://www.ota-bunka.or.jp/files/ootabunkanomori_riyouannnai_2026.pdf",
-    "lottery_period": "3ヶ月前の1日",
+    "lottery_period": "4ヶ月前16日-末日抽選、3ヶ月前9日から先着",
     "note": "和太鼓OK,付帯設備に和太鼓あり",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING": "9:30-11:30",
@@ -616,9 +616,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/bunkanomori/index.html",
+    "website_url": "https://www.ota-bunka.or.jp/facilities/bunka/halls/music_studio/music_studio01",
     "layout_image_url": "https://www.ota-bunka.or.jp/files/ootabunkanomori_riyouannnai_2026.pdf",
-    "lottery_period": "3ヶ月前の1日",
+    "lottery_period": "4ヶ月前16日-末日抽選、3ヶ月前9日から先着",
     "note": "和太鼓不可",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING": "9:30-11:30",
@@ -644,29 +644,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 14200,
+        "fee": 14700,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 21400,
+        "fee": 22200,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 28400,
+        "fee": 29600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 17000,
+        "fee": 17700,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 25800,
+        "fee": 26800,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 34200,
+        "fee": 35600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -677,9 +677,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/bunkanomori/index.html",
-    "layout_image_url": "https://www.ota-bunka.or.jp/files/ootabunkanomori_riyouannnai_2026.pdf",
-    "lottery_period": "6ヶ月前の1日",
+    "website_url": "https://www.ota-bunka.or.jp/facilities/bunka/halls/main_hall/main_hall01",
+    "layout_image_url": "https://www.ota-bunka.or.jp/files/Bunka_Hall.pdf",
+    "lottery_period": "7ヶ月前の15日-6ヶ月前の1日抽選、6ヶ月前の23日ごろから空き施設を窓口で随時",
     "note": "舞台のみの利用は約半額",
     "hall": {
       "seats": 259,
@@ -794,7 +794,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://shinkamata.jp/",
+    "website_url": "https://shinkamata.jp/facility",
     "layout_image_url": "https://shinkamata.jp/wp/wp-content/themes/actio/img/pdf/03_%E8%88%9E%E5%8F%B0%E5%B9%B3%E9%9D%A2%E5%9B%B3%E9%BB%92%E5%A3%81.pdf",
     "lottery_period": "4ヶ月前16日-末日抽選、3ヶ月前9日から先着",
     "note": ""
@@ -848,7 +848,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/seseragi/index.html",
+    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/seseragi/dai1tamokuteki.html",
     "layout_image_url": "https://www.city.ota.tokyo.jp/shisetsu/seseragi/dai1tamokuteki.files/tamokuteki.pdf",
     "lottery_period": "4ヶ月前16日-末日抽選、3ヶ月前8日から先着",
     "note": "使用不可楽器...管楽器：トランペット、トロンボーン、ホルン、チューバ、サクソフォーン、ファゴット等、弦楽器：エレクトリックギター、エレクトリックベース等、打楽器：ティンパニ、ドラム、ティンバル、チャンゴ、和太鼓等、その他：電子オルガン、電子ピアノ、シンセサイザー等"
@@ -902,7 +902,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/seseragi/index.html",
+    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/seseragi/dai1tamokuteki.html",
     "layout_image_url": "https://www.city.ota.tokyo.jp/shisetsu/seseragi/dai1tamokuteki.files/tamokuteki.pdf",
     "lottery_period": "4ヶ月前16日-末日抽選、3ヶ月前8日から先着",
     "note": "使用不可楽器...管楽器：トランペット、トロンボーン、ホルン、チューバ、サクソフォーン、ファゴット等、弦楽器：エレクトリックギター、エレクトリックベース等、打楽器：ティンパニ、ドラム、ティンバル、チャンゴ、和太鼓等、その他：電子オルガン、電子ピアノ、シンセサイザー等"
@@ -956,7 +956,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/seseragi/index.html",
+    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/seseragi/dai2tamokuteki.html",
     "layout_image_url": "https://www.city.ota.tokyo.jp/shisetsu/seseragi/dai2tamokuteki.files/2tamokuteki.pdf",
     "lottery_period": "4ヶ月前16日-末日抽選、3ヶ月前8日から先着",
     "note": "使用不可楽器...ティンパニ、ドラム、ティンバル、チャンゴ、和太鼓等"
@@ -1009,7 +1009,7 @@
     "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.city.ota.tokyo.jp/shisetsu/bunkacenter/haginakabunkacenter.html",
     "layout_image_url": "",
     "lottery_period": "4ヶ月前16日-末日一次抽選(少年育成団体)、3ヶ月前16日-末日二次抽選、2ヶ月前9日から先着",

@@ -3,7 +3,7 @@
     "id": "448baa3f-c6a3-4788-8d4e-3a680ef35435",
     "prefecture": "PREFECTURE_TOKYO",
     "municipality": "MUNICIPALITY_ARAKAWA",
-    "name": "アクト２１",
+    "name": "アクト21",
     "kana": "アクトニジュウイチ",
     "system_name": "アクト２１",
     "address": "荒川区東尾久五丁目9番3号",
@@ -54,7 +54,7 @@
     "prefecture": "PREFECTURE_TOKYO",
     "municipality": "MUNICIPALITY_ARAKAWA",
     "name": "尾久区民事務所ひろば館",
-    "kana": "オククミンジムショヒロバカン",
+    "kana": "オグクミンジムショヒロバカン",
     "system_name": "尾久区民事務所ひろば館",
     "address": "西尾久三丁目7番15号",
     "reservation_system": "tokyo-arakawa"
@@ -64,7 +64,7 @@
     "prefecture": "PREFECTURE_TOKYO",
     "municipality": "MUNICIPALITY_ARAKAWA",
     "name": "尾久ふれあい館",
-    "kana": "オクフレアイカン",
+    "kana": "オグフレアイカン",
     "system_name": "尾久ふれあい館",
     "address": "西尾久二丁目25番13号",
     "reservation_system": "tokyo-arakawa"
@@ -124,7 +124,7 @@
     "prefecture": "PREFECTURE_TOKYO",
     "municipality": "MUNICIPALITY_ARAKAWA",
     "name": "西尾久ふれあい館",
-    "kana": "ニシオヒサフレアイカン",
+    "kana": "ニシオグフレアイカン",
     "system_name": "西尾久ふれあい館",
     "address": "西尾久八丁目33番31号",
     "reservation_system": "tokyo-arakawa"
@@ -144,7 +144,7 @@
     "prefecture": "PREFECTURE_TOKYO",
     "municipality": "MUNICIPALITY_ARAKAWA",
     "name": "東尾久本町通りふれあい館",
-    "kana": "ヒガシオクホンチョウドオリフレアイカン",
+    "kana": "ヒガシオグホンチョウドオリフレアイカン",
     "system_name": "東尾久本町通りふれあい館",
     "address": "荒川区東尾久2-37-14",
     "reservation_system": "tokyo-arakawa"
@@ -194,7 +194,7 @@
     "prefecture": "PREFECTURE_TOKYO",
     "municipality": "MUNICIPALITY_ARAKAWA",
     "name": "三河島ひろば館",
-    "kana": "ミカワシマムネヒロバカン",
+    "kana": "ミカワシマヒロバカン",
     "system_name": "三河島ひろば館",
     "address": "荒川三丁目36番4号",
     "reservation_system": "tokyo-arakawa"
@@ -206,7 +206,7 @@
     "name": "南千住駅前ふれあい館",
     "kana": "ミナミセンジュエキマエフレアイカン",
     "system_name": "南千住駅前ふれあい館",
-    "address": "荒川区南千住七丁目1番1号アクレスティ南千住2階",
+    "address": "荒川区南千住七丁目1番1号ブランズタワー（アクレスティ）南千住2階",
     "reservation_system": "tokyo-arakawa"
   },
   {

@@ -2,7 +2,7 @@
   {
     "id": "49446c92-7968-4e95-8fdf-da7cf3efbdc9",
     "building_id": "fe1648c7-7b00-4373-9246-9309237afcd7",
-    "institution": "第１スタジオ",
+    "institution": "第1スタジオ",
     "institution_kana": "ダイイチスタジオ",
     "institution_system_name": "第１スタジオ",
     "capacity": 120,
@@ -48,7 +48,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-bunka/shisetsu-bunka-bunka/hpg000000314.html",
+    "website_url": "https://www.city.shinagawa.tokyo.jp/shisetsu/bunkasportsshisetsu/1008222/1011097/1008226.html",
     "layout_image_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/008/226/gotanda1.pdf",
     "lottery_period": "1ヶ月前の同じ日（社会教育関係団体は2ヶ月前の同日）",
     "note": ""
@@ -56,7 +56,7 @@
   {
     "id": "f6ea371c-39d9-43af-ba17-15c2941eb5dc",
     "building_id": "fe1648c7-7b00-4373-9246-9309237afcd7",
-    "institution": "第２スタジオ",
+    "institution": "第2スタジオ",
     "institution_kana": "ダイニスタジオ",
     "institution_system_name": "第２スタジオ",
     "capacity": 90,
@@ -102,7 +102,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-bunka/shisetsu-bunka-bunka/hpg000000314.html",
+    "website_url": "https://www.city.shinagawa.tokyo.jp/shisetsu/bunkasportsshisetsu/1008222/1011097/1008226.html",
     "layout_image_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/008/226/gotanda1.pdf",
     "lottery_period": "1ヶ月前の同じ日（社会教育関係団体は2ヶ月前の同日）",
     "note": ""
@@ -110,7 +110,7 @@
   {
     "id": "6c3b8ea7-5d31-475e-bc2d-93284a08d8ae",
     "building_id": "fe1648c7-7b00-4373-9246-9309237afcd7",
-    "institution": "第３スタジオ",
+    "institution": "第3スタジオ",
     "institution_kana": "ダイサンスタジオ",
     "institution_system_name": "第３スタジオ",
     "capacity": 35,
@@ -156,7 +156,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-bunka/shisetsu-bunka-bunka/hpg000000314.html",
+    "website_url": "https://www.city.shinagawa.tokyo.jp/shisetsu/bunkasportsshisetsu/1008222/1011097/1008226.html",
     "layout_image_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/008/226/gotanda1.pdf",
     "lottery_period": "1ヶ月前の同じ日（社会教育関係団体は2ヶ月前の同日）",
     "note": ""
@@ -164,7 +164,7 @@
   {
     "id": "ee59a468-9fe8-41cd-9b14-a7d7dc90d8f7",
     "building_id": "fe1648c7-7b00-4373-9246-9309237afcd7",
-    "institution": "第４スタジオ",
+    "institution": "第4スタジオ",
     "institution_kana": "ダイヨンスタジオ",
     "institution_system_name": "第４スタジオ",
     "capacity": 20,
@@ -210,7 +210,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-bunka/shisetsu-bunka-bunka/hpg000000314.html",
+    "website_url": "https://www.city.shinagawa.tokyo.jp/shisetsu/bunkasportsshisetsu/1008222/1011097/1008226.html",
     "layout_image_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/008/226/gotanda1.pdf",
     "lottery_period": "1ヶ月前の同じ日（社会教育関係団体は2ヶ月前の同日）",
     "note": "和太鼓は利用できない"
@@ -218,7 +218,7 @@
   {
     "id": "29656744-62e2-4b97-9141-de846cd6ed42",
     "building_id": "fe1648c7-7b00-4373-9246-9309237afcd7",
-    "institution": "第５スタジオ",
+    "institution": "第5スタジオ",
     "institution_kana": "ダイゴスタジオ",
     "institution_system_name": "第５スタジオ",
     "capacity": 30,
@@ -264,7 +264,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-bunka/shisetsu-bunka-bunka/hpg000000314.html",
+    "website_url": "https://www.city.shinagawa.tokyo.jp/shisetsu/bunkasportsshisetsu/1008222/1011097/1008226.html",
     "layout_image_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/008/226/gotanda1.pdf",
     "lottery_period": "1ヶ月前の同じ日（社会教育関係団体は2ヶ月前の同日）",
     "note": ""
@@ -318,7 +318,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-bunka/shisetsu-bunka-bunka/hpg000000314.html",
+    "website_url": "https://www.city.shinagawa.tokyo.jp/shisetsu/bunkasportsshisetsu/1008222/1011097/1008226.html",
     "layout_image_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/008/226/gotanda1.pdf",
     "lottery_period": "12ヶ月前の1日から20日まで受付後抽選（区民団体は7日前から）",
     "note": "音楽ホールの舞台のみの利用（料金は音楽ホールの半額）"
@@ -372,7 +372,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-bunka/shisetsu-bunka-bunka/hpg000000314.html",
+    "website_url": "https://www.city.shinagawa.tokyo.jp/shisetsu/bunkasportsshisetsu/1008222/1011097/1008226.html",
     "layout_image_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/008/226/gotanda1.pdf",
     "lottery_period": "12ヶ月前の1日から20日まで受付後抽選（区民団体は7日前から）",
     "note": "",
@@ -435,7 +435,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-bunka/shisetsu-bunka-bunka/hpg000000314.html",
+    "website_url": "https://www.city.shinagawa.tokyo.jp/shisetsu/bunkasportsshisetsu/1008222/1011097/1011098.html",
     "layout_image_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/011/098/hpg000000314_5.pdf",
     "lottery_period": "12ヶ月前の1日（区民団体は7日前から）",
     "note": "大音響の楽器（太鼓、エレキギター等）は使用できない（大ホール利用規約）",
@@ -515,7 +515,7 @@
   {
     "id": "e4f7e1f7-59f8-4b21-9bbc-5a17917615cf",
     "building_id": "2d16d1bf-816b-4583-ae40-0355f3475005",
-    "institution": "第１スタジオ",
+    "institution": "第1スタジオ",
     "institution_kana": "ダイイチスタジオ",
     "institution_system_name": "第１スタジオ",
     "capacity": 50,
@@ -569,7 +569,7 @@
   {
     "id": "7d1ed604-23b8-4d62-b2fd-7c57b3d5c648",
     "building_id": "2d16d1bf-816b-4583-ae40-0355f3475005",
-    "institution": "第２スタジオ",
+    "institution": "第2スタジオ",
     "institution_kana": "ダイニスタジオ",
     "institution_system_name": "第２スタジオ",
     "capacity": 30,
@@ -623,7 +623,7 @@
   {
     "id": "05f8b371-3f55-45a9-881e-6b88cd51d67e",
     "building_id": "2d16d1bf-816b-4583-ae40-0355f3475005",
-    "institution": "第３スタジオ",
+    "institution": "第3スタジオ",
     "institution_kana": "ダイサンスタジオ",
     "institution_system_name": "第３スタジオ",
     "capacity": 10,
@@ -957,7 +957,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/kenkou/kenkou-dukuri/hpg000008413.html",
+    "website_url": "https://www.shinagawa.esforta.jp/facility_shinagawa/reservation_hall/",
     "layout_image_url": "",
     "lottery_period": "13ヵ月前21日-月末抽選",
     "note": ""
@@ -1011,7 +1011,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/kenkou/kenkou-dukuri/hpg000008413.html",
+    "website_url": "https://www.shinagawa.esforta.jp/facility_shinagawa/reservation_hall/",
     "layout_image_url": "",
     "lottery_period": "13ヵ月前21日-月末抽選",
     "note": ""
@@ -1065,7 +1065,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-seikatsu/hpg000000079.html",
+    "website_url": "https://www.city.shinagawa.tokyo.jp/shisetsu/chiikishisetsu/1008298/1008302.html",
     "layout_image_url": "",
     "lottery_period": "4ヵ月前21日-月末抽選（優先団体）、一般は2ヶ月前の1日から",
     "note": ""
@@ -1119,7 +1119,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-kuyakusyo/shisetsu-kuyakusyo-chiiki/shisetsu-kuyakusyo-chiiki-yashio/index.html",
+    "website_url": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1008160/1008139/1009399.html",
     "layout_image_url": "",
     "lottery_period": "2ヶ月前の同じ日",
     "note": ""
@@ -1127,7 +1127,7 @@
   {
     "id": "cf4356d2-2b28-4ff7-a4af-fac0d4c55c75",
     "building_id": "afd21658-9576-41d4-913b-537a5a3436c4",
-    "institution": "第１音楽室",
+    "institution": "第1音楽室",
     "institution_kana": "ダイイチオンガクシツ",
     "institution_system_name": "第１音楽室",
     "capacity": 42,
@@ -1173,7 +1173,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-bunka/shisetsu-bunka-bunka/shisetsu-bunka-bunka-komyupura/index.html",
+    "website_url": "https://www.city.shinagawa.tokyo.jp/shisetsu/bunkasportsshisetsu/1008222/1008223/1010864.html",
     "layout_image_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/010/864/komipurapanfuall2.pdf",
     "lottery_period": "2ヶ月前の同じ日",
     "note": "軽防音のため、大音量を発し他の利用者に影響のあるものは使用できない"
@@ -1181,7 +1181,7 @@
   {
     "id": "3e70e152-173d-4969-af1c-620745761aca",
     "building_id": "afd21658-9576-41d4-913b-537a5a3436c4",
-    "institution": "第２音楽室",
+    "institution": "第2音楽室",
     "institution_kana": "ダイニオンガクシツ",
     "institution_system_name": "第２音楽室",
     "capacity": 36,
@@ -1227,7 +1227,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-bunka/shisetsu-bunka-bunka/shisetsu-bunka-bunka-komyupura/index.html",
+    "website_url": "https://www.city.shinagawa.tokyo.jp/shisetsu/bunkasportsshisetsu/1008222/1008223/1010864.html",
     "layout_image_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/010/864/komipurapanfuall2.pdf",
     "lottery_period": "2ヶ月前の同じ日",
     "note": "軽防音のため、大音量を発し他の利用者に影響のあるものは使用できない。遮音性が低く音や振動が周辺の部屋に漏れる場合がある"
@@ -1289,7 +1289,7 @@
   {
     "id": "77150944-fff0-4c47-8075-2c21f72e2880",
     "building_id": "60596172-4b2e-4335-a202-9717703a4e33",
-    "institution": "音楽室（５階）",
+    "institution": "音楽室（5階）",
     "institution_kana": "オンガクシツゴカイ",
     "institution_system_name": "音楽室（５階）",
     "capacity": null,

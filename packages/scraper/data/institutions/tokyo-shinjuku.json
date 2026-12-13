@@ -17,45 +17,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 4900,
+        "fee": 2400,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4900,
+        "fee": 2400,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 4900,
+        "fee": 2400,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 6100,
+        "fee": 3000,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 6100,
+        "fee": 3000,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 4900,
+        "fee": 2400,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4900,
+        "fee": 2400,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 4900,
+        "fee": 2400,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 6100,
+        "fee": 3000,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 6100,
+        "fee": 3000,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -68,8 +68,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "http://ycc.tokyo",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "0213a41e-918b-4245-a5cb-1e0e52cfae81",
@@ -89,45 +89,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1800,
+        "fee": 900,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1800,
+        "fee": 900,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 1800,
+        "fee": 900,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 2200,
+        "fee": 1100,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 2200,
+        "fee": 1100,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1800,
+        "fee": 900,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1800,
+        "fee": 900,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 1800,
+        "fee": 900,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 2200,
+        "fee": 1100,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 2200,
+        "fee": 1100,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -140,8 +140,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "http://ycc.tokyo",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "a1840cd1-21a1-472e-adc8-5daefb684ac5",
@@ -161,45 +161,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 3700,
+        "fee": 1800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 3700,
+        "fee": 1800,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 3700,
+        "fee": 1800,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 4600,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 4600,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 3700,
+        "fee": 1800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 3700,
+        "fee": 1800,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 3700,
+        "fee": 1800,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 4600,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 4600,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -212,8 +212,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://enoki-chiiki.tokyo/",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "410f3ae0-f932-4987-8e63-ff5279db974f",
@@ -233,45 +233,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 800,
+        "fee": 400,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 800,
+        "fee": 400,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 800,
+        "fee": 400,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 1000,
+        "fee": 500,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 1000,
+        "fee": 500,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 800,
+        "fee": 400,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 800,
+        "fee": 400,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 800,
+        "fee": 400,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 1000,
+        "fee": 500,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 1000,
+        "fee": 500,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -280,12 +280,12 @@
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://enoki-chiiki.tokyo/",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "56ecaf0a-0a3b-4a35-a7be-122bb06feeb8",
@@ -305,45 +305,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1700,
+        "fee": 800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1700,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 1700,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1700,
+        "fee": 800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1700,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 1700,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -356,8 +356,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
     "website_url": "https://enoki-chiiki.tokyo/",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "f820a1a6-bf27-439f-b155-7231400e2844",
@@ -377,45 +377,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1100,
+        "fee": 500,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1100,
+        "fee": 500,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 1100,
+        "fee": 500,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 1300,
+        "fee": 600,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 1300,
+        "fee": 600,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1100,
+        "fee": 500,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1100,
+        "fee": 500,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 1100,
+        "fee": 500,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 1300,
+        "fee": 600,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 1300,
+        "fee": 600,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -428,8 +428,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
     "website_url": "https://enoki-chiiki.tokyo/",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "8118bcd4-f257-4406-9b0d-0dfe31ab8afb",
@@ -449,45 +449,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 3700,
+        "fee": 1800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 3700,
+        "fee": 1800,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 3700,
+        "fee": 1800,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 4600,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 4600,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 3700,
+        "fee": 1800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 3700,
+        "fee": 1800,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 3700,
+        "fee": 1800,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 4600,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 4600,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -496,12 +496,12 @@
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://wakamatsucenter.com/index",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "00003493-e214-497c-aebb-67fa7848a69a",
@@ -521,45 +521,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1600,
+        "fee": 800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1600,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 1600,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 2000,
+        "fee": 1000,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 2000,
+        "fee": 1000,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1600,
+        "fee": 800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1600,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 1600,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 2000,
+        "fee": 1000,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 2000,
+        "fee": 1000,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -568,12 +568,12 @@
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://wakamatsucenter.com/index",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "d77011fb-4eba-4153-9753-d983ae704021",
@@ -593,45 +593,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 2600,
+        "fee": 1300,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 2600,
+        "fee": 1300,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 2600,
+        "fee": 1300,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 2600,
+        "fee": 1300,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -644,8 +644,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
     "website_url": "https://wakamatsucenter.com/index",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "5459cacb-3f82-4e39-95c7-be343038a4be",
@@ -665,45 +665,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 4000,
+        "fee": 2000,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4000,
+        "fee": 2000,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 4000,
+        "fee": 2000,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 5000,
+        "fee": 2500,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 5000,
+        "fee": 2500,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 4000,
+        "fee": 2000,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4000,
+        "fee": 2000,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 4000,
+        "fee": 2000,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 5000,
+        "fee": 2500,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 5000,
+        "fee": 2500,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -716,8 +716,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://ookubocc.tokyo/",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "d09d23b8-a2ee-4aa0-9684-8091691c4ac5",
@@ -737,45 +737,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 4400,
+        "fee": 2200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4400,
+        "fee": 2200,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 4400,
+        "fee": 2200,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 5500,
+        "fee": 2700,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 5500,
+        "fee": 2700,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 4400,
+        "fee": 2200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4400,
+        "fee": 2200,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 4400,
+        "fee": 2200,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 5500,
+        "fee": 2700,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 5500,
+        "fee": 2700,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -788,8 +788,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.tcc-tokyo.net",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "9902fdfb-568b-40d4-b02d-ee6cef23c817",
@@ -809,45 +809,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 900,
+        "fee": 400,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 900,
+        "fee": 400,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 900,
+        "fee": 400,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 1200,
+        "fee": 600,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 1200,
+        "fee": 600,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 900,
+        "fee": 400,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 900,
+        "fee": 400,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 900,
+        "fee": 400,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 1200,
+        "fee": 600,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 1200,
+        "fee": 600,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -856,12 +856,12 @@
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.tcc-tokyo.net",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "5c28f0ca-2542-4734-b945-81db95fef74b",
@@ -881,45 +881,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 5000,
+        "fee": 2500,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 5000,
+        "fee": 2500,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 5000,
+        "fee": 2500,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 6200,
+        "fee": 3100,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 6200,
+        "fee": 3100,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 5000,
+        "fee": 2500,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 5000,
+        "fee": 2500,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 5000,
+        "fee": 2500,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 6200,
+        "fee": 3100,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 6200,
+        "fee": 3100,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -932,8 +932,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.ochiai1center.com/",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "247670af-d36c-4f8e-8ff2-0360457a3f6c",
@@ -953,45 +953,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 4500,
+        "fee": 2200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4500,
+        "fee": 2200,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 4500,
+        "fee": 2200,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 5600,
+        "fee": 2800,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 5600,
+        "fee": 2800,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 4500,
+        "fee": 2200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4500,
+        "fee": 2200,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 4500,
+        "fee": 2200,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 5600,
+        "fee": 2800,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 5600,
+        "fee": 2800,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -1004,8 +1004,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.ochiai2center.com/",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "bbb56014-8714-4709-b5c3-3286611ad90a",
@@ -1025,45 +1025,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 900,
+        "fee": 400,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 900,
+        "fee": 400,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 900,
+        "fee": 400,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 1100,
+        "fee": 500,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 1100,
+        "fee": 500,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 900,
+        "fee": 400,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 900,
+        "fee": 400,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 900,
+        "fee": 400,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 1100,
+        "fee": 500,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 1100,
+        "fee": 500,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -1072,12 +1072,12 @@
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.ochiai2center.com/",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "242dae54-fad4-42b6-82cd-a1411170b423",
@@ -1097,45 +1097,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1700,
+        "fee": 800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1700,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 1700,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1700,
+        "fee": 800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1700,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 1700,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 2100,
+        "fee": 1000,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -1144,12 +1144,12 @@
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "http://kashiwagicc.com/",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "96f9d0ab-fcbd-458a-bea3-4e3dc8f8de65",
@@ -1169,45 +1169,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 4700,
+        "fee": 2300,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4700,
+        "fee": 2300,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 4700,
+        "fee": 2300,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 5800,
+        "fee": 2900,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 5800,
+        "fee": 2900,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 4700,
+        "fee": 2300,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4700,
+        "fee": 2300,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 4700,
+        "fee": 2300,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 5800,
+        "fee": 2900,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 5800,
+        "fee": 2900,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -1220,8 +1220,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "http://kashiwagicc.com/",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": ""
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍"
   },
   {
     "id": "7860c5f9-aa2a-46bb-ab84-f2a9d2d14cdf",
@@ -1241,45 +1241,45 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 3800,
+        "fee": 1900,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 3800,
+        "fee": 1900,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 3800,
+        "fee": 1900,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 4700,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 4700,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 3800,
+        "fee": 1900,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 3800,
+        "fee": 1900,
         "division": "FEE_DIVISION_AFTERNOON_ONE"
       },
       {
-        "fee": 3800,
+        "fee": 1900,
         "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
-        "fee": 4700,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING_ONE"
       },
       {
-        "fee": 4700,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING_TWO"
       }
     ],
@@ -1288,12 +1288,12 @@
     "is_available_brass": "AVAILABILITY_DIVISION_UNAVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://tsunohazucc.com/",
     "layout_image_url": "",
-    "lottery_period": "",
-    "note": "地域センター設置のアップライトピアノ以外の楽器は使用できない（料金表 PDF の注記）"
+    "lottery_period": "2ヶ月前の第1土曜日（1月利用は第2土曜日）に抽選（登録団体）、一般団体は前月10日から",
+    "note": "料金は登録団体（会員の過半数が区民）のコミュニティ活動利用。一般団体は約2倍。地域センター設置のアップライトピアノ以外の楽器は使用できない（料金表 PDF の注記）"
   },
   {
     "id": "32366a79-db5f-42f0-a7d2-944ef47092ec",
@@ -1595,7 +1595,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://shinjuku.hall-info.jp/yotsuya/",
     "layout_image_url": "",
-    "lottery_period": "",
+    "lottery_period": "6ヶ月前の第1水曜日に抽選会（区外は5ヶ月前）",
     "note": "料金は入場料を徴収しない場合",
     "hall": {
       "seats": 394,
@@ -1658,7 +1658,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://shinjuku.hall-info.jp/tansu/",
     "layout_image_url": "",
-    "lottery_period": "",
+    "lottery_period": "6ヶ月前の第1水曜日に抽選会（区外は5ヶ月前）",
     "note": "料金は入場料を徴収しない場合",
     "hall": {
       "seats": 392,
@@ -1721,7 +1721,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://shinjuku.hall-info.jp/tsunohazu/",
     "layout_image_url": "",
-    "lottery_period": "",
+    "lottery_period": "6ヶ月前の第1水曜日に抽選会（区外は5ヶ月前）",
     "note": "天井等改修工事のため 2027-03-31 利用分まで休館。料金は入場料を徴収しない場合",
     "hall": {
       "seats": 212,
