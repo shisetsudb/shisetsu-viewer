@@ -45,11 +45,11 @@ function pad2(value: number): string {
   return String(value).padStart(2, "0");
 }
 
-/** 「2026(令和 8)年11月20日 (金)～  音楽スタジオ2 (8人)」形式 */
+/** 「2026(令和 8)年11月20日 (金)～  音楽スタジオ2 (8人)」形式。定員の無い室場もある */
 export function parseHeading(heading: string): { startDate: string; roomName: string } | undefined {
   const match = heading
     .replace(/\s+/g, " ")
-    .match(/(\d{4})\([^)]*\)年\s*(\d{1,2})月\s*(\d{1,2})日.*?～\s*(.+?)\s*\(\d+人\)/);
+    .match(/(\d{4})\([^)]*\)年\s*(\d{1,2})月\s*(\d{1,2})日.*?～\s*(.+?)(?:\s*\(\d+人\))?\s*$/);
   if (!match) return undefined;
   return {
     startDate: `${match[1]}-${pad2(Number(match[2]))}-${pad2(Number(match[3]))}`,

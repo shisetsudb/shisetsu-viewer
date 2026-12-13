@@ -135,6 +135,18 @@ const targets: AdachiTarget[] = [
     komas: LONG_EVENING_KOMAS,
     monthsAhead: 4,
   },
+  {
+    facilityName: "ギャラクシティ",
+    roomName: "西新井文化ホール（全体）",
+    komas: LONG_EVENING_KOMAS,
+    monthsAhead: 12,
+  },
+  {
+    facilityName: "ギャラクシティ",
+    roomName: "西新井文化ホール（舞台のみ）",
+    komas: LONG_EVENING_KOMAS,
+    monthsAhead: 12,
+  },
 ];
 
 export const scraper = defineScraper({
