@@ -1,4 +1,4 @@
-import type { InstitutionsQueryParams, UsageFeeEntry } from "@shisetsu-viewer/shared";
+import type { Hall, InstitutionsQueryParams, UsageFeeEntry } from "@shisetsu-viewer/shared";
 
 import { formatPrice } from "./format";
 import {
@@ -32,6 +32,14 @@ export const formatUsageFee = (
     .join(" ");
 };
 
+export const formatStage = (hall: Hall): string => {
+  const { stage_width: width, stage_depth: depth } = hall;
+  if (width !== null && depth !== null) return `間口 ${width}m × 奥行 ${depth}m`;
+  if (width !== null) return `間口 ${width}m`;
+  if (depth !== null) return `奥行 ${depth}m`;
+  return "";
+};
+
 export const formatInstitutionName = ({
   municipality,
   building,
@@ -47,17 +55,23 @@ type InstitutionSearchParams = {
   municipalities: ReturnType<typeof getMunicipalitiesFromUrlParam>;
   availableInstruments: ReturnType<typeof getAvailableInstrumentFromUrlParam>;
   institutionSizes: ReturnType<typeof getInstitutionSizeFromUrlParam>;
+  minCapacity?: number | undefined;
+  minSeats?: number | undefined;
 };
 
 export const toInstitutionSearchParams = (
   m: (string | null)[] | null | undefined,
   a: (string | null)[] | null | undefined,
-  i: (string | null)[] | null | undefined
+  i: (string | null)[] | null | undefined,
+  c?: number | null,
+  s?: number | null
 ): InstitutionSearchParams => {
   return {
     municipalities: getMunicipalitiesFromUrlParam(m, SupportedMunicipalities),
     availableInstruments: getAvailableInstrumentFromUrlParam(a),
     institutionSizes: getInstitutionSizeFromUrlParam(i),
+    minCapacity: c ?? undefined,
+    minSeats: s ?? undefined,
   };
 };
 
@@ -65,6 +79,8 @@ export const toInstitutionQueryParams = ({
   municipalities,
   availableInstruments,
   institutionSizes,
+  minCapacity,
+  minSeats,
 }: InstitutionSearchParams): InstitutionsQueryParams => {
   return {
     limit: 100,
@@ -74,5 +90,7 @@ export const toInstitutionQueryParams = ({
     isAvailableBrass: availableInstruments.includes(BRASS) ? true : undefined,
     isAvailablePercussion: availableInstruments.includes(PERCUSSION) ? true : undefined,
     institutionSizes: toInstitutionSizeParam(institutionSizes),
+    minCapacity,
+    minSeats,
   };
 };

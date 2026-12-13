@@ -1,4 +1,4 @@
-import type { InstitutionDetail } from "@shisetsu-viewer/shared";
+import type { Hall, InstitutionDetail } from "@shisetsu-viewer/shared";
 import { formatISO } from "date-fns";
 import { use, useCallback, type ReactNode } from "react";
 import { Redirect, useParams } from "wouter";
@@ -28,7 +28,7 @@ import { useToday } from "../hooks/useToday";
 import { AvailabilityDivisionMap, EquipmentDivisionMap } from "../utils/enums";
 import { formatMonthDate, formatShortDatetime } from "../utils/format";
 import { isValidUuid } from "../utils/id";
-import { formatUsageFee } from "../utils/institution";
+import { formatStage, formatUsageFee } from "../utils/institution";
 import {
   getReservationDivisionLabel,
   getReservationStatusLabel,
@@ -38,6 +38,36 @@ import {
 import { findFetchedAt, sortByReservationDivision } from "../utils/reservation";
 
 import styles from "./Detail.module.css";
+
+const HallRows = ({ hall }: { hall: Hall }) => (
+  <>
+    <div className={styles["institutionRow"]}>
+      <Input label="客席数（席）" readOnly={true} size="small" value={hall.seats} />
+      <Input label="舞台" readOnly={true} size="medium" value={formatStage(hall)} />
+      <Input
+        label="反響板"
+        readOnly={true}
+        size="small"
+        value={EquipmentDivisionMap[hall.is_equipped_acoustic_shell]}
+      />
+    </div>
+    <div className={styles["institutionRow"]}>
+      <Input label="ピアノ（機種）" readOnly={true} size="medium" value={hall.piano} />
+      <Input
+        label="楽屋（室）"
+        readOnly={true}
+        size="small"
+        value={hall.dressing_rooms ?? undefined}
+      />
+      <Input
+        label="搬入口"
+        readOnly={true}
+        size="small"
+        value={EquipmentDivisionMap[hall.is_equipped_loading_dock]}
+      />
+    </div>
+  </>
+);
 
 const InstitutionTab = ({
   institution,
@@ -64,7 +94,15 @@ const InstitutionTab = ({
             size="small"
             value={institution?.area ?? undefined}
           />
+          <Input
+            label="練習利用"
+            loading={loading}
+            readOnly={true}
+            size="small"
+            value={AvailabilityDivisionMap[institution?.is_available_practice ?? ""]}
+          />
         </div>
+        {institution?.hall && <HallRows hall={institution.hall} />}
         <div className={styles["institutionRow"]}>
           <Input
             label="利用料金（平日）"

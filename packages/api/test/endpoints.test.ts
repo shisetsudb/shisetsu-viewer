@@ -32,6 +32,11 @@ async function userToken(): Promise<string> {
     .sign(privateKey);
 }
 
+async function institutionIds(query: string): Promise<string[]> {
+  const res = await SELF.fetch(`${BASE}/v1/institutions?${query}`);
+  return ((await res.json()) as { items: { id: string }[] }).items.map((i) => i.id);
+}
+
 describe("public endpoints", () => {
   it("GET /v1/health → 200 ok", async () => {
     const res = await SELF.fetch(`${BASE}/v1/health`);
@@ -88,6 +93,12 @@ describe("public endpoints", () => {
     expect(res.status).toBe(200);
     const body = (await res.json()) as { items: unknown[] };
     expect(body.items.length).toBe(INSTITUTIONS.length);
+  });
+
+  it("GET /v1/institutions は minSeats・minCapacity を受け、正の整数でない値は無視する", async () => {
+    expect(await institutionIds("minSeats=200")).toEqual([INSTITUTIONS[1].id]);
+    expect(await institutionIds("minCapacity=20")).toEqual([INSTITUTIONS[0].id]);
+    expect(await institutionIds("minSeats=abc")).toHaveLength(INSTITUTIONS.length);
   });
 
   it("GET /v1/institutions/:id 非 RFC UUID も 200", async () => {

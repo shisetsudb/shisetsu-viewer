@@ -202,6 +202,46 @@ describe("Institution Page", () => {
     });
   });
 
+  describe("人数の絞り込み", () => {
+    it("客席数を入れると api に minSeats を送り、チップを出す", async () => {
+      const requested: URL[] = [];
+      worker.use(
+        http.get(`${BASE}/v1/institutions`, ({ request }) => {
+          requested.push(new URL(request.url));
+          return HttpResponse.json(createMockInstitutionsPage([]));
+        })
+      );
+
+      const { user } = await renderWithProviders(<InstitutionPage />, {
+        initialEntries: ["/institution?m=koutou"],
+      });
+
+      await user.click(screen.getByRole("button", { name: "絞り込み" }));
+      await user.type(screen.getByRole("spinbutton", { name: "客席数（席以上）" }), "500");
+
+      await expect.element(screen.getByText("客席 500席以上")).toBeInTheDocument();
+      await vi.waitFor(() => {
+        expect(requested.at(-1)?.searchParams.get("minSeats")).toBe("500");
+      });
+    });
+
+    it("URL の定員をチップに出し、チップを消すと絞り込みを外す", async () => {
+      useMswMock([]);
+
+      const { user } = await renderWithProviders(<InstitutionPage />, {
+        initialEntries: ["/institution?m=koutou&c=40"],
+      });
+
+      await expect.element(screen.getByText("定員 40人以上")).toBeInTheDocument();
+      const chip = screen.getByText("定員 40人以上").element().closest('[data-testid="chip"]');
+      await user.click(chip!.querySelector('[data-testid="chip-delete"]')!);
+
+      await vi.waitFor(() => {
+        expect(document.body.textContent).not.toContain("定員 40人以上");
+      });
+    });
+  });
+
   describe("データが空の場合", () => {
     it("データが存在しないメッセージを表示する", async () => {
       useMswMock([]);

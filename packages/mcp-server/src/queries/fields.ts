@@ -18,6 +18,7 @@ export const INSTITUTION_LIST_FIELDS = [
   "is_available_woodwind",
   "is_available_brass",
   "is_available_percussion",
+  "is_available_practice",
   "is_equipped_music_stand",
   "is_equipped_piano",
   "updated_at",
@@ -40,6 +41,7 @@ export const INSTITUTION_DETAIL_FIELDS = [
   "is_available_woodwind",
   "is_available_brass",
   "is_available_percussion",
+  "is_available_practice",
   "is_equipped_music_stand",
   "is_equipped_piano",
   "website_url",
@@ -48,6 +50,7 @@ export const INSTITUTION_DETAIL_FIELDS = [
   "note",
   "reservation_system",
   "division_labels",
+  "hall",
 ] as const satisfies readonly (keyof InstitutionDetail)[];
 
 export const RESERVATION_FIELDS = [

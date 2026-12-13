@@ -22,12 +22,13 @@ import { CheckboxGroup } from "../components/CheckboxGroup";
 import { RESERVATION_SEARCH_COLUMNS } from "../components/columns";
 import { type RowParams } from "../components/DataTable";
 import { DateRangePicker, type DateRangeValue } from "../components/DateRangePicker";
+import { Input } from "../components/Input";
 import { MultiSelect } from "../components/MultiSelect";
 import { SearchPageLayout, SearchResults } from "../components/SearchPageLayout";
 import { ROUTES } from "../constants/routes";
 import { useHolidays } from "../hooks/useHolidays";
 import { usePages } from "../hooks/usePages";
-import { ArrayParam, DateParam, useQueryParams } from "../hooks/useQueryParams";
+import { ArrayParam, PositiveIntParam, DateParam, useQueryParams } from "../hooks/useQueryParams";
 import { useScrapeRuns } from "../hooks/useScrapeRuns";
 import { useToday } from "../hooks/useToday";
 import { formatDate } from "../utils/format";
@@ -48,6 +49,8 @@ import {
   AVAILABLE_INSTRUMENT_MAP,
   INSTITUTION_SIZE_MAP,
   buildFilterChips,
+  buildHeadcountChips,
+  parsePositiveInt,
   toggleArrayParam,
 } from "../utils/search";
 
@@ -118,6 +121,8 @@ const ReservationPage = () => {
       f: ArrayParam,
       a: ArrayParam,
       i: ArrayParam,
+      c: PositiveIntParam,
+      s: PositiveIntParam,
     },
     setLocation,
     search,
@@ -134,7 +139,9 @@ const ReservationPage = () => {
         values.a,
         values.i,
         minDate,
-        maxDate
+        maxDate,
+        values.c,
+        values.s
       ),
     [values, minDate, maxDate]
   );
@@ -161,8 +168,16 @@ const ReservationPage = () => {
     [setLocation]
   );
 
-  const { municipalities, startDate, endDate, filter, availableInstruments, institutionSizes } =
-    reservationSearchParams;
+  const {
+    municipalities,
+    startDate,
+    endDate,
+    filter,
+    availableInstruments,
+    institutionSizes,
+    minCapacity,
+    minSeats,
+  } = reservationSearchParams;
 
   const handleMunicipalitiesChange = useCallback(
     (next: string[]): void => {
@@ -212,6 +227,20 @@ const ReservationPage = () => {
     [setQueryParams, institutionSizes]
   );
 
+  const handleMinCapacityChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
+      setQueryParams({ c: parsePositiveInt(event.target.value) });
+    },
+    [setQueryParams]
+  );
+
+  const handleMinSeatsChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
+      setQueryParams({ s: parsePositiveInt(event.target.value) });
+    },
+    [setQueryParams]
+  );
+
   const chips = [
     ...(municipalities.length === RESERVATION_MUNICIPALITIES.length
       ? []
@@ -234,6 +263,7 @@ const ReservationPage = () => {
     ...buildFilterChips(INSTITUTION_SIZE_MAP, institutionSizes, (next) =>
       setQueryParams({ i: next })
     ),
+    ...buildHeadcountChips(minCapacity, minSeats, setQueryParams),
   ];
 
   return (
@@ -277,6 +307,24 @@ const ReservationPage = () => {
               <Checkbox key={value} label={label} value={value} />
             ))}
           </CheckboxGroup>
+          <Input
+            inputMode="numeric"
+            label="定員（人以上）"
+            min={1}
+            onChange={handleMinCapacityChange}
+            size="small"
+            type="number"
+            value={minCapacity}
+          />
+          <Input
+            inputMode="numeric"
+            label="客席数（席以上）"
+            min={1}
+            onChange={handleMinSeatsChange}
+            size="small"
+            type="number"
+            value={minSeats}
+          />
         </>
       }
       pending={queryKey !== deferredQueryKey}

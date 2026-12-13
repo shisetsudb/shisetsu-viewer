@@ -14,6 +14,14 @@ export const DateParam = {
   },
 };
 
+export const PositiveIntParam = {
+  encode: (value: number | null) => (value ? String(value) : null),
+  decode: (value: string[] | null) => {
+    const n = Number(value?.[0]);
+    return Number.isSafeInteger(n) && n > 0 ? n : null;
+  },
+};
+
 interface QueryParamConfig<T> {
   encode: (value: T) => string | string[] | null;
   decode: (value: string[] | null) => T | null;

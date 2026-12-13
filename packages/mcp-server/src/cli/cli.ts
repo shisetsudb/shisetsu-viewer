@@ -67,6 +67,8 @@ async function commandList(argv: string[], dataSource: DataSource): Promise<unkn
     options: {
       municipality: { type: "string" },
       size: { type: "string" },
+      "min-capacity": { type: "string" },
+      "min-seats": { type: "string" },
       strings: { type: "boolean" },
       woodwind: { type: "boolean" },
       brass: { type: "boolean" },
@@ -87,6 +89,8 @@ Options:
                           指定可能な値: ${MUNICIPALITY_HELP}
   --size <sizes>          施設サイズ (カンマ区切り)
                           指定可能な値: ${INSTITUTION_SIZE_HELP}
+  --min-capacity <n>      定員（練習会場として使える人数）の下限
+  --min-seats <n>         ホールの客席数の下限
   --strings               弦楽器利用可の施設のみ
   --woodwind              木管楽器利用可の施設のみ
   --brass                 金管楽器利用可の施設のみ
@@ -103,6 +107,8 @@ Options:
     listInstitutionsInput.parse({
       municipality: splitCSV(values.municipality),
       institutionSizes: splitCSV(values.size),
+      minCapacity: values["min-capacity"] ? Number(values["min-capacity"]) : undefined,
+      minSeats: values["min-seats"] ? Number(values["min-seats"]) : undefined,
       isAvailableStrings: values.strings,
       isAvailableWoodwind: values.woodwind,
       isAvailableBrass: values.brass,
@@ -206,6 +212,8 @@ async function commandSearch(argv: string[], dataSource: DataSource): Promise<un
       "end-date": { type: "string" },
       municipality: { type: "string" },
       size: { type: "string" },
+      "min-capacity": { type: "string" },
+      "min-seats": { type: "string" },
       strings: { type: "boolean" },
       woodwind: { type: "boolean" },
       brass: { type: "boolean" },
@@ -231,6 +239,8 @@ Options:
                           指定可能な値: ${MUNICIPALITY_HELP}
   --size <sizes>          施設サイズ (カンマ区切り)
                           指定可能な値: ${INSTITUTION_SIZE_HELP}
+  --min-capacity <n>      定員（練習会場として使える人数）の下限
+  --min-seats <n>         ホールの客席数の下限
   --strings               弦楽器利用可の施設のみ
   --woodwind              木管楽器利用可の施設のみ
   --brass                 金管楽器利用可の施設のみ
@@ -255,6 +265,8 @@ Options:
       endDate: values["end-date"],
       municipality: splitCSV(values.municipality),
       institutionSizes: splitCSV(values.size),
+      minCapacity: values["min-capacity"] ? Number(values["min-capacity"]) : undefined,
+      minSeats: values["min-seats"] ? Number(values["min-seats"]) : undefined,
       isAvailableStrings: values.strings,
       isAvailableWoodwind: values.woodwind,
       isAvailableBrass: values.brass,

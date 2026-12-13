@@ -12,7 +12,7 @@ export function registerListInstitutions(server: McpServer, dataSource: DataSour
   server.registerTool(
     "list_institutions",
     {
-      description: `施設一覧を取得します。自治体・建物・予約システム・施設サイズ・楽器利用可否でフィルタできます。
+      description: `施設一覧を取得します。自治体・建物・予約システム・施設サイズ・楽器利用可否・定員（minCapacity）・ホールの客席数（minSeats）でフィルタできます。
 
 【使い方】まずこのツールで施設を探し、IDを取得 → get_institution_detail で詳細 or get_institution_reservations / search_reservations で空き確認
 【レスポンス】institutions: 施設配列(id, building_id, municipality, building, institution 等), pageInfo: { hasNextPage, endCursor }, count`,

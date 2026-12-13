@@ -94,6 +94,29 @@ describe("楽器フィルタ", () => {
   });
 });
 
+describe("人数のフィルタ", () => {
+  it("minCapacity と minSeats を検索に渡す", async () => {
+    const ds = fakeDataSource({});
+    await executeSearchReservations(
+      searchReservationsInput.parse({
+        startDate: "2026-11-01",
+        endDate: "2026-11-30",
+        minCapacity: 40,
+        minSeats: 500,
+      }),
+      ds
+    );
+    expect(ds.searchReservations).toHaveBeenCalledWith(
+      expect.objectContaining({ minCapacity: 40, minSeats: 500 })
+    );
+  });
+
+  it("正の整数でない値は弾く", () => {
+    expect(listInstitutionsInput.safeParse({ minSeats: 0 }).success).toBe(false);
+    expect(listInstitutionsInput.safeParse({ minCapacity: 12.5 }).success).toBe(false);
+  });
+});
+
 describe("fields", () => {
   it("予約は DTO に無いフィールドを選べない", () => {
     expect(() =>

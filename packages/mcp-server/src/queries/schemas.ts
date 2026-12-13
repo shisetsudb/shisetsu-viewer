@@ -50,6 +50,14 @@ export const institutionSizesSchema = z
   .optional()
   .describe(`施設サイズでフィルタ。指定可能な値: ${INSTITUTION_SIZE_HELP}`);
 
+const positiveInt = (description: string) =>
+  z.number().int().positive().optional().describe(description);
+
+export const headcountFilterSchemas = {
+  minCapacity: positiveInt("練習会場として使える人数（定員）の下限。練習に貸さないホールは外れる"),
+  minSeats: positiveInt("ホールの客席数の下限。本番会場を探すときに使い、ホールでない部屋は外れる"),
+};
+
 // クライアントによっては真偽値を "true" の文字列で送ってくるので、文字列も受けて boolean に揃える
 const flag = (description: string) =>
   z.union([z.boolean(), z.stringbool()]).optional().describe(description);

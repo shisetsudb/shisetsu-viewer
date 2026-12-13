@@ -56,6 +56,19 @@ describe("listInstitutions", () => {
     expect(page.items.map((i) => i.id).sort()).toEqual([INSTITUTIONS[0].id, INSTITUTIONS[2].id]);
   });
 
+  it("minCapacity は定員で絞り、練習に貸さない部屋を外し、練習の可否が不明な部屋は残す", async () => {
+    const page = await listInstitutions(env.DB, { minCapacity: 5 });
+    expect(page.items.map((i) => i.id)).toEqual([INSTITUTIONS[0].id, INSTITUTIONS[2].id]);
+    const larger = await listInstitutions(env.DB, { minCapacity: 20 });
+    expect(larger.items.map((i) => i.id)).toEqual([INSTITUTIONS[0].id]);
+  });
+
+  it("minSeats はホールの客席数で絞り、ホールでない部屋を外す", async () => {
+    const page = await listInstitutions(env.DB, { minSeats: 300 });
+    expect(page.items.map((i) => i.id)).toEqual([INSTITUTIONS[1].id]);
+    expect((await listInstitutions(env.DB, { minSeats: 301 })).items).toHaveLength(0);
+  });
+
   it("建物の欄を buildings から返す", async () => {
     const page = await listInstitutions(env.DB, { detail: true });
     expect(page.items[0]).toMatchObject({
@@ -234,6 +247,15 @@ describe("searchReservations", () => {
       holidays
     );
     expect(bySystem.items).toHaveLength(0);
+  });
+
+  it("minSeats と minCapacity で絞る", async () => {
+    const holidays = await loadHolidays(env.DB);
+    const range = { startDate: "2026-08-01", endDate: "2026-08-01" };
+    const halls = await searchReservations(env.DB, { ...range, minSeats: 200 }, holidays);
+    expect(halls.items.map((h) => h.institution.id)).toEqual([INSTITUTIONS[1].id]);
+    const practice = await searchReservations(env.DB, { ...range, minCapacity: 20 }, holidays);
+    expect(practice.items.map((h) => h.institution.id)).toEqual([INSTITUTIONS[0].id]);
   });
 
   it("municipality で絞る（予約データの無い toshima は 0 件）", async () => {
