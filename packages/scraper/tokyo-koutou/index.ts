@@ -3,6 +3,7 @@ import { addDays, endOfMonth, format } from "date-fns";
 
 import { toISODateString } from "../common/dateUtils.ts";
 import { defineScraper } from "../common/defineScraper.ts";
+import { type HorizonSpec, pagesForHorizon } from "../common/horizon.ts";
 import { collectPaginated } from "../common/paginate.ts";
 import { getCellValue } from "../common/playwrightUtils.ts";
 import { type RawSlot, rawSlotsToOutput } from "../common/reservation.ts";
@@ -44,13 +45,31 @@ const FACILITY_NAMES = [
   "深川江戸資料館",
 ];
 
-interface KoutouTarget {
+// ホールは利用目的「音楽講習」の検索結果に出ないので、部屋を指定した 1 週間表示で別に取る
+const HALLS = [
+  { facilityName: "江東区文化センター", roomName: "ホール" },
+  { facilityName: "豊洲文化センター", roomName: "ホール" },
+  { facilityName: "江東公会堂（ティアラこうとう）", roomName: "大ホール" },
+];
+
+const HALL_HORIZON: HorizonSpec = { startOffsetDays: 0, monthsAhead: 13, unit: "week" };
+
+interface RoomsTarget {
+  kind: "rooms";
   facilityName: string;
   startDate: Date;
   monthDiff: number;
   days: number;
   rangeCount: number;
 }
+
+interface HallTarget {
+  kind: "hall";
+  facilityName: string;
+  roomName: string;
+}
+
+type KoutouTarget = RoomsTarget | HallTarget;
 
 function buildTargets(): KoutouTarget[] {
   const ranges: { startDate: Date; days: number }[] = [];
@@ -60,8 +79,9 @@ function buildTargets(): KoutouTarget[] {
     ranges.push({ startDate: cursor, days: end.getDate() - cursor.getDate() + 1 });
     cursor = addDays(end, 1);
   }
-  return FACILITY_NAMES.flatMap((facilityName) =>
-    ranges.map((range, monthDiff) => ({
+  const rooms = FACILITY_NAMES.flatMap((facilityName) =>
+    ranges.map((range, monthDiff): RoomsTarget => ({
+      kind: "rooms",
       facilityName,
       startDate: range.startDate,
       monthDiff,
@@ -69,9 +89,26 @@ function buildTargets(): KoutouTarget[] {
       rangeCount: ranges.length,
     }))
   );
+  const halls = HALLS.map((hall): HallTarget => ({ kind: "hall", ...hall }));
+  return [...rooms, ...halls];
 }
 
 type KoutouGroup = { header: string[]; rows: string[][] };
+
+// 1 週間表示の見出しは先頭日の年だけを持つ（例: "2027 年", "12/29(水)", …, "01/04(火)"）
+function weekDates(header: string[]): string[] {
+  let year = Number(header[0]?.match(/\d{4}/)?.[0]);
+  let previousMonth = 0;
+  return header.slice(1).map((label) => {
+    const [, month, day] = label.match(/(\d{1,2})\/(\d{1,2})/) ?? [];
+    if (Number.isNaN(year) || month === undefined || day === undefined) {
+      throw new Error(`日付を解釈できません: "${header[0]}" "${label}"`);
+    }
+    if (Number(month) < previousMonth) year++;
+    previousMonth = Number(month);
+    return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+  });
+}
 
 async function extractGroups(page: Page): Promise<KoutouGroup[]> {
   const table = page.locator('//*[@id="disp"]/center/table[3]/tbody[2]/tr[3]/td[2]/center/table');
@@ -98,17 +135,27 @@ async function extractGroups(page: Page): Promise<KoutouGroup[]> {
 export const scraper = defineScraper({
   municipality: "tokyo-koutou",
   targets: buildTargets(),
-  horizon: (t) => t.days,
+  horizon: (t) => (t.kind === "hall" ? pagesForHorizon(HALL_HORIZON) : t.days),
   facility: (t) => t.facilityName,
-  title: (t) => `${t.facilityName} (${t.monthDiff + 1} / ${t.rangeCount})`,
-  context: (t) => ({ dateRangeStart: format(t.startDate, "yyyyMM") }),
+  title: (t) =>
+    t.kind === "hall"
+      ? `${t.facilityName} ${t.roomName}`
+      : `${t.facilityName} (${t.monthDiff + 1} / ${t.rangeCount})`,
+  context: (t) =>
+    t.kind === "hall"
+      ? { roomName: t.roomName }
+      : { dateRangeStart: format(t.startDate, "yyyyMM") },
   outputs: (data, t) => [
     {
-      fileName: `${t.facilityName}_${format(t.startDate, "yyyyMM")}`,
+      fileName:
+        t.kind === "hall"
+          ? `${t.facilityName}_${t.roomName}`
+          : `${t.facilityName}_${format(t.startDate, "yyyyMM")}`,
       facilityName: t.facilityName,
       data,
     },
   ],
+  expectedRooms: (t) => (t.kind === "hall" ? [t.roomName] : []),
 
   async prepare(page, target) {
     await page.goto("https://www.kcf.or.jp/yoyaku/shisetsu/");
@@ -118,31 +165,38 @@ export const scraper = defineScraper({
     const searchPage = await searchPagePromise;
     await searchPage.getByRole("link", { name: "施設の空き状況" }).click();
     await searchPage.getByRole("link", { name: "複合検索条件" }).click();
-    await searchPage.getByRole("link", { name: "利用目的分類" }).click();
-    await searchPage.getByRole("link", { name: "音楽講習" }).click();
-    await searchPage.getByRole("link", { name: "年月日" }).click();
-    if (target.monthDiff > 0) {
-      for (let i = 0; i < target.monthDiff; i++) {
-        await searchPage.getByRole("link", { name: "次月" }).click();
+    if (target.kind === "rooms") {
+      await searchPage.getByRole("link", { name: "利用目的分類" }).click();
+      await searchPage.getByRole("link", { name: "音楽講習" }).click();
+      await searchPage.getByRole("link", { name: "年月日" }).click();
+      if (target.monthDiff > 0) {
+        for (let i = 0; i < target.monthDiff; i++) {
+          await searchPage.getByRole("link", { name: "次月" }).click();
+        }
+        await searchPage
+          .getByRole("link", { name: target.startDate.getDate().toString(), exact: true })
+          .click();
       }
-      await searchPage
-        .getByRole("link", { name: target.startDate.getDate().toString(), exact: true })
-        .click();
+      await searchPage.getByRole("link", { name: "設定" }).click();
     }
-    await searchPage.getByRole("link", { name: "設定" }).click();
-    await searchPage.getByRole("link", { name: "館" }).click();
+    await searchPage.getByRole("link", { name: "館", exact: true }).click();
     await searchPage.getByRole("link", { name: target.facilityName }).click();
+    if (target.kind === "hall") {
+      await searchPage.getByRole("link", { name: "施設", exact: true }).click();
+      await searchPage.getByRole("link", { name: new RegExp(`\\s${target.roomName}$`) }).click();
+    }
     await searchPage.getByRole("link", { name: "検索を開始する" }).click();
     return searchPage;
   },
 
   async extract(page, target, pageCount) {
+    const nextLabel = target.kind === "hall" ? "次の週" : "翌日";
     return collectPaginated({
       maxPages: pageCount,
       label: target.facilityName,
       extractPage: () => extractGroups(page),
       goNext: async () => {
-        const nextLink = page.getByRole("link", { name: "翌日" });
+        const nextLink = page.getByRole("link", { name: nextLabel });
         if ((await nextLink.count()) === 0) return false;
         await nextLink.click();
         return true;
@@ -150,7 +204,22 @@ export const scraper = defineScraper({
     });
   },
 
-  transform(extracted) {
+  transform(extracted, target) {
+    if (target.kind === "hall") {
+      // header = [年, 日付…]、row = [時間区分, 日付ごとのステータス…]
+      const slots: RawSlot[] = extracted.flatMap(({ header, rows }) => {
+        const dates = weekDates(header);
+        return rows.flatMap((row) =>
+          row.slice(1).map((status, index) => ({
+            roomName: target.roomName,
+            date: dates[index] ?? "",
+            division: row[0] ?? "",
+            status,
+          }))
+        );
+      });
+      return rawSlotsToOutput(slots, DIVISION_MAP, STATUS_MAP);
+    }
     // header[0] = 日付、header[1:] = 時間区分。row[0] = 部屋名、row[1:] = ステータス
     const slots: RawSlot[] = extracted.flatMap(({ header, rows }) => {
       const date = toISODateString(header[0] ?? "");
