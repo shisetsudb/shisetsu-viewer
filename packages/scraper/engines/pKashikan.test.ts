@@ -33,6 +33,20 @@ describe("p-kashikan", () => {
       });
     });
 
+    it("定員の無い見出しでも室場名を取り出す", () => {
+      assert.deepEqual(
+        parseHeading("2026(令和 8)年12月13日 (日)～  西新井文化ホール（舞台のみ） "),
+        {
+          startDate: "2026-12-13",
+          roomName: "西新井文化ホール（舞台のみ）",
+        }
+      );
+      assert.deepEqual(parseHeading("2026(令和 8)年12月13日 (日)～  スタジオA"), {
+        startDate: "2026-12-13",
+        roomName: "スタジオA",
+      });
+    });
+
     it("形式が違えば undefined", () => {
       assert.equal(parseHeading("ココキタ 施設詳細"), undefined);
     });

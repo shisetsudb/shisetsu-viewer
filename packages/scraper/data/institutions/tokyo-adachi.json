@@ -1503,5 +1503,132 @@
       "RESERVATION_DIVISION_EVENING_ONE": "17:00-19:00",
       "RESERVATION_DIVISION_EVENING_TWO": "19:30-21:30"
     }
+  },
+  {
+    "id": "eac8e01a-6c4d-4615-ac55-b7715dda4cd1",
+    "building_id": "faa4b176-25f0-48e4-88d9-2177f51a7284",
+    "institution": "西新井文化ホール",
+    "institution_kana": "ニシアライブンカホール",
+    "institution_system_name": "西新井文化ホール（全体）",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 25300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 45500,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 56600,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 31300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 56600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 69700,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.galaxcity.jp/cultural-hall/introduction/",
+    "layout_image_url": "https://www.galaxcity.jp/assets/docs/cultural-hall/nishiarai_zasekihyou.pdf",
+    "lottery_period": "12ヶ月前の初日に抽選会（区外は15日から）",
+    "note": "902席（1階480席・2階422席）。Web は空き状況のみで、予約はギャラクシティ窓口（抽選会は9:00-9:30に来館、1月は5日）。2027年3月から大規模改修で休館。舞台練習で舞台のみ使うときは別の行（半額）。料金は入場料を取らない場合（入場料に応じて2〜10割増）。ピアノ スタインウェイ D・ヤマハ CFIIIS",
+    "division_labels": {
+      "RESERVATION_DIVISION_MORNING": "9:00-12:30",
+      "RESERVATION_DIVISION_AFTERNOON": "13:00-17:00",
+      "RESERVATION_DIVISION_EVENING": "17:30-21:30"
+    },
+    "hall": {
+      "seats": 902,
+      "stage_width": 16,
+      "stage_depth": 14,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D、ヤマハ CFIIIS",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
+  },
+  {
+    "id": "5fc99717-44b8-4f1a-b098-8fa6a9cbc209",
+    "building_id": "faa4b176-25f0-48e4-88d9-2177f51a7284",
+    "institution": "西新井文化ホール（舞台のみ）",
+    "institution_kana": "ニシアライブンカホールブタイノミ",
+    "institution_system_name": "西新井文化ホール（舞台のみ）",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 12650,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 22750,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 28300,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 15650,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 28300,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 34850,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.galaxcity.jp/cultural-hall/guide/",
+    "layout_image_url": "https://www.galaxcity.jp/assets/docs/cultural-hall/nishiarai_zasekihyou.pdf",
+    "lottery_period": "12ヶ月前の初日に抽選会（区外は15日から）",
+    "note": "舞台練習などで西新井文化ホールの舞台のみを使う枠（料金はホールの半額）。Web は空き状況のみで、予約はギャラクシティ窓口（抽選会は9:00-9:30に来館、1月は5日）。2027年3月から大規模改修で休館。",
+    "division_labels": {
+      "RESERVATION_DIVISION_MORNING": "9:00-12:30",
+      "RESERVATION_DIVISION_AFTERNOON": "13:00-17:00",
+      "RESERVATION_DIVISION_EVENING": "17:30-21:30"
+    }
   }
 ]
