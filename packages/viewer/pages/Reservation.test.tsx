@@ -107,7 +107,7 @@ describe("Reservation Page", () => {
       await expect.element(screen.getByRole("checkbox", { name: "江東区" })).toBeInTheDocument();
       await expect.element(screen.getByRole("checkbox", { name: "北区" })).toBeInTheDocument();
       await expect
-        .element(screen.getByRole("checkbox", { name: "杉並区" }))
+        .element(screen.getByRole("checkbox", { name: "中野区" }))
         .not.toBeInTheDocument();
     });
   });
@@ -155,10 +155,10 @@ describe("Reservation Page", () => {
       useMswMock([]);
 
       await renderWithProviders(<ReservationPage />, {
-        initialEntries: ["/reservation?m=suginami"],
+        initialEntries: ["/reservation?m=nakano"],
       });
 
-      await expect.element(screen.getByText("杉並区")).not.toBeInTheDocument();
+      await expect.element(screen.getByText("中野区")).not.toBeInTheDocument();
     });
 
     it("利用可能楽器チェックボックスを切り替えるとチップが追加される", async () => {

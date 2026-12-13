@@ -79,7 +79,7 @@ describe("Top Page", () => {
         "江東区",
         "品川区",
         "新宿区",
-        "杉並区（※現在、予約状況が表示できません）",
+        "杉並区（※予約状況は杉並公会堂のみ）",
         "墨田区",
         "豊島区",
         "中央区",
@@ -192,7 +192,7 @@ describe("Top Page", () => {
       expect(listItems).toHaveLength(21);
 
       const unavailableAreas = screen.getByText(/※現在、予約状況が表示できません/).all();
-      expect(unavailableAreas).toHaveLength(2);
+      expect(unavailableAreas).toHaveLength(1);
     });
   });
 

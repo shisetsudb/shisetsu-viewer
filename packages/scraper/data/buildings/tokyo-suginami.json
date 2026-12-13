@@ -178,5 +178,15 @@
     "system_name": "和田区民集会所",
     "address": "杉並区和田2丁目31番21号",
     "reservation_system": "tokyo-suginami"
+  },
+  {
+    "id": "1f1deb98-52cb-42e7-a13a-c31cfd22c1cb",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_SUGINAMI",
+    "name": "杉並公会堂",
+    "kana": "スギナミコウカイドウ",
+    "system_name": "杉並公会堂",
+    "address": "杉並区上荻1丁目23番15号",
+    "reservation_system": "tokyo-suginami-koukaidou"
   }
 ]

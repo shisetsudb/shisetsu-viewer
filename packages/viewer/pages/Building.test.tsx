@@ -280,7 +280,7 @@ describe("Building Page", () => {
   });
 
   it("予約状況を扱わない自治体の建物では、データなしメッセージを表示する", async () => {
-    useMswBuildingMock(createMockBuildingDetail({ municipality: "MUNICIPALITY_SUGINAMI" }), [
+    useMswBuildingMock(createMockBuildingDetail({ municipality: "MUNICIPALITY_NAKANO" }), [
       createMockReservationSearchHit(),
     ]);
 

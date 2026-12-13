@@ -45,13 +45,13 @@ describe("getMunicipalitiesFromUrlParam", () => {
   });
 
   test("ignores slugs outside candidates", () => {
-    expect(getMunicipalitiesFromUrlParam(["suginami", "kita"], RESERVATION_MUNICIPALITIES)).toEqual(
-      ["MUNICIPALITY_KITA"]
-    );
+    expect(getMunicipalitiesFromUrlParam(["nakano", "kita"], RESERVATION_MUNICIPALITIES)).toEqual([
+      "MUNICIPALITY_KITA",
+    ]);
   });
 
   test("returns all candidates when no param is valid", () => {
-    expect(getMunicipalitiesFromUrlParam(["suginami"], RESERVATION_MUNICIPALITIES)).toEqual(
+    expect(getMunicipalitiesFromUrlParam(["nakano"], RESERVATION_MUNICIPALITIES)).toEqual(
       RESERVATION_MUNICIPALITIES
     );
   });
@@ -91,8 +91,8 @@ describe("toMunicipalityUrlParam", () => {
 
 describe("RESERVATION_MUNICIPALITIES", () => {
   test("excludes reservation-excluded municipalities", () => {
-    expect(RESERVATION_MUNICIPALITIES).toHaveLength(19);
-    expect(RESERVATION_MUNICIPALITIES).not.toContain("MUNICIPALITY_SUGINAMI");
+    expect(RESERVATION_MUNICIPALITIES).toHaveLength(20);
+    expect(RESERVATION_MUNICIPALITIES).not.toContain("MUNICIPALITY_NAKANO");
   });
 });
 
@@ -136,17 +136,17 @@ describe("SupportedMunicipalityMap", () => {
 });
 
 describe("RESERVATION_EXCLUDED_MUNICIPALITIES", () => {
-  test("has 2 entries", () => {
-    expect(RESERVATION_EXCLUDED_MUNICIPALITIES).toHaveLength(2);
+  test("has 1 entry", () => {
+    expect(RESERVATION_EXCLUDED_MUNICIPALITIES).toHaveLength(1);
   });
 
   test("contains the expected excluded municipalities", () => {
-    expect(RESERVATION_EXCLUDED_MUNICIPALITIES).toContain("MUNICIPALITY_SUGINAMI");
     expect(RESERVATION_EXCLUDED_MUNICIPALITIES).toContain("MUNICIPALITY_NAKANO");
   });
 
   test("does not contain non-excluded municipalities", () => {
     expect(RESERVATION_EXCLUDED_MUNICIPALITIES).not.toContain("MUNICIPALITY_KOUTOU");
+    expect(RESERVATION_EXCLUDED_MUNICIPALITIES).not.toContain("MUNICIPALITY_SUGINAMI");
     expect(RESERVATION_EXCLUDED_MUNICIPALITIES).not.toContain("MUNICIPALITY_KAWASAKI");
     expect(RESERVATION_EXCLUDED_MUNICIPALITIES).not.toContain("MUNICIPALITY_BUNKYO");
     expect(RESERVATION_EXCLUDED_MUNICIPALITIES).not.toContain("MUNICIPALITY_TOSHIMA");
@@ -167,7 +167,7 @@ describe("isSupportedMunicipality", () => {
 
 describe("isReservationExcluded", () => {
   test("予約状況を扱わない自治体なら true を返す", () => {
-    expect(isReservationExcluded("MUNICIPALITY_SUGINAMI")).toBe(true);
+    expect(isReservationExcluded("MUNICIPALITY_NAKANO")).toBe(true);
   });
 
   test("予約状況を扱う自治体と対応していない文字列なら false を返す", () => {

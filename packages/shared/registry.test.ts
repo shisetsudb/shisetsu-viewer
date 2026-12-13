@@ -28,11 +28,11 @@ describe("registry", () => {
   });
 
   describe("getScraperTargets", () => {
-    it("自治体単位の target をすべて含む", () => {
+    it("自治体単位の target を、取得していない杉並区・中野区を除いてすべて含む", () => {
       const scraperTargets = getScraperTargets();
-      for (const { prefecture, slug, reservationExcluded } of Object.values(MUNICIPALITIES)) {
-        if (reservationExcluded) continue;
+      for (const { prefecture, slug } of Object.values(MUNICIPALITIES)) {
         const target = `${prefecture}-${slug}`;
+        if (target === "tokyo-suginami" || target === "tokyo-nakano") continue;
         assert.ok(scraperTargets.includes(target), `${target} が含まれていません`);
       }
     });
@@ -42,11 +42,14 @@ describe("registry", () => {
       assert.equal(new Set(targets).size, targets.length);
     });
 
-    it("reservationExcluded の自治体を含まない", () => {
-      assert.equal(
-        getScraperTargets().some((t) => t.includes("suginami")),
-        false
-      );
+    it("取得していない予約システムを含まない", () => {
+      const targets = getScraperTargets();
+      assert.equal(targets.includes("tokyo-suginami"), false);
+      assert.equal(targets.includes("tokyo-nakano"), false);
+    });
+
+    it("杉並区は区の予約システムではなく杉並公会堂の予約システムを含む", () => {
+      assert.ok(getScraperTargets().includes("tokyo-suginami-koukaidou"));
     });
   });
 
