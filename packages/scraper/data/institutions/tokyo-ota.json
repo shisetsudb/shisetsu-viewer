@@ -324,13 +324,13 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 3600,
+        "fee": 4300,
         "division": "FEE_DIVISION_TWO_HOUR"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 3600,
+        "fee": 4300,
         "division": "FEE_DIVISION_TWO_HOUR"
       }
     ],
@@ -341,10 +341,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/aprico/",
+    "website_url": "https://www.ota-bunka.or.jp/facilities/aprico/halls/studio_ab/studio_ab01",
     "layout_image_url": "https://www.ota-bunka.or.jp/files/Aprico_RiyouAnnai2025.pdf",
-    "lottery_period": "3ヶ月前の1日",
-    "note": "2022年1月～2023年2月(予定)まで休館"
+    "lottery_period": "4ヶ月前16日-末日抽選、3ヶ月前9日から先着",
+    "note": "練習専用（観客を入れる催し・会議・営利目的の使用は不可）。ピアノ ヤマハ C5（1,000円）、譜面台40台、鏡・レッスンバー付き"
   },
   {
     "id": "4309fc39-ac31-4583-ae7f-9a5d75b4978b",
@@ -377,10 +377,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.ota.tokyo.jp/shisetsu/aprico/",
+    "website_url": "https://www.ota-bunka.or.jp/facilities/aprico/halls/studio_ab/studio_ab01",
     "layout_image_url": "https://www.ota-bunka.or.jp/files/Aprico_RiyouAnnai2025.pdf",
-    "lottery_period": "3ヶ月前の1日",
-    "note": "2022年1月～2023年2月(予定)まで休館"
+    "lottery_period": "4ヶ月前16日-末日抽選、3ヶ月前9日から先着",
+    "note": "練習専用（観客を入れる催し・会議・営利目的の使用は不可）。ピアノ ヤマハ アップライト YU（550円）、譜面台15台（追加不可）"
   },
   {
     "id": "34811088-ccd0-41bc-991c-5787960cf7d0",
