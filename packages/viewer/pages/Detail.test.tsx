@@ -362,7 +362,7 @@ describe("Detail Page", () => {
     });
 
     it("予約状況除外対象の自治体の場合、データなしメッセージを表示する", async () => {
-      useMswDetailMock(createMockInstitutionDetail({ municipality: "MUNICIPALITY_SUGINAMI" }), [
+      useMswDetailMock(createMockInstitutionDetail({ municipality: "MUNICIPALITY_NAKANO" }), [
         createMockReservationDto(),
       ]);
 

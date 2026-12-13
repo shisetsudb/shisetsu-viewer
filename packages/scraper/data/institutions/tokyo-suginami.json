@@ -1312,5 +1312,365 @@
     "layout_image_url": "https://www.city.suginami.tokyo.jp/documents/13882/image001_1.pdf",
     "lottery_period": "3ヶ月前15日-23日優先団体抽選、2ヶ月前1日-9日一般抽選、2ヶ月前27日から先着",
     "note": ""
+  },
+  {
+    "id": "527e52c3-19f9-4c63-9e2d-8ff4fdc43bcd",
+    "building_id": "1f1deb98-52cb-42e7-a13a-c31cfd22c1cb",
+    "institution": "大ホール",
+    "institution_kana": "ダイホール",
+    "institution_system_name": "大ホール",
+    "capacity": 1190,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 57000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 100000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 125000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 65000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 120000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 150000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.suginamikoukaidou.com/rental/lghall-index/",
+    "layout_image_url": "https://www.suginamikoukaidou.com/wp-content/themes/suginamikoukaido_v1.01/pdf/rental/lghall/lghall-2404.pdf",
+    "lottery_period": "15ヶ月前の1日-7日抽選（区民団体）、14ヶ月前の1日-7日抽選（区民）、13ヶ月前の1日から区民の先着、13ヶ月前の16日から区外の先着",
+    "note": "1,190席（1階782・2階408、車椅子4席含む）。幕形式（プロセニアム設置）時は1,063席。準備・リハーサル（舞台面のみ）の料金は、同じホールで本番がある場合に公演1ヶ月前から1回・1日分だけ（半額）。料金は入場料なし（税抜）。入場料5,001円以上・営利目的は割増。ピアノ スタインウェイ D-274（10,000円）、譜面台（100円）、オーケストラセット（10,000円）",
+    "hall": {
+      "seats": 1190,
+      "stage_width": 19.7,
+      "stage_depth": 9.98,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274",
+      "dressing_rooms": 8,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
+  },
+  {
+    "id": "a2e08104-4763-4d24-80aa-155cdfab7feb",
+    "building_id": "1f1deb98-52cb-42e7-a13a-c31cfd22c1cb",
+    "institution": "小ホール",
+    "institution_kana": "ショウホール",
+    "institution_system_name": "小ホール",
+    "capacity": 194,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 10000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 19000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 24000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 13000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 23000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 28000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.suginamikoukaidou.com/rental/smhall-index/",
+    "layout_image_url": "https://www.suginamikoukaidou.com/wp-content/themes/suginamikoukaido_v1.01/pdf/rental/smhall/smhall-3404.pdf",
+    "lottery_period": "13ヶ月前の16日-22日抽選（区民団体）、11ヶ月前の2日-9日抽選（区民）、10ヶ月前の2日から区民の先着、9ヶ月前の1日から区外の先着",
+    "note": "194席（車椅子4席含む）。客席可変で平土間にもなる。準備・リハーサル（舞台面のみ）の料金は、同じホールで本番がある場合に公演1ヶ月前から1回・1日分だけ（半額）。料金は入場料なし（税抜）。入場料5,001円以上・営利目的は割増。ピアノ スタインウェイ D-274・ベーゼンドルファー 290 Imperial（各10,000円）、譜面台（100円）。搬入口は共用（車両の留め置き不可）",
+    "hall": {
+      "seats": 194,
+      "stage_width": 11.9,
+      "stage_depth": 5.8,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、ベーゼンドルファー 290 Imperial",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
+  },
+  {
+    "id": "802f0c38-2371-447d-8f9c-82e5e76fe8ce",
+    "building_id": "1f1deb98-52cb-42e7-a13a-c31cfd22c1cb",
+    "institution": "グランサロン",
+    "institution_kana": "グランサロン",
+    "institution_system_name": "グランサロン",
+    "capacity": 160,
+    "area": 245,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 7800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 10400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 10400,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 7800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 10400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 10400,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.suginamikoukaidou.com/rental/gransalon-index/",
+    "layout_image_url": "",
+    "lottery_period": "9ヶ月前の6日-12日抽選（区民団体）、8ヶ月前の3日-9日抽選（区民）、7ヶ月前の3日から区民の先着、6ヶ月前の1日から区外の先着",
+    "note": "音楽練習用の平土間（大ホールの舞台と同じ広さ）で、コンサート等の催事には使えない。利用種目は「ピアノ、弦楽器、管楽器、打楽器、吹奏楽、オーケストラ…」。和太鼓は要相談。エンドピンはカバー必須。料金は基本料金（税抜）。入場料・授業料を取る場合や販売は有料料金。ピアノ ベヒシュタイン D-280（10,000円）・ヤマハ S6B（5,000円）、譜面台（100円）"
+  },
+  {
+    "id": "ce3abf22-9c5b-4396-b6b3-e3df79fbbb7e",
+    "building_id": "1f1deb98-52cb-42e7-a13a-c31cfd22c1cb",
+    "institution": "スタジオA",
+    "institution_kana": "スタジオA",
+    "institution_system_name": "スタジオA",
+    "capacity": 60,
+    "area": 46,
+    "institution_size": "INSTITUTION_SIZE_MEDIUM",
+    "fee_divisions": [
+      "FEE_DIVISION_ONE_HOUR"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 700,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 700,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.suginamikoukaidou.com/rental/studio-index/",
+    "layout_image_url": "",
+    "lottery_period": "4ヶ月前の1日-7日抽選（区民）、4ヶ月前の21日から区民の先着、3ヶ月前の1日から区外の先着",
+    "note": "定員60名（合唱で30名程度）。打楽器・アンプ・マイクは使えない。2時間以上・1時間単位（税抜）。ヤマハ C3X グランドピアノ（2,000円/4時間）。譜面台5本"
+  },
+  {
+    "id": "86ca3245-009d-4fb4-ae93-a94d967e8aa0",
+    "building_id": "1f1deb98-52cb-42e7-a13a-c31cfd22c1cb",
+    "institution": "スタジオB",
+    "institution_kana": "スタジオB",
+    "institution_system_name": "スタジオB",
+    "capacity": 20,
+    "area": 24,
+    "institution_size": "INSTITUTION_SIZE_SMALL",
+    "fee_divisions": [
+      "FEE_DIVISION_ONE_HOUR"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 400,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 400,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
+    "website_url": "https://www.suginamikoukaidou.com/rental/studio-index/",
+    "layout_image_url": "",
+    "lottery_period": "4ヶ月前の1日-7日抽選（区民）、4ヶ月前の21日から区民の先着、3ヶ月前の1日から区外の先着",
+    "note": "定員20名（バンドで10名程度）。利用種目に打楽器の記載はないが、ドラムセット常設。2時間以上・1時間単位（税抜）。ドラムセット・ギター／ベースアンプ・キーボード・電子ピアノ（各200円/時間）。譜面台5本"
+  },
+  {
+    "id": "5f8d9026-376b-48fa-9edf-9d7bb749f70e",
+    "building_id": "1f1deb98-52cb-42e7-a13a-c31cfd22c1cb",
+    "institution": "スタジオC",
+    "institution_kana": "スタジオC",
+    "institution_system_name": "スタジオC",
+    "capacity": 40,
+    "area": 32,
+    "institution_size": "INSTITUTION_SIZE_SMALL",
+    "fee_divisions": [
+      "FEE_DIVISION_ONE_HOUR"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 500,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 500,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
+    "website_url": "https://www.suginamikoukaidou.com/rental/studio-index/",
+    "layout_image_url": "",
+    "lottery_period": "4ヶ月前の1日-7日抽選（区民）、4ヶ月前の21日から区民の先着、3ヶ月前の1日から区外の先着",
+    "note": "定員40名（合唱で20名程度）。2時間以上・1時間単位（税抜）。電子ピアノ カシオ GP-510BP（500円/4時間）。譜面台5本"
+  },
+  {
+    "id": "21405907-dd81-4fb7-a382-aeb3a820899e",
+    "building_id": "1f1deb98-52cb-42e7-a13a-c31cfd22c1cb",
+    "institution": "スタジオD",
+    "institution_kana": "スタジオD",
+    "institution_system_name": "スタジオD",
+    "capacity": 60,
+    "area": 58,
+    "institution_size": "INSTITUTION_SIZE_MEDIUM",
+    "fee_divisions": [
+      "FEE_DIVISION_ONE_HOUR"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
+    "website_url": "https://www.suginamikoukaidou.com/rental/studio-index/",
+    "layout_image_url": "",
+    "lottery_period": "4ヶ月前の1日-7日抽選（区民）、4ヶ月前の21日から区民の先着、3ヶ月前の1日から区外の先着",
+    "note": "定員60名（ダンスで20名程度）。鏡・バレエバーあり。2時間以上・1時間単位（税抜）。譜面台5本"
+  },
+  {
+    "id": "4c0b5db6-94ac-4b17-b168-a480a14794ba",
+    "building_id": "1f1deb98-52cb-42e7-a13a-c31cfd22c1cb",
+    "institution": "スタジオE",
+    "institution_kana": "スタジオE",
+    "institution_system_name": "スタジオE",
+    "capacity": 10,
+    "area": 15,
+    "institution_size": "INSTITUTION_SIZE_SMALL",
+    "fee_divisions": [
+      "FEE_DIVISION_ONE_HOUR"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 300,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 300,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
+    "website_url": "https://www.suginamikoukaidou.com/rental/studio-index/",
+    "layout_image_url": "",
+    "lottery_period": "4ヶ月前の1日-7日抽選（区民）、4ヶ月前の21日から区民の先着、3ヶ月前の1日から区外の先着",
+    "note": "定員10名（楽器演奏で5名程度）。2時間以上・1時間単位（税抜）。譜面台5本"
   }
 ]

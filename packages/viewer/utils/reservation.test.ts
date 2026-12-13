@@ -353,7 +353,7 @@ describe("toReservationSearchParams", () => {
 
   test("drops municipalities excluded from reservation search", () => {
     const result = toReservationSearchParams(
-      ["suginami", "kita"],
+      ["nakano", "kita"],
       null,
       null,
       null,

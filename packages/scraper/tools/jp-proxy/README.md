@@ -1,6 +1,6 @@
 # 国内 proxy（Cloudflare Tunnel + tinyproxy）のセットアップ
 
-tokyo-sumida・tokyo-toshima・tokyo-taito・tokyo-adachi・tokyo-kita-cocokita はサイト側が GitHub Actions からの接続を遮断しているため、
+tokyo-sumida・tokyo-toshima・tokyo-taito・tokyo-adachi・tokyo-kita-cocokita・tokyo-suginami-koukaidou はサイト側が GitHub Actions からの接続を遮断しているため、
 CI は Cloudflare Tunnel で Mac の tinyproxy に接続し、住宅 IP からスクレイプする。
 
 Cloudflare が担うのは「CI ランナーから Mac の 8888 番へ到達する経路」だけである。
@@ -48,6 +48,7 @@ GH Actions runner
    ^www2\.pf489\.com$
    ^shisetsu\.city\.taito\.lg\.jp$
    ^k5\.p-kashikan\.jp$
+   ^k3\.p-kashikan\.jp$
    ```
 
    proxy 経由の自治体を増やすときは、この filter に 1 行追加する。
@@ -136,9 +137,9 @@ Playwright に到達する前に確定させる。
 
 preflight は正常時に `HTTP 200` を返す。それ以外はステップがその場で落ちる。
 
-| 症状 | 原因 | 対処 |
-| --- | --- | --- |
-| `HTTP 530`（Cloudflare error 1033） | Mac が停止・スリープ、または cloudflared が落ちている | Mac を起動し `sudo launchctl list \| grep cloudflared` を確認 |
-| `HTTP 403` | service token の失効・値の誤り、または Service Auth ポリシー不整合 | Client ID が Access API の値と一致しているか確認し、Secret を再設定する |
-| listener が 30 秒以内に起動しない | CI 側 cloudflared の起動失敗 | 同ジョブの `Dump JP proxy tunnel log` ステップの出力を見る |
+| 症状                                        | 原因                                                                          | 対処                                                                       |
+| ------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `HTTP 530`（Cloudflare error 1033）         | Mac が停止・スリープ、または cloudflared が落ちている                         | Mac を起動し `sudo launchctl list \| grep cloudflared` を確認              |
+| `HTTP 403`                                  | service token の失効・値の誤り、または Service Auth ポリシー不整合            | Client ID が Access API の値と一致しているか確認し、Secret を再設定する    |
+| listener が 30 秒以内に起動しない           | CI 側 cloudflared の起動失敗                                                  | 同ジョブの `Dump JP proxy tunnel log` ステップの出力を見る                 |
 | Playwright が `ERR_PROXY_CONNECTION_FAILED` | preflight は通ったが tinyproxy が落ちている、または宛先が filter で拒否された | Mac で `brew services list` と `/opt/homebrew/etc/tinyproxy/filter` を確認 |
