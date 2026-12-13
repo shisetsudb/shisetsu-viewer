@@ -59,7 +59,7 @@
     "institution": "大ホール",
     "institution_kana": "ダイホール",
     "institution_system_name": "大ホール",
-    "capacity": 1010,
+    "capacity": null,
     "area": 1183,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -99,13 +99,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://asao-mirai.com/asao/hall-guide/hall/",
     "layout_image_url": "https://asao-mirai.com/wp-content/uploads/2026/03/A09_zasekihyo.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会（1月は4日）、以降14日前まで窓口で随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 1010,
+      "stage_width": 15.5,
+      "stage_depth": 11.8,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CF",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "e6c383c3-8171-48c3-8c27-95230fc258b6",
@@ -275,7 +284,7 @@
     "institution": "ホール1階",
     "institution_kana": "ホールイチカイ",
     "institution_system_name": "ホール１階",
-    "capacity": 1100,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -321,7 +330,16 @@
     "website_url": "https://culttz.city.kawasaki.jp/",
     "layout_image_url": "https://culttz.city.kawasaki.jp/cms/wp-content/uploads/2018/12/hall_seat.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会（1月は4日）、以降1ヶ月前まで窓口で随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 1112,
+      "stage_width": 19.8,
+      "stage_depth": 17.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、ヤマハ CFX",
+      "dressing_rooms": 10,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "4291de4a-dd02-4e42-9b33-f6c7615fafef",
@@ -329,7 +347,7 @@
     "institution": "ホール1-3階",
     "institution_kana": "ホールイチ－サンカイ",
     "institution_system_name": "ホール１－３階",
-    "capacity": 2013,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -375,7 +393,16 @@
     "website_url": "https://culttz.city.kawasaki.jp/",
     "layout_image_url": "https://culttz.city.kawasaki.jp/cms/wp-content/uploads/2018/12/hall_seat.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会（1月は4日）、以降1ヶ月前まで窓口で随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 2013,
+      "stage_width": 19.8,
+      "stage_depth": 17.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、ヤマハ CFX",
+      "dressing_rooms": 10,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "2f5c2e18-91b8-4bd7-9760-5f00b3bec5aa",
@@ -383,7 +410,7 @@
     "institution": "ホール1-2階",
     "institution_kana": "ホールイチ－ニカイ",
     "institution_system_name": "ホール１－２階",
-    "capacity": 1655,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -429,7 +456,16 @@
     "website_url": "https://culttz.city.kawasaki.jp/",
     "layout_image_url": "https://culttz.city.kawasaki.jp/cms/wp-content/uploads/2018/12/hall_seat.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会（1月は4日）、以降1ヶ月前まで窓口で随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 1667,
+      "stage_width": 19.8,
+      "stage_depth": 17.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、ヤマハ CFX",
+      "dressing_rooms": 10,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "9b0b3477-ca32-4ad1-999f-58895af4f861",
@@ -515,7 +551,7 @@
     "institution": "ふるさと劇場",
     "institution_kana": "フルサトゲキジョウ",
     "institution_system_name": "ふるさと劇場",
-    "capacity": 489,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -561,7 +597,16 @@
     "website_url": "https://www.kawasaki-shiminplaza.jp/",
     "layout_image_url": "",
     "lottery_period": "毎月1日に1年後の同月分を抽選会、2日から随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 489,
+      "stage_width": 14.67,
+      "stage_depth": 9.1,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CF",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "00390d05-3893-4580-b44f-aae3fb8f8fc7",
@@ -807,7 +852,7 @@
     "institution": "大ホール",
     "institution_kana": "ダイホール",
     "institution_system_name": "大ホール",
-    "capacity": 840,
+    "capacity": null,
     "area": 872,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -847,13 +892,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.city.kawasaki.jp/saiwai/page/0000149343.html",
     "layout_image_url": "https://www.city.kawasaki.jp/saiwai/cmsfiles/contents/0000149/149343/1zasekihyou.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会（1月は4日）、以降14日前まで窓口で随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 840,
+      "stage_width": 12.5,
+      "stage_depth": 10.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CF",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "5d08e2d7-445c-4728-ae24-cbc697261bc4",
@@ -861,7 +915,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 264,
+    "capacity": null,
     "area": 293,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -901,13 +955,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kian.or.jp/kic/001.shtml",
     "layout_image_url": "https://www.kian.or.jp/kic/images/facilities/001hall.png",
     "lottery_period": "6ヶ月前の同日に窓口で抽選、以降2週間前まで随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 264,
+      "stage_width": 12.0,
+      "stage_depth": 3.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "",
+      "dressing_rooms": null,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "3f671dfd-6511-4653-adfd-c548772a7dcb",
@@ -969,7 +1032,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 478,
+    "capacity": null,
     "area": 336,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1009,13 +1072,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://kawasaki-sanshinkaikan.jp/",
     "layout_image_url": "https://kawasaki-sanshinkaikan.jp/wp-content/uploads/2019/01/zumen-1f.pdf",
     "lottery_period": "1年前の同日に窓口で抽選、以降随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 478,
+      "stage_width": 12.0,
+      "stage_depth": 3.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CF",
+      "dressing_rooms": 1,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "9e004269-c29b-43e5-a627-163abf8ea84d",
@@ -1071,7 +1143,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 850,
+    "capacity": null,
     "area": 1479,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1117,7 +1189,16 @@
     "website_url": "https://www.scrum21.or.jp/facility",
     "layout_image_url": "https://www.scrum21.or.jp/pdf/facility/holl_seat_map.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会、以降2週間前まで随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 850,
+      "stage_width": 12.5,
+      "stage_depth": 7.65,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CFIIIS",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "252c278a-fe89-422f-86e9-6b498fc57fcc",
@@ -1125,7 +1206,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 907,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1171,7 +1252,16 @@
     "website_url": "https://sfc-kawasaki.jp/",
     "layout_image_url": "https://sfc-kawasaki.jp/wp-content/uploads/2024/03/%E5%AE%A2%E5%B8%AD%E5%B9%B3%E9%9D%A2%E5%9B%B3-1.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会（1月は4日）",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 907,
+      "stage_width": 15.5,
+      "stage_depth": 9.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CF",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "3fae42fe-3671-4459-a1bb-9a1182adfb96",
@@ -1179,7 +1269,7 @@
     "institution": "大ホール",
     "institution_kana": "ダイホール",
     "institution_system_name": "大ホール",
-    "capacity": 600,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1219,13 +1309,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kawasaki-takatsu.jp/shiminkan/hall-guide/hall/",
     "layout_image_url": "https://www.kawasaki-takatsu.jp/assets/uploads/2025/03/Z001_zesekihyou.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会（1月は4日）、以降14日前まで窓口で随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 600,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274",
+      "dressing_rooms": 4,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "3efd470c-2f75-4c89-891b-5732f4d655e9",
@@ -1341,7 +1440,7 @@
     "institution": "大ホール",
     "institution_kana": "ダイホール",
     "institution_system_name": "大ホール",
-    "capacity": 908,
+    "capacity": null,
     "area": 659,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1381,13 +1480,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.city.kawasaki.jp/tama/page/0000031985.html",
     "layout_image_url": "https://www.city.kawasaki.jp/tama/cmsfiles/contents/0000031/31960/zaseki2021.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会（1月は4日）、以降14日前まで窓口で随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 908,
+      "stage_width": 15.5,
+      "stage_depth": 14.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CF-IIIS",
+      "dressing_rooms": 4,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "9ba71326-649e-4b64-b2ed-01ccb078f4ca",
@@ -1611,7 +1719,7 @@
     "institution": "多目的ホール",
     "institution_kana": "タモクテキホール",
     "institution_system_name": "多目的ホール",
-    "capacity": 375,
+    "capacity": null,
     "area": 291,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1651,13 +1759,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.nakahara-shiminkan.jp/",
     "layout_image_url": "https://www.nakahara-shiminkan.jp/wp-content/uploads/2025/04/hallheimenzu.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会（1月は4日）、以降14日前まで窓口で随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 375,
+      "stage_width": 10.26,
+      "stage_depth": 6.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "ヤマハ CFIIIS",
+      "dressing_rooms": 1,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "50584fbc-2edf-416e-97e0-0e3a1dd2be42",
@@ -1665,7 +1782,7 @@
     "institution": "大ホール",
     "institution_kana": "ダイホール",
     "institution_system_name": "大ホール",
-    "capacity": 910,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1705,13 +1822,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.city.kawasaki.jp/miyamae/category/117-11-3-0-0-0-0-0-0-0.html",
     "layout_image_url": "https://www.city.kawasaki.jp/miyamae/cmsfiles/contents/0000026/26520/kyakuseki2022.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会（1月は4日）、以降14日前まで窓口で随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 910,
+      "stage_width": 14.0,
+      "stage_depth": 12.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CF",
+      "dressing_rooms": 4,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "e5636b9b-982b-419a-b539-805ca7e18a8d",
@@ -1719,7 +1845,7 @@
     "institution": "音楽ホール",
     "institution_kana": "オンガクホール",
     "institution_system_name": "音楽ホール",
-    "capacity": 1997,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1765,7 +1891,16 @@
     "website_url": "https://www.kawasaki-sym-hall.jp/",
     "layout_image_url": "https://www.kawasaki-sym-hall.jp/rental/hall/pdf/seat-type.pdf",
     "lottery_period": "公演は18ヶ月前の1-9日に抽選申込、11日以降抽選会。練習は6ヶ月前の1日から随時",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 1997,
+      "stage_width": 22.0,
+      "stage_depth": 14.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "スタインウェイ D-274、ヤマハ CFIIIS",
+      "dressing_rooms": 12,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "50e98efb-8841-47bb-b5b3-44cf4753239f",

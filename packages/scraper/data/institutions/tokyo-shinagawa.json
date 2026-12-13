@@ -329,7 +329,7 @@
     "institution": "音楽ホール",
     "institution_kana": "オンガクホール",
     "institution_system_name": "音楽ホール",
-    "capacity": 250,
+    "capacity": null,
     "area": 245,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -369,13 +369,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-bunka/shisetsu-bunka-bunka/hpg000000314.html",
     "layout_image_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/008/226/gotanda1.pdf",
     "lottery_period": "12ヶ月前の1日から20日まで受付後抽選（区民団体は7日前から）",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 250,
+      "stage_width": 11.13,
+      "stage_depth": 5.9,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、スタインウェイ D-274",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "d6ab7e77-ed30-4986-b2b6-a09f407e7455",
@@ -383,7 +392,7 @@
     "institution": "大ホール",
     "institution_kana": "ダイホール",
     "institution_system_name": "大ホール",
-    "capacity": 500,
+    "capacity": null,
     "area": 398,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -429,7 +438,16 @@
     "website_url": "https://www.city.shinagawa.tokyo.jp/PC/shisetsu/shisetsu-bunka/shisetsu-bunka-bunka/hpg000000314.html",
     "layout_image_url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/011/098/hpg000000314_5.pdf",
     "lottery_period": "12ヶ月前の1日（区民団体は7日前から）",
-    "note": "大音響の楽器（太鼓、エレキギター等）は使用できない（大ホール利用規約）"
+    "note": "大音響の楽器（太鼓、エレキギター等）は使用できない（大ホール利用規約）",
+    "hall": {
+      "seats": 437,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "",
+      "dressing_rooms": null,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "8bd4b1c7-527a-4166-9af7-e33af281a350",
@@ -437,7 +455,7 @@
     "institution": "ひらつかホール",
     "institution_kana": "ヒラツカホール",
     "institution_system_name": "ひらつかホール",
-    "capacity": 362,
+    "capacity": null,
     "area": 486,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -483,7 +501,16 @@
     "website_url": "https://www.shinagawa-culture.or.jp/square/index.html",
     "layout_image_url": "https://www.shinagawa-culture.or.jp/square/facility/guide/jk1h86000000056f-att/hiratsuka_butai.pdf",
     "lottery_period": "12ヶ月前の月の1日に抽選会（区民は6日前）",
-    "note": "大きな音の出る打楽器等は事前に相談が必要"
+    "note": "大きな音の出る打楽器等は事前に相談が必要",
+    "hall": {
+      "seats": 362,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "e4f7e1f7-59f8-4b21-9bbc-5a17917615cf",
@@ -653,7 +680,7 @@
     "institution": "大ホール全面",
     "institution_kana": "ダイホールゼンメン",
     "institution_system_name": "大ホール全面",
-    "capacity": 1074,
+    "capacity": null,
     "area": 1694,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -699,7 +726,16 @@
     "website_url": "https://www.shinagawa-culture.or.jp/curian/index.html",
     "layout_image_url": "https://www.shinagawa-culture.or.jp/curian/facility/guide/e1hkea000000011o-att/l_layout.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会（区民は7日前）",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 1074,
+      "stage_width": 15.0,
+      "stage_depth": 18.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "スタインウェイ D-274、スタインウェイ D-274、ヤマハ CFIII",
+      "dressing_rooms": 5,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "884f6e58-7b87-4b4a-845d-73e08000129c",
@@ -707,7 +743,7 @@
     "institution": "小ホール全面",
     "institution_kana": "ショウホールゼンメン",
     "institution_system_name": "小ホール全面",
-    "capacity": 285,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -753,7 +789,16 @@
     "website_url": "https://www.shinagawa-culture.or.jp/curian/index.html",
     "layout_image_url": "https://www.shinagawa-culture.or.jp/curian/facility/guide/e1hkea000000011o-att/sh_layout1.pdf",
     "lottery_period": "12ヶ月前の1日に抽選会（区民は7日前）",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 285,
+      "stage_width": 9.0,
+      "stage_depth": 7.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、スタインウェイ D-274、ヤマハ CFIII",
+      "dressing_rooms": 5,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "9ccaf8be-63f6-4e62-9b01-aa59ec3c36ec",

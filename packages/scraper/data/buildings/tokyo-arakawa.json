@@ -248,5 +248,15 @@
     "system_name": "夕やけこやけふれあい館",
     "address": "東日暮里三丁目11番19号 3階、4階",
     "reservation_system": "tokyo-arakawa"
+  },
+  {
+    "id": "d98253d6-41f1-4335-b63e-023eee49936f",
+    "prefecture": "PREFECTURE_TOKYO",
+    "municipality": "MUNICIPALITY_ARAKAWA",
+    "name": "日暮里サニーホール",
+    "kana": "ニッポリサニーホール",
+    "system_name": "日暮里サニーホール",
+    "address": "荒川区東日暮里五丁目50番5号 アートホテル日暮里ラングウッド4階",
+    "reservation_system": "tokyo-arakawa"
   }
 ]

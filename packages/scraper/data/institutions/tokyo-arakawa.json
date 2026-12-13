@@ -3309,7 +3309,7 @@
     "institution": "ムーブホール",
     "institution_kana": "ムーブホール",
     "institution_system_name": "ムーブホール",
-    "capacity": 296,
+    "capacity": null,
     "area": 230,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -3355,7 +3355,16 @@
     "website_url": "https://www.sunny-move.jp/move/",
     "layout_image_url": "https://www.sunny-move.jp/move/download/pdf/3f_02_01hall_heimenzu_5retu.pdf",
     "lottery_period": "11ヶ月前",
-    "note": "席数296"
+    "note": "席数296",
+    "hall": {
+      "seats": 296,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、ヤマハ C5",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "9e24b347-d688-489d-81ed-eb91f8bcc972",
@@ -3897,7 +3906,7 @@
     "institution": "小ホール",
     "institution_kana": "ショウホール",
     "institution_system_name": "小ホール全面（定員：３００名）",
-    "capacity": 300,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -3937,12 +3946,216 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.sunpearl-arakawa.com/about/hall_small/",
     "layout_image_url": "https://www.sunpearl-arakawa.com/src/pdf/hall_small_zaseki.pdf",
     "lottery_period": "12ヶ月前の月の1日（区外は11ヶ月前の月の1日）",
-    "note": "席数300（移動席）。使える楽器に制限があり、予約時に要相談。ピアノ（ヤマハ セミコンサート）は有料"
+    "note": "席数300（移動席）。使える楽器に制限があり、予約時に要相談。ピアノ（ヤマハ セミコンサート）は有料",
+    "hall": {
+      "seats": 300,
+      "stage_width": 8.0,
+      "stage_depth": 4.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "ヤマハ セミコンサート",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
+  },
+  {
+    "id": "46de71ef-e78c-4e4f-b480-816f41105f59",
+    "building_id": "9a7ba700-ff91-4337-bc4f-691556e0719c",
+    "institution": "大ホール",
+    "institution_kana": "ダイホール",
+    "institution_system_name": "大ホール本番（定員：９７５名）",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 45500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 84500,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 110500,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 52000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 104000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 130000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.sunpearl-arakawa.com/about/hall_big/",
+    "layout_image_url": "https://www.sunpearl-arakawa.com/src/pdf/hall_big_zaseki.pdf",
+    "lottery_period": "12ヶ月前の月の1日（区外は11ヶ月前の月の1日）",
+    "note": "定員975席（常設席853席）。Web は空き状況のみで、予約は受付開始日の抽選会（区内、来館）と電話・窓口。準備（リハーサル）は別の料金区分（半額）。料金は入場料5,000円以下の場合（5,001円以上は30%加算）。ピアノ スタインウェイ D（10,000円）・ヤマハ CFIII（5,000円）、音響反射板（3,000円）",
+    "division_labels": {
+      "RESERVATION_DIVISION_MORNING": "9:00-12:30",
+      "RESERVATION_DIVISION_AFTERNOON": "13:30-17:00",
+      "RESERVATION_DIVISION_EVENING": "18:00-22:00"
+    },
+    "hall": {
+      "seats": 975,
+      "stage_width": 18,
+      "stage_depth": 9,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D、ヤマハ CFIII",
+      "dressing_rooms": 7,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
+  },
+  {
+    "id": "14bf7107-f5c4-4795-968b-f5ee7f5425aa",
+    "building_id": "d98253d6-41f1-4335-b63e-023eee49936f",
+    "institution": "ホール",
+    "institution_kana": "ホール",
+    "institution_system_name": "ホール",
+    "capacity": null,
+    "area": 404,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 26000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 53300,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 66300,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 32500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 65000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 81900,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "http://www.sunny-move.jp/sunny/facility/index.html",
+    "layout_image_url": "http://www.sunny-move.jp/sunny/download/pdf/02_01hallBasicver2.pdf",
+    "lottery_period": "12ヶ月前の月の1日に抽選、2日から随時（区外は11ヶ月前の月の1日）",
+    "note": "Web は空き状況のみで、予約は電話・窓口。客席は基本舞台で411席（舞台の大小で355〜439席）、フラットは最大500名。ユニットステージで緞帳なし。料金は区内（区外は約8%高）、入場料5,001円以上は1.5倍。公演の準備・練習（同施設・1ヶ月以内）は半額。ピアノ スタインウェイ D274（16,000円）・ベーゼンドルファー 200・ヤマハ C5L（コンサートサロンと共用）",
+    "division_labels": {
+      "RESERVATION_DIVISION_MORNING": "9:00-12:30",
+      "RESERVATION_DIVISION_AFTERNOON": "13:30-17:00",
+      "RESERVATION_DIVISION_EVENING": "18:00-22:00"
+    },
+    "hall": {
+      "seats": 411,
+      "stage_width": 14.4,
+      "stage_depth": 6,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "スタインウェイ D274、ベーゼンドルファー 200、ヤマハ C5L",
+      "dressing_rooms": 4,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
+  },
+  {
+    "id": "74af0bc6-7815-4cf4-92f3-d82809356034",
+    "building_id": "d98253d6-41f1-4335-b63e-023eee49936f",
+    "institution": "コンサートサロン",
+    "institution_kana": "コンサートサロン",
+    "institution_system_name": "コンサートサロン",
+    "capacity": 100,
+    "area": 113,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 5200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 11700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 14300,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 6500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 14300,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 18200,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "http://www.sunny-move.jp/sunny/facility/salon.html",
+    "layout_image_url": "http://www.sunny-move.jp/sunny/download/pdf/03_01salonA.pdf",
+    "lottery_period": "12ヶ月前の月の1日に抽選、2日から随時（区外は11ヶ月前の月の1日）",
+    "note": "定員100名（出演者を含む）。Web は空き状況のみで、予約は電話・窓口。アコースティックの演奏向け。仮設舞台（高さ450mm、ピアノは1台まで）かフラットで、客席は利用者が並べる。料金は区内（区外は約8%高）、入場料5,001円以上は1.5倍。公演の準備・練習（同施設・1ヶ月以内）は半額。ピアノ スタインウェイ D274・ベーゼンドルファー 200・ヤマハ C5L（ホールと共用）",
+    "division_labels": {
+      "RESERVATION_DIVISION_MORNING": "9:00-12:30",
+      "RESERVATION_DIVISION_AFTERNOON": "13:30-17:00",
+      "RESERVATION_DIVISION_EVENING": "18:00-22:00"
+    }
   }
 ]

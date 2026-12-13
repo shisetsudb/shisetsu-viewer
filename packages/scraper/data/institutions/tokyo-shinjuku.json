@@ -1370,7 +1370,7 @@
     "institution": "大ホール",
     "institution_kana": "ダイホール",
     "institution_system_name": "大ホール",
-    "capacity": 1601,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1416,7 +1416,16 @@
     "website_url": "https://www.regasu-shinjuku.or.jp/bunka-center/facilities/main-hall/",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "建物の構造上、複数の和太鼓の使用はできない場合がある（施設ページ）。料金は練習利用（公演日以外）"
+    "note": "建物の構造上、複数の和太鼓の使用はできない場合がある（施設ページ）。料金は練習利用（公演日以外）",
+    "hall": {
+      "seats": 1601,
+      "stage_width": 20.0,
+      "stage_depth": 16.45,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D-274、スタインウェイ D-274",
+      "dressing_rooms": 7,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "e7c32079-ea5a-4a16-9873-030b18cb72e6",
@@ -1478,7 +1487,7 @@
     "institution": "小ホール",
     "institution_kana": "ショウホール",
     "institution_system_name": "小ホール",
-    "capacity": 210,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1524,7 +1533,16 @@
     "website_url": "https://www.regasu-shinjuku.or.jp/bunka-center/facilities/2nd-hall/",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "振動が伝わりやすいため、金管楽器・打楽器を使用する催し物には利用できない（施設ページ）。料金は練習利用（公演日以外）"
+    "note": "振動が伝わりやすいため、金管楽器・打楽器を使用する催し物には利用できない（施設ページ）。料金は練習利用（公演日以外）",
+    "hall": {
+      "seats": 210,
+      "stage_width": 9.7,
+      "stage_depth": 4.84,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "スタインウェイ D-274、ヤマハ CFIII-S",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "231d26f9-2175-48da-a272-e3e5b43b0cce",
@@ -1532,7 +1550,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "四谷・ホール（入場料なし）",
-    "capacity": 392,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1578,7 +1596,16 @@
     "website_url": "https://shinjuku.hall-info.jp/yotsuya/",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "料金は入場料を徴収しない場合"
+    "note": "料金は入場料を徴収しない場合",
+    "hall": {
+      "seats": 394,
+      "stage_width": 10.8,
+      "stage_depth": 8.45,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ベーゼンドルファー Model 275",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "7fe1d27e-abaf-4af8-b988-5bb7783e6a34",
@@ -1586,7 +1613,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "牛込箪笥・ホール（入場料なし）",
-    "capacity": 392,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1632,7 +1659,16 @@
     "website_url": "https://shinjuku.hall-info.jp/tansu/",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "料金は入場料を徴収しない場合"
+    "note": "料金は入場料を徴収しない場合",
+    "hall": {
+      "seats": 392,
+      "stage_width": 11.0,
+      "stage_depth": 5.75,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D型",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNEQUIPPED"
+    }
   },
   {
     "id": "e3b676b0-3a78-4e48-83df-2c5c48d9e8f6",
@@ -1640,7 +1676,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "角筈・ホール（入場料なし）",
-    "capacity": 212,
+    "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1686,6 +1722,15 @@
     "website_url": "https://shinjuku.hall-info.jp/tsunohazu/",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "天井等改修工事のため 2027-03-31 利用分まで休館。料金は入場料を徴収しない場合"
+    "note": "天井等改修工事のため 2027-03-31 利用分まで休館。料金は入場料を徴収しない場合",
+    "hall": {
+      "seats": 212,
+      "stage_width": 9.9,
+      "stage_depth": 5.9,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ D型、ヤマハ CFIII",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   }
 ]

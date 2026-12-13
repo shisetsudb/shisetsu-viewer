@@ -365,7 +365,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール",
-    "capacity": 200,
+    "capacity": null,
     "area": 269,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -405,13 +405,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/yutoriya/index.html",
     "layout_image_url": "https://www.yutoriya.jp/wp-content/uploads/2020/03/map_2F.png",
     "lottery_period": "3ヶ月前の1日",
-    "note": "利用延長は午前8時から9時、午後9時から10時までの前後の利用延長ができます。この場合は、利用日の4日前までに延長申請をしてください。"
+    "note": "利用延長は午前8時から9時、午後9時から10時までの前後の利用延長ができます。この場合は、利用日の4日前までに延長申請をしてください。",
+    "hall": {
+      "seats": 200,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "ヤマハ C7E",
+      "dressing_rooms": null,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "3a700c3a-24b5-474a-9561-e025e8e98561",

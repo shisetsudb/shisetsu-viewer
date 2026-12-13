@@ -5,7 +5,7 @@
     "institution": "区民ホール",
     "institution_kana": "クミンホール",
     "institution_system_name": "区民ホール：２３７名",
-    "capacity": 237,
+    "capacity": null,
     "area": 216,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -51,7 +51,16 @@
     "website_url": "https://www.city.minato.tokyo.jp/shisetsu/kumincenter/kumincenter/03.html",
     "layout_image_url": "https://s3.isk01.sakurastorage.jp/kissport-prod-public/pdf/01M66F9JT7KJHMAMNY8QG5F6HE",
     "lottery_period": "12ヵ月前25日-11ヵ月前1日（事前抽選）、通常は3ヵ月前25日-2ヵ月前1日",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 237,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "",
+      "dressing_rooms": null,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "96c64bc1-28c9-41b1-919c-e7a83a792d23",
@@ -59,7 +68,7 @@
     "institution": "区民ホール",
     "institution_kana": "クミンホール",
     "institution_system_name": "区民ホール：４００名",
-    "capacity": 400,
+    "capacity": null,
     "area": 477,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -105,7 +114,16 @@
     "website_url": "https://www.city.minato.tokyo.jp/shisetsu/kumincenter/kumincenter/04.html",
     "layout_image_url": "https://s3.isk01.sakurastorage.jp/kissport-prod-public/pdf/01M6647EZXQMHZVDHKHK6730KY",
     "lottery_period": "12ヵ月前25日-11ヵ月前1日（事前抽選）、通常は3ヵ月前25日-2ヵ月前1日",
-    "note": "料金はリハーサル室と楽屋3室を含む"
+    "note": "料金はリハーサル室と楽屋3室を含む",
+    "hall": {
+      "seats": 400,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ベーゼンドルファー 225",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "aff0f53d-df93-435c-b3a6-06b001103b81",
@@ -221,7 +239,7 @@
     "institution": "区民ホール",
     "institution_kana": "クミンホール",
     "institution_system_name": "区民ホール：２２４名",
-    "capacity": 224,
+    "capacity": null,
     "area": 225,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -261,13 +279,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.city.minato.tokyo.jp/shisetsu/kumincenter/kumincenter/05.html",
     "layout_image_url": "https://www.foryou.or.jp/files/pv/177/takanawakumin_nagumo/kakusitu_syousai_syashin%20to%20zu.pdf",
     "lottery_period": "12ヵ月前25日-11ヵ月前1日（事前抽選）、通常は3ヵ月前25日-2ヵ月前1日",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 224,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "ヤマハ CFIIIS",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "a28681ef-1871-4d17-992c-d3f6ca081913",
@@ -329,7 +356,7 @@
     "institution": "区民ホール",
     "institution_kana": "クミンホール",
     "institution_system_name": "区民ホール：２３５名",
-    "capacity": 235,
+    "capacity": null,
     "area": 204,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -375,7 +402,16 @@
     "website_url": "https://www.city.minato.tokyo.jp/shisetsu/kumincenter/kumincenter/02.html",
     "layout_image_url": "https://s3.isk01.sakurastorage.jp/kissport-prod-public/pdf/01M65NSR5Q2Z2CS9DQMMW9BQDC",
     "lottery_period": "12ヵ月前25日-11ヵ月前1日（事前抽選）、通常は3ヵ月前25日-2ヵ月前1日",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 235,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "",
+      "dressing_rooms": 1,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "c110dbf4-284b-45f9-a275-e8bc49ea339f",
@@ -545,7 +581,7 @@
     "institution": "ホール",
     "institution_kana": "ホール",
     "institution_system_name": "ホール：２０８名",
-    "capacity": 208,
+    "capacity": null,
     "area": 230,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -585,13 +621,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.minatolibra.jp/floor/",
     "layout_image_url": "https://www.minatolibra.jp/images/floor/flo_map01.png",
     "lottery_period": "1ヶ月前の1日から（男女平等推進・学習団体は抽選あり）",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 208,
+      "stage_width": 9.8,
+      "stage_depth": 4.45,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_UNKNOWN",
+      "piano": "ヤマハ C3",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "9de4ddb4-3aab-42dd-9119-28da93fe0e57",

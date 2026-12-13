@@ -5,7 +5,7 @@
     "institution": "講堂",
     "institution_kana": "コウドウ",
     "institution_system_name": "講堂",
-    "capacity": 646,
+    "capacity": null,
     "area": 754,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -45,13 +45,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.akabanekaikan.jp/hall-guide/facility/",
     "layout_image_url": "https://www.akabanekaikan.jp/wp-content/uploads/2018/04/2d7b57138033494eed0c846cfd879d75.pdf",
     "lottery_period": "7か月前15日-24日に抽選（区内登録者のみ）、6か月前2日から先着（北区民以外は15日から）",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 646,
+      "stage_width": 12.0,
+      "stage_depth": 7.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CF",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "4c79dcb5-e7f1-18fd-992a-d0c273f97cfc",
@@ -1001,7 +1010,7 @@
     "institution": "大ホール（客席）",
     "institution_kana": "ダイホール（キャクセキ）",
     "institution_system_name": "大ホール （客席）",
-    "capacity": 502,
+    "capacity": null,
     "area": 666.9,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -1041,13 +1050,22 @@
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://takikan.com/about/96-2017-08-24-07-05-02",
     "layout_image_url": "https://takikan.com/images/guide/dai_zasekihyo.pdf",
     "lottery_period": "6ヶ月前の月初から（北区民以外は6か月前の15日から）",
-    "note": ""
+    "note": "",
+    "hall": {
+      "seats": 502,
+      "stage_width": 9.4,
+      "stage_depth": 8.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CF-III",
+      "dressing_rooms": 2,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "9eb494f5-8dd0-4061-b967-c636108c7f44",
