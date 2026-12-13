@@ -42,13 +42,25 @@ export const STATUS_MAP: Record<string, Status> = {
 
 const START_OFFSET_DAYS = 1;
 
-// 利用目的「練習」で出る部屋からホールと、演奏不可（施設別利用目的の表で演劇・ダンス用）のレクレーションルームを除いたもの
+// 演奏不可（施設別利用目的の表で演劇・ダンス用）のレクレーションルームは取らない
 const targets: AservTarget[] = [
+  {
+    facilityName: "かつしかシンフォニーヒルズ",
+    kanCode: "1",
+    skubunCode: "5",
+    roomNames: ["ホール（全席）", "ホール（１階のみ）"],
+  },
   {
     facilityName: "かつしかシンフォニーヒルズ",
     kanCode: "1",
     skubunCode: "7",
     roomNames: ["練習室１", "練習室２", "練習室３"],
+  },
+  {
+    facilityName: "かつしかシンフォニーヒルズ",
+    kanCode: "1",
+    skubunCode: "8",
+    roomNames: ["ホール(全席)"],
   },
   {
     facilityName: "かつしかシンフォニーヒルズ",
@@ -66,14 +78,14 @@ const targets: AservTarget[] = [
     facilityName: "かめありリリオホール",
     kanCode: "2",
     skubunCode: "4",
-    roomNames: ["リハーサル室"],
+    roomNames: ["リハーサル室", "リリオホール(全席)"],
   },
 ];
 
 export const scraper = defineScraper({
   municipality: "tokyo-katsushika-symphony-hills",
   targets,
-  // 練習室は 6 ヶ月先の月末まで。リリオのリハーサル室は 12 ヶ月先まで受け付けるホールと同じ区分なので、上限はホールに合わせ、先は engine が打ち切る
+  // 上限はアイリス・リリオホールの受付（12 ヶ月先の月末）に合わせる。6 ヶ月先までの練習室は engine が打ち切る
   horizon: { startOffsetDays: START_OFFSET_DAYS, monthsAhead: 12, unit: "day" },
   facility: (t) => t.facilityName,
   title: (t) => `${t.facilityName} ${t.roomNames.join("・")}`,
