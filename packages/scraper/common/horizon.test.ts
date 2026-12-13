@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { pagesForHorizon } from "./horizon.ts";
+import { horizonEndDate, pagesForHorizon } from "./horizon.ts";
 const NOW = new Date(2026, 6, 5);
 
 test("day: 明日から5ヶ月先の月末まで（kita/chuo/ota/edogawa 相当）", () => {
@@ -36,5 +36,12 @@ test("month: 開始オフセットが翌月へまたぐ場合も月数を正し�
   assert.equal(
     pagesForHorizon({ startOffsetDays: 1, monthsAhead: 3, unit: "month" }, endOfJuly),
     4
+  );
+});
+
+test("horizonEndDate: 今日から13ヶ月先の月末を返す", () => {
+  assert.deepEqual(
+    horizonEndDate({ startOffsetDays: 0, monthsAhead: 13, unit: "week" }, NOW),
+    new Date(2027, 7, 31, 23, 59, 59, 999)
   );
 });

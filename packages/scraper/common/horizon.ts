@@ -34,9 +34,13 @@ export interface HorizonSpec {
 /**
  * HorizonSpec からページ送り回数の上限を計算する。
  */
+export function horizonEndDate(spec: HorizonSpec, now: Date = new Date()): Date {
+  return addMonths(endOfMonth(addDays(now, spec.startOffsetDays)), spec.monthsAhead);
+}
+
 export function pagesForHorizon(spec: HorizonSpec, now: Date = new Date()): number {
   const start = addDays(now, spec.startOffsetDays);
-  const end = addMonths(endOfMonth(start), spec.monthsAhead);
+  const end = horizonEndDate(spec, now);
   switch (spec.unit) {
     case "day":
       return differenceInDays(end, start) + 1;

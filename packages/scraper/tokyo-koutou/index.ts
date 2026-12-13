@@ -3,7 +3,7 @@ import { addDays, endOfMonth, format } from "date-fns";
 
 import { toISODateString } from "../common/dateUtils.ts";
 import { defineScraper } from "../common/defineScraper.ts";
-import { type HorizonSpec, pagesForHorizon } from "../common/horizon.ts";
+import { type HorizonSpec, horizonEndDate, pagesForHorizon } from "../common/horizon.ts";
 import { collectPaginated } from "../common/paginate.ts";
 import { getCellValue } from "../common/playwrightUtils.ts";
 import { type RawSlot, rawSlotsToOutput } from "../common/reservation.ts";
@@ -206,6 +206,8 @@ export const scraper = defineScraper({
 
   transform(extracted, target) {
     if (target.kind === "hall") {
+      // 週送りの最終ページは取得範囲の先の日（期間外）まで返す
+      const lastDate = format(horizonEndDate(HALL_HORIZON), "yyyy-MM-dd");
       // header = [年, 日付…]、row = [時間区分, 日付ごとのステータス…]
       const slots: RawSlot[] = extracted.flatMap(({ header, rows }) => {
         const dates = weekDates(header);
@@ -218,7 +220,11 @@ export const scraper = defineScraper({
           }))
         );
       });
-      return rawSlotsToOutput(slots, DIVISION_MAP, STATUS_MAP);
+      return rawSlotsToOutput(
+        slots.filter((slot) => slot.date <= lastDate),
+        DIVISION_MAP,
+        STATUS_MAP
+      );
     }
     // header[0] = 日付、header[1:] = 時間区分。row[0] = 部屋名、row[1:] = ステータス
     const slots: RawSlot[] = extracted.flatMap(({ header, rows }) => {
