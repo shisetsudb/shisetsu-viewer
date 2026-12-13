@@ -194,6 +194,123 @@
     "note": "打楽器の使用は他部屋の状況による。アンプ不可。"
   },
   {
+    "id": "9c293393-74e4-4f15-8266-c55cd41e532e",
+    "building_id": "c7c8fab5-97c5-4c71-96f8-d1678df7673e",
+    "institution": "大ホール",
+    "institution_kana": "ダイホール",
+    "institution_system_name": "大ホール",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 26500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 52900,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 79400,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 31800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 63500,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 95300,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.ota-bunka.or.jp/facilities/plaza/halls/main_hall/main_hall01",
+    "layout_image_url": "https://www.ota-bunka.or.jp/files/layout_bigHall_plaza_01-2.gif",
+    "lottery_period": "13ヶ月前の15日-12ヶ月前の1日抽選、12ヶ月前の23日ごろから空き施設を窓口で随時",
+    "note": "509席（車いす席2）。Web は空き状況のみで、予約は協会の抽選システムと窓口。舞台のみの利用（本番前のリハーサル）は別枠で約半額。2027年12月分は抽選なし（公演事業・改修）、2028-01-07〜03-15は音響設備等改修で貸出休止。料金は区内（区外は約2割増、営利目的の物品販売等は約5割増）。ピアノ スタインウェイ フルコン（11,000円）・ヤマハ CFIII（5,500円）、音響反射板（大編成8,800円・小編成）",
+    "hall": {
+      "seats": 509,
+      "stage_width": 15.0,
+      "stage_depth": 15.0,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ フルコン、ヤマハ CFIII",
+      "dressing_rooms": 5,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
+  },
+  {
+    "id": "3f07c79f-b664-4488-8882-593c0c389ed4",
+    "building_id": "c7c8fab5-97c5-4c71-96f8-d1678df7673e",
+    "institution": "小ホール",
+    "institution_kana": "ショウホール",
+    "institution_system_name": "小ホール（集会使用）",
+    "capacity": 150,
+    "area": 198,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 5800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 11600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 17500,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 7000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 13900,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 21000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.ota-bunka.or.jp/facilities/plaza/halls/second_hall/second_hall01",
+    "layout_image_url": "https://www.ota-bunka.or.jp/files/plaza_riyouannai202409.pdf",
+    "lottery_period": "7ヶ月前の15日-6ヶ月前の1日抽選、6ヶ月前の23日ごろから空き施設を窓口で随時",
+    "note": "平土間に椅子を並べて約150席、舞台は床の一部の迫り上がり（間口11.5m・奥行4.0m）。Web は空き状況のみで、予約は協会の抽選システムと窓口。利用目的に器楽練習は無く、声楽練習は可。防音が完全ではなく、太鼓・パーカッション・金管楽器など大きな音の催しは断られることがある。2028-01-07〜03-15は音響設備等改修で貸出休止。料金は区内（区外は約2割増）。ピアノ ヤマハ CF"
+  },
+  {
     "id": "26aca74f-d76d-49ce-a21c-1ca3acb06ff7",
     "building_id": "a6527295-c15e-4a13-8031-13b8d5a1b5ce",
     "institution": "Aスタジオ",
@@ -318,6 +435,69 @@
     "layout_image_url": "https://www.ota-bunka.or.jp/files/Aprico_RiyouAnnai2025.pdf",
     "lottery_period": "6ヶ月前の1日",
     "note": "2022年1月～2023年2月(予定)まで休館"
+  },
+  {
+    "id": "29a46e2c-510b-4f01-a999-5734fab4bafe",
+    "building_id": "a6527295-c15e-4a13-8031-13b8d5a1b5ce",
+    "institution": "大ホール",
+    "institution_kana": "ダイホール",
+    "institution_system_name": "大ホール",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 78100,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 156200,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 234300,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 93700,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 187500,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 281200,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.ota-bunka.or.jp/facilities/aprico/halls/main_hall/main_hall01",
+    "layout_image_url": "https://www.ota-bunka.or.jp/files/Aprico_BHall-HeimenA4.pdf",
+    "lottery_period": "13ヶ月前の15日-12ヶ月前の1日抽選、12ヶ月前の23日ごろから空き施設を窓口で随時",
+    "note": "1,477席（1階937・2階336・バルコニー各102）。Web は空き状況のみで、予約は協会の抽選システムと窓口。舞台のみの利用（本番を控えた練習）は別枠で約半額。料金は区内（区外は約2割増、営利目的の物品販売等は約5割増）。ピアノ スタインウェイ フルコン（13,000円）・ヤマハ CFIIIS（7,000円）、走行式音響反射板（11,000円）、オーケストラピット",
+    "hall": {
+      "seats": 1477,
+      "stage_width": 18.0,
+      "stage_depth": 14.6,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ フルコン、ヤマハ CFIIIS",
+      "dressing_rooms": 8,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_EQUIPPED"
+    }
   },
   {
     "id": "67876016-e731-4a5e-8b3f-75e3a15eb91d",
