@@ -136,9 +136,27 @@ const targets: OtaTarget[] = [
   },
   {
     facilityName: "大田区民ホール・アプリコ",
+    roomName: "大ホール",
+    category: "ホール",
+    buildingName: "大田区民ホール・アプリコ",
+  },
+  {
+    facilityName: "大田区民ホール・アプリコ",
     roomName: "小ホール",
     category: "ホール",
     buildingName: "大田区民ホール・アプリコ",
+  },
+  {
+    facilityName: "大田区民プラザ",
+    roomName: "大ホール",
+    category: "ホール",
+    buildingName: "大田区民プラザ",
+  },
+  {
+    facilityName: "大田区民プラザ",
+    roomName: "小ホール（集会使用）",
+    category: "ホール",
+    buildingName: "大田区民プラザ",
   },
   {
     facilityName: "大田文化の森",
@@ -183,6 +201,7 @@ const targets: OtaTarget[] = [
 type OtaDay = { date: string; header: string[]; statuses: string[] };
 
 async function extractWeek(page: Page): Promise<OtaDay[]> {
+  // 大ホールを選ぶと「大ホール（舞台のみ）」のカレンダーが後ろに続く。本番前のリハーサル枠なので取らない
   const table = page.locator("table.box_calendar").first();
   await table.waitFor();
 
