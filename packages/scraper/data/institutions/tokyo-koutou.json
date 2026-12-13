@@ -556,6 +556,69 @@
     "note": ""
   },
   {
+    "id": "5e438c30-fa86-44a5-accf-369b3e317ede",
+    "building_id": "66495718-a734-4c3b-b7e0-e1f7d01d85d6",
+    "institution": "ホール",
+    "institution_kana": "ホール",
+    "institution_system_name": "ホール",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 15650,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 31350,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 39400,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 18950,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 37950,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 47600,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.kcf.or.jp/koto/shisetsu/ichiran/detail/?id=2",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id2_530.jpg",
+    "lottery_period": "13ヵ月前20日-12ヵ月前1日",
+    "note": "511席（固定432席・可動79席）。Web は空き状況の照会と抽選申込みのみ（抽選は本番目的に限る）。先着は12ヵ月前3日13:00から利用日の30日前まで当該館の窓口・電話。公演を伴わない練習等は3ヵ月前の1日9:00から当該館で受付。ピアノ ヤマハ CF・CFIII（3,000円）、音響反射板（1,300円）",
+    "hall": {
+      "seats": 511,
+      "stage_width": null,
+      "stage_depth": null,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ヤマハ CF、CFIII",
+      "dressing_rooms": 5,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
+  },
+  {
     "id": "9891bcf0-17c5-4692-b698-8e1713a277dc",
     "building_id": "5c01f715-8d41-4b7e-820e-5767ebdc75f5",
     "institution": "第1練習室",
@@ -1002,6 +1065,69 @@
     "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id154_327.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": ""
+  },
+  {
+    "id": "36548600-0484-41ba-9220-48851155609e",
+    "building_id": "5c01f715-8d41-4b7e-820e-5767ebdc75f5",
+    "institution": "大ホール",
+    "institution_kana": "ダイホール",
+    "institution_system_name": "大ホール",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 79400,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 158900,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 198700,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 95000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 190050,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 238400,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.kcf.or.jp/tiara/shisetsu/ichiran/detail/?id=144",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/pdf/original/301_tiara_mainhall_heimen.pdf",
+    "lottery_period": "13ヵ月前20日-12ヵ月前1日",
+    "note": "1,228席（1階848席・2階380席）。大規模改修で休館中（2027年12月再開予定）。Web は空き状況の照会と抽選申込みのみ（抽選は本番目的に限る）。先着は12ヵ月前3日13:00から利用日の30日前まで当該館の窓口・電話。公演を伴わない練習等は3ヵ月前の1日9:00から当該館で受付。ピアノ スタインウェイ（8,000円）、音響反射板（7,000円）",
+    "hall": {
+      "seats": 1228,
+      "stage_width": 27.5,
+      "stage_depth": 12.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "スタインウェイ",
+      "dressing_rooms": 6,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "34939752-60e0-4707-ae54-7d0c2708d4b6",
@@ -1755,6 +1881,69 @@
     "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id55_659.png",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
     "note": ""
+  },
+  {
+    "id": "2f1a47aa-8a40-4527-b4c7-6c52c1bd804c",
+    "building_id": "89aea809-abee-45be-a729-c4ee4cfa44f8",
+    "institution": "ホール",
+    "institution_kana": "ホール",
+    "institution_system_name": "ホール",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_LARGE",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 9350,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 18400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 23150,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 11500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 23250,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 29000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.kcf.or.jp/toyosu/shisetsu/ichiran/detail/?id=50",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id50_102.jpg",
+    "lottery_period": "13ヵ月前20日-12ヵ月前1日",
+    "note": "豊洲シビックセンターホール。300席（固定246席・可動54席）。Web は空き状況の照会と抽選申込みのみ（抽選は本番目的に限る）。先着は12ヵ月前3日13:00から利用日の30日前まで当該館の窓口・電話。公演を伴わない練習等は3ヵ月前の1日9:00から当該館で受付。ピアノ ファツィオリ F278（5,000円）、音響反射板（1,300円）",
+    "hall": {
+      "seats": 300,
+      "stage_width": 14,
+      "stage_depth": 6.5,
+      "is_equipped_acoustic_shell": "EQUIPMENT_DIVISION_EQUIPPED",
+      "piano": "ファツィオリ F278",
+      "dressing_rooms": 3,
+      "is_equipped_loading_dock": "EQUIPMENT_DIVISION_UNKNOWN"
+    }
   },
   {
     "id": "5320a802-e31b-45b7-a846-692127b118f1",
