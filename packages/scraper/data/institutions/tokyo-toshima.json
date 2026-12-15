@@ -1,59 +1,5 @@
 [
   {
-    "id": "1a0f6aea-2e9e-4e29-865a-ae1e696c1ef1",
-    "building_id": "ea503196-aeb4-4f2a-a765-f1e1049e9ae3",
-    "institution": "会議室",
-    "institution_kana": "カイギシツ",
-    "institution_system_name": "会議室",
-    "capacity": 18,
-    "area": 40.25,
-    "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [
-      "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
-      "FEE_DIVISION_EVENING"
-    ],
-    "weekday_usage_fee": [
-      {
-        "fee": 600,
-        "division": "FEE_DIVISION_MORNING"
-      },
-      {
-        "fee": 600,
-        "division": "FEE_DIVISION_AFTERNOON"
-      },
-      {
-        "fee": 600,
-        "division": "FEE_DIVISION_EVENING"
-      }
-    ],
-    "holiday_usage_fee": [
-      {
-        "fee": 600,
-        "division": "FEE_DIVISION_MORNING"
-      },
-      {
-        "fee": 600,
-        "division": "FEE_DIVISION_AFTERNOON"
-      },
-      {
-        "fee": 600,
-        "division": "FEE_DIVISION_EVENING"
-      }
-    ],
-    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
-    "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.city.toshima.lg.jp/581/kurashi/kuminkatsudo/007314/shukaishitsu/005167.html",
-    "layout_image_url": "",
-    "lottery_period": "2ヶ月前1日-末日抽選（前月1日抽選）、前月1日9:00から先着",
-    "note": "建物の解体工事に伴い休止中。防音室だが音を出す場合は区民ひろば池袋本町に事前に申し出る"
-  },
-  {
     "id": "a311175d-c2da-4b7e-9879-0e25fae03754",
     "building_id": "17cbbdfe-47ef-4d68-a068-1f0105b6838d",
     "institution": "洋室",
