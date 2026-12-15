@@ -265,6 +265,8 @@ const KITA_LABELS = {
   feeDivision: {
     [FeeDivision.MORNING]: "午前",
     [FeeDivision.AFTERNOON]: "午後",
+    [FeeDivision.AFTERNOON_ONE]: "午後1",
+    [FeeDivision.AFTERNOON_TWO]: "午後2",
     [FeeDivision.EVENING]: "夜間",
     [FeeDivision.ONE_HOUR]: "1時間",
     [FeeDivision.DIVISION_1]: "①",
@@ -595,6 +597,8 @@ const KAWASAKI_LABELS = {
   feeDivision: {
     [FeeDivision.MORNING]: "午前",
     [FeeDivision.AFTERNOON]: "午後",
+    [FeeDivision.AFTERNOON_ONE]: "午後1",
+    [FeeDivision.AFTERNOON_TWO]: "午後2",
     [FeeDivision.EVENING]: "夜間",
   },
 } as const satisfies ReservationLabels;

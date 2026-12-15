@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import {
   MUNICIPALITIES,
   getAllMunicipalityTargets,
+  getReservationLabels,
   getScraperTargets,
   type MunicipalityConfig,
 } from "@shisetsu-viewer/shared";
@@ -84,5 +85,42 @@ describe("registry drift", () => {
         );
       }
     }
+  });
+
+  it("施設 JSON の料金区分がすべて registry の feeDivision にラベルを持っている", () => {
+    const readData = <T>(dir: string, file: string): T[] =>
+      JSON.parse(readFileSync(join(scraperRoot, "data", dir, file), "utf8")) as T[];
+    const jsonFiles = (dir: string) =>
+      readdirSync(join(scraperRoot, "data", dir)).filter((f) => f.endsWith(".json"));
+
+    type Building = { id: string; municipality: string; reservation_system: string | null };
+    type Institution = {
+      institution: string;
+      building_id: string;
+      fee_divisions: string[];
+      weekday_usage_fee: { division: string }[];
+      holiday_usage_fee: { division: string }[];
+    };
+    const buildings = new Map(
+      jsonFiles("buildings").flatMap((f) => readData<Building>("buildings", f).map((b) => [b.id, b]))
+    );
+
+    const missing: string[] = [];
+    for (const file of jsonFiles("institutions")) {
+      for (const room of readData<Institution>("institutions", file)) {
+        const building = buildings.get(room.building_id);
+        assert.ok(building, `${file}: ${room.institution} の建物がありません`);
+        const labels = getReservationLabels(building.reservation_system, building.municipality);
+        const divisions = new Set([
+          ...room.fee_divisions,
+          ...room.weekday_usage_fee.map((f) => f.division),
+          ...room.holiday_usage_fee.map((f) => f.division),
+        ]);
+        for (const division of divisions) {
+          if (!labels?.feeDivision[division]) missing.push(`${file}: ${room.institution} ${division}`);
+        }
+      }
+    }
+    assert.deepEqual(missing, []);
   });
 });
