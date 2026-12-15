@@ -1,20 +1,10 @@
 [
   {
-    "id": "ea503196-aeb4-4f2a-a765-f1e1049e9ae3",
-    "prefecture": "PREFECTURE_TOKYO",
-    "municipality": "MUNICIPALITY_TOSHIMA",
-    "name": "池袋本町第一区民集会室",
-    "kana": "イケブクロホンチョウダイイチクミンシュウカイシツ",
-    "system_name": "池袋本町第一区民集会室",
-    "address": "豊島区池袋本町3-9-4",
-    "reservation_system": "tokyo-toshima"
-  },
-  {
     "id": "17cbbdfe-47ef-4d68-a068-1f0105b6838d",
     "prefecture": "PREFECTURE_TOKYO",
     "municipality": "MUNICIPALITY_TOSHIMA",
     "name": "区民ひろば西巣鴨第一",
-    "kana": "クミンヒロバニシスガモテイイチ",
+    "kana": "クミンヒロバニシスガモダイイチ",
     "system_name": "区民ひろば西巣鴨第一",
     "address": "豊島区西巣鴨2-35-3",
     "reservation_system": "tokyo-toshima"
@@ -46,7 +36,7 @@
     "name": "駒込地域文化創造館",
     "kana": "コマゴメチイキブンカソウゾウカン",
     "system_name": "駒込地域文化創造館",
-    "address": "豊島区駒込2丁目2−2",
+    "address": "豊島区駒込2-2-2",
     "reservation_system": "tokyo-toshima"
   },
   {
@@ -73,7 +63,7 @@
     "id": "75b1dd81-d70f-4f57-9948-ff063a3cc40a",
     "prefecture": "PREFECTURE_TOKYO",
     "municipality": "MUNICIPALITY_TOSHIMA",
-    "name": "雑司ヶ谷地域文化創造館",
+    "name": "雑司が谷地域文化創造館",
     "kana": "ゾウシガヤチイキブンカソウゾウカン",
     "system_name": "雑司が谷地域文化創造館",
     "address": "豊島区雑司が谷3-1-7",
@@ -84,7 +74,7 @@
     "prefecture": "PREFECTURE_TOKYO",
     "municipality": "MUNICIPALITY_TOSHIMA",
     "name": "高田第一区民集会室",
-    "kana": "タカダテイイチクミンシュウカイシツ",
+    "kana": "タカダダイイチクミンシュウカイシツ",
     "system_name": "高田第一区民集会室",
     "address": "豊島区高田2-11-2",
     "reservation_system": "tokyo-toshima"
@@ -123,7 +113,7 @@
     "id": "240829bb-ee60-4017-9780-a491452331f6",
     "prefecture": "PREFECTURE_TOKYO",
     "municipality": "MUNICIPALITY_TOSHIMA",
-    "name": "豊島産業振興プラザ",
+    "name": "としま産業振興プラザ",
     "kana": "トシマサンギョウシンコウプラザ",
     "system_name": "としま産業振興プラザ※イケビズ",
     "address": "豊島区西池袋2-37-4",

@@ -15,29 +15,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 3000,
+        "fee": 3600,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 6000,
+        "fee": 7200,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 7650,
+        "fee": 9150,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 3700,
+        "fee": 4400,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 7300,
+        "fee": 8750,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 9200,
+        "fee": 11000,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -49,9 +49,9 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/kameido/shisetsu-bunka/ichiran/detail/?id=70",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id70_156.jpg",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id70_35219.jpg",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
-    "note": ""
+    "note": "ホール付帯施設。ホールの利用申込みが無い場合は6か月前から他の目的でも貸出。和太鼓・金管楽器不可"
   },
   {
     "id": "ff4eb700-8fe8-491a-a327-bf8f9de6e1d6",
@@ -670,7 +670,7 @@
     "website_url": "https://www.kcf.or.jp/tiara/shisetsu/ichiran/detail/?id=155",
     "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id155_329.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
-    "note": ""
+    "note": "大規模改修で休館中（2027年12月再開予定）"
   },
   {
     "id": "9a90c014-7217-4117-a15e-f38809258470",
@@ -751,7 +751,7 @@
     "website_url": "https://www.kcf.or.jp/tiara/shisetsu/ichiran/detail/?id=156",
     "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id156_331.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
-    "note": "",
+    "note": "大規模改修で休館中（2027年12月再開予定）",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING_ONE": "9:00-11:00",
       "RESERVATION_DIVISION_MORNING_TWO": "11:00-13:00",
@@ -813,7 +813,7 @@
     "website_url": "https://www.kcf.or.jp/tiara/shisetsu/ichiran/detail/?id=157",
     "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id157_333.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
-    "note": ""
+    "note": "大規模改修で休館中（2027年12月再開予定）"
   },
   {
     "id": "7cf0dbd4-6e28-40ff-a648-a2f97336f84d",
@@ -894,7 +894,7 @@
     "website_url": "https://www.kcf.or.jp/tiara/shisetsu/ichiran/detail/?id=158",
     "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id158_335.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
-    "note": "",
+    "note": "大規模改修で休館中（2027年12月再開予定）",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING_ONE": "9:00-11:00",
       "RESERVATION_DIVISION_MORNING_TWO": "11:00-13:00",
@@ -956,7 +956,7 @@
     "website_url": "https://www.kcf.or.jp/tiara/shisetsu/ichiran/detail/?id=159",
     "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id159_337.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
-    "note": ""
+    "note": "大規模改修で休館中（2027年12月再開予定）"
   },
   {
     "id": "38b8179b-de1e-4ed1-b4fc-75c4f4412647",
@@ -1008,9 +1008,9 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/tiara/shisetsu/ichiran/detail/?id=160",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id160_339.jpg",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id160_47490.png",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
-    "note": ""
+    "note": "大規模改修で休館中（2027年12月再開予定）"
   },
   {
     "id": "b39ab11a-2236-4c85-af98-c235c0f7feee",
@@ -1064,7 +1064,7 @@
     "website_url": "https://www.kcf.or.jp/tiara/shisetsu/ichiran/detail/?id=154",
     "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id154_327.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
-    "note": ""
+    "note": "大規模改修で休館中（2027年12月再開予定）"
   },
   {
     "id": "36548600-0484-41ba-9220-48851155609e",
@@ -1177,9 +1177,9 @@
     "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
-    "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/sunamachi/shisetsu/ichiran/detail/?id=125",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id125_613.jpg",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id125_46983.jpg",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
     "note": ""
   },
@@ -1260,7 +1260,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/sunamachi/shisetsu/ichiran/detail/?id=112",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id112_382.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id112_35002.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": "",
     "division_labels": {
@@ -1320,9 +1320,9 @@
     "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
-    "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/sunamachi/shisetsu/ichiran/detail/?id=123",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id123_610.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id123_35223.jpg",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
     "note": ""
   },
@@ -1403,7 +1403,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/sunamachi/shisetsu/ichiran/detail/?id=113",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id113_383.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id113_35003.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": "",
     "division_labels": {
@@ -1465,7 +1465,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.kcf.or.jp/sunamachi/shisetsu/ichiran/detail/?id=124",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id124_611.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id124_35225.jpg",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
     "note": ""
   },
@@ -1519,7 +1519,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.kcf.or.jp/sogo/shisetsu/ichiran/detail/?id=128",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id128_269.jpg",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id128_34876.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": ""
   },
@@ -1573,7 +1573,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/sogo/shisetsu/ichiran/detail/?id=126",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id126_618.jpg",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id126_34839.jpg",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
     "note": ""
   },
@@ -1654,7 +1654,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/toyosu/shisetsu/ichiran/detail/?id=54",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id54_114.jpg",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id54_34982.png",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": "",
     "division_labels": {
@@ -1716,7 +1716,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/toyosu/shisetsu/ichiran/detail/?id=56",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id56_118.jpg",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id56_35021.png",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
     "note": ""
   },
@@ -1770,7 +1770,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.kcf.or.jp/toyosu/shisetsu/ichiran/detail/?id=63",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id63_666.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id63_34973.png",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": ""
   },
@@ -1824,7 +1824,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.kcf.or.jp/toyosu/shisetsu/ichiran/detail/?id=64",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id64_667.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id64_34972.png",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": ""
   },
@@ -1878,7 +1878,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/toyosu/shisetsu/ichiran/detail/?id=55",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id55_659.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id55_45883.png",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
     "note": ""
   },
@@ -1952,7 +1952,7 @@
     "institution_kana": "AV・ホール",
     "institution_system_name": "ＡＶ・ホール",
     "capacity": 80,
-    "area": 106.4,
+    "area": 82,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
@@ -1995,7 +1995,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/higashiojima/shisetsu/ichiran/detail/?id=111",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id111_6952.jpg",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id111_35188.jpg",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
     "note": ""
   },
@@ -2006,7 +2006,7 @@
     "institution_kana": "オンガクスタジオ",
     "institution_system_name": "音楽スタジオ",
     "capacity": 12,
-    "area": 40.2,
+    "area": 24,
     "institution_size": "INSTITUTION_SIZE_SMALL",
     "fee_divisions": [
       "FEE_DIVISION_DIVISION_1",
@@ -2076,7 +2076,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/higashiojima/shisetsu/ichiran/detail/?id=97",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id97_6965.jpg",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id97_35215.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": "",
     "division_labels": {
@@ -2095,7 +2095,7 @@
     "institution_kana": "ダイ6ケンシュウシツ",
     "institution_system_name": "第６研修室",
     "capacity": 30,
-    "area": 70.4,
+    "area": 70.2,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
@@ -2138,7 +2138,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.kcf.or.jp/higashiojima/shisetsu/ichiran/detail/?id=176",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id176_6710.jpg",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id176_35186.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": ""
   },
@@ -2149,7 +2149,7 @@
     "institution_kana": "レクホール",
     "institution_system_name": "レクホール",
     "capacity": 250,
-    "area": 285.3,
+    "area": 285.7,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
@@ -2192,7 +2192,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/higashiojima/shisetsu/ichiran/detail/?id=110",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id110_6949.jpg",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id110_35191.jpg",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
     "note": ""
   },
@@ -2327,7 +2327,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/furuishiba/shisetsu/ichiran/detail/?id=83",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id83_625.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id83_34927.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": "",
     "division_labels": {
@@ -2389,7 +2389,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.kcf.or.jp/furuishiba/shisetsu/ichiran/detail/?id=89",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id89_423.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id89_33450.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": ""
   },
@@ -2441,9 +2441,9 @@
     "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
-    "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/furuishiba/shisetsu/ichiran/detail/?id=90",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id90_425.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id90_33459.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": ""
   },
@@ -2497,7 +2497,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/furuishiba/shisetsu/ichiran/detail/?id=85",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id85_415.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id85_33451.jpg",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
     "note": ""
   },
@@ -2632,7 +2632,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/morishita/shisetsu/ichiran/detail/?id=34",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id34_599.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id34_35108.jpg",
     "lottery_period": "4ヵ月前20日-3ヵ月前1日",
     "note": "",
     "division_labels": {
@@ -2694,7 +2694,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/morishita/shisetsu/ichiran/detail/?id=45",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id45_604.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id45_35075.jpg",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
     "note": ""
   },
@@ -2712,20 +2712,7 @@
       "FEE_DIVISION_AFTERNOON",
       "FEE_DIVISION_EVENING"
     ],
-    "weekday_usage_fee": [
-      {
-        "fee": 2600,
-        "division": "FEE_DIVISION_MORNING"
-      },
-      {
-        "fee": 5250,
-        "division": "FEE_DIVISION_AFTERNOON"
-      },
-      {
-        "fee": 6950,
-        "division": "FEE_DIVISION_EVENING"
-      }
-    ],
+    "weekday_usage_fee": [],
     "holiday_usage_fee": [
       {
         "fee": 3100,
@@ -2748,9 +2735,9 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/morishita/shisetsu/ichiran/detail/?id=175",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id175_7286.jpg",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id175_35070.jpg",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
-    "note": ""
+    "note": "休館日を除く平日は江東区芸術文化団体活動場所サポート事業に使うため、一般利用は土・日・休日のみ。打楽器・金管楽器不可"
   },
   {
     "id": "0cd95c96-878f-4604-8d65-12ba53eafced",
@@ -2802,7 +2789,7 @@
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.kcf.or.jp/morishita/shisetsu/ichiran/detail/?id=36",
-    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id36_601.png",
+    "layout_image_url": "https://www.kcf.or.jp/cms/files/image/id36_35107.jpg",
     "lottery_period": "7ヵ月前20日-6ヵ月前1日",
     "note": ""
   }

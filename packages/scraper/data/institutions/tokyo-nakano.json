@@ -8,9 +8,39 @@
     "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 85600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 121200,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 142500,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 107000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 171200,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 142500,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -18,10 +48,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.naka-lab.jp/facilities/nakano-zero",
+    "website_url": "https://www.naka-lab.jp/space-rooms/main-hall",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "残響時間約2.5秒（500Hz）。クラシック音楽の演奏に適したホール",
+    "note": "残響時間約2.5秒（500Hz）。クラシック音楽の演奏に適したホール。料金は入場料1,000円以下の月〜木と日・休日（金・祝前日・土は別料金、入場料1,001円以上は約1.5倍）",
     "hall": {
       "seats": 1292,
       "stage_width": 18.0,
@@ -41,9 +71,39 @@
     "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 25700,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 48300,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 64600,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 30500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 59000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 78000,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -51,10 +111,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.naka-lab.jp/facilities/nakano-zero",
+    "website_url": "https://www.naka-lab.jp/space-rooms/small-hall",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "",
+    "note": "料金は入場料1,000円以下（1,001円以上は約1.5倍）",
     "hall": {
       "seats": 501,
       "stage_width": 12.0,
@@ -74,20 +134,50 @@
     "capacity": 100,
     "area": 120,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 4300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 7700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 9800,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 4300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 7700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 9800,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
-    "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.naka-lab.jp/facilities/nakano-zero",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.naka-lab.jp/space-rooms/audiovisual-hall",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "「室内楽、吹奏楽、オーケストラ等の音楽練習など多目的にご利用いただけます。」"
+    "note": "「室内楽、吹奏楽、オーケストラ等の音楽練習など多目的にご利用いただけます。」。料金は入場料1,000円以下（1,001円以上は約1.5倍）"
   },
   {
     "id": "f795ddfb-c270-479b-bc98-2a2ea32e1afe",
@@ -98,17 +188,47 @@
     "capacity": null,
     "area": 135,
     "institution_size": "INSTITUTION_SIZE_UNKNOWN",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 3400,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 5300,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 7100,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 3400,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 5300,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 7100,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
-    "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.naka-lab.jp/facilities/nakano-zero",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.naka-lab.jp/space-rooms/rehearsal-room",
     "layout_image_url": "",
     "lottery_period": "",
     "note": "「室内楽や吹奏楽等の練習にもご利用いただけます。」"
@@ -122,17 +242,47 @@
     "capacity": null,
     "area": 66,
     "institution_size": "INSTITUTION_SIZE_UNKNOWN",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 6400,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 6400,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.naka-lab.jp/facilities/nakano-zero",
+    "website_url": "https://www.naka-lab.jp/space-rooms/multipurpose-bractice-room",
     "layout_image_url": "",
     "lottery_period": "",
     "note": "「室内楽や吹奏楽等の練習にもご利用いただけます。」"
@@ -146,9 +296,21 @@
     "capacity": null,
     "area": 36,
     "institution_size": "INSTITUTION_SIZE_UNKNOWN",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_TWO_HOUR"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_TWO_HOUR"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_TWO_HOUR"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -156,7 +318,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.naka-lab.jp/facilities/nakano-zero",
+    "website_url": "https://www.naka-lab.jp/space-rooms/music-practice-room",
     "layout_image_url": "",
     "lottery_period": "",
     "note": "防音設計。「小グループのバンド練習や各種楽器の個人練習、音楽の録音に適しています。」"
@@ -170,9 +332,21 @@
     "capacity": null,
     "area": 36,
     "institution_size": "INSTITUTION_SIZE_UNKNOWN",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_TWO_HOUR"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_TWO_HOUR"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_TWO_HOUR"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -180,7 +354,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.naka-lab.jp/facilities/nakano-zero",
+    "website_url": "https://www.naka-lab.jp/space-rooms/music-practice-room",
     "layout_image_url": "",
     "lottery_period": "",
     "note": "防音設計。「小グループのバンド練習や各種楽器の個人練習、音楽の録音に適しています。」"
@@ -194,17 +368,47 @@
     "capacity": 40,
     "area": 80,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1500,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1500,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.naka-lab.jp/facilities/nakano-zero",
+    "website_url": "https://www.naka-lab.jp/space-rooms/music-room",
     "layout_image_url": "",
     "lottery_period": "",
     "note": "「グランドピアノがあり、ピアノ、合唱の練習などにご利用いただけます。」"
@@ -218,9 +422,39 @@
     "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 5000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 9000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 12300,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 5800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 12300,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 14200,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -228,10 +462,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.naka-lab.jp/facilities/geino-theater",
+    "website_url": "https://www.naka-lab.jp/space-rooms/nakano-small-theater",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "",
+    "note": "料金は入場料1,000円以下（1,001円以上は1.5倍）",
     "hall": {
       "seats": 110,
       "stage_width": 6.0,
@@ -251,9 +485,39 @@
     "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 9800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 18500,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 24800,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 12300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 24800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 29700,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -261,10 +525,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.naka-lab.jp/facilities/nogata-hall",
+    "website_url": "https://www.naka-lab.jp/space-rooms/nogata-community-hall",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "",
+    "note": "料金は入場料1,000円以下（1,001円以上は1.5倍）",
     "hall": {
       "seats": 217,
       "stage_width": 10.5,
@@ -284,9 +548,39 @@
     "capacity": null,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_UNKNOWN",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4200,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 5600,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4200,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 5600,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -308,9 +602,48 @@
     "capacity": null,
     "area": 65,
     "institution_size": "INSTITUTION_SIZE_UNKNOWN",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 150,
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 150,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
+      },
+      {
+        "fee": 150,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 150,
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 150,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
+      },
+      {
+        "fee": 150,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -321,6 +654,6 @@
     "website_url": "https://www.nakano-sports-comm.net/saginomiya/facility/",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "防音設備あり。「コーラスや演奏などのサークル活動にどうぞ。」"
+    "note": "防音設備あり。「コーラスや演奏などのサークル活動にどうぞ。」。料金は一般団体料金（全開放料金は2倍）"
   }
 ]

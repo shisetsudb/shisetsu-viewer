@@ -50,7 +50,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/others.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/application_guide_v2.pdf",
-    "lottery_period": "3ヶ月前の月1日-10日にシステムで抽選",
+    "lottery_period": "3ヶ月前の1日-10日にシステムで抽選、3ヶ月前の15日から空き施設を予約システムで",
     "note": ""
   },
   {
@@ -104,8 +104,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/hall_l.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/hall_l_area.pdf",
-    "lottery_period": "12ヶ月前抽選",
-    "note": "",
+    "lottery_period": "12ヶ月前の1日-8日抽選、12ヶ月前の16日から空き施設を予約システムで",
+    "note": "2027-01-12〜2028-01-07は天井の非構造部材落下防止対策工事で休館",
     "hall": {
       "seats": 1200,
       "stage_width": 18.0,
@@ -167,8 +167,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/hall_s.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/hall_s_area.pdf",
-    "lottery_period": "6ヶ月前抽選",
-    "note": "",
+    "lottery_period": "6ヶ月前の1日-8日抽選、6ヶ月前の16日から空き施設を予約システムで",
+    "note": "2027-01-12〜03-12は舞台機構更新・客席改修、2027-05-06〜07-10は舞台照明更新で休館",
     "hall": {
       "seats": 200,
       "stage_width": 11.7,
@@ -230,7 +230,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/others.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/application_guide_v2.pdf",
-    "lottery_period": "3ヶ月前の月1日-10日にシステムで抽選",
+    "lottery_period": "3ヶ月前の1日-10日にシステムで抽選、3ヶ月前の15日から空き施設を予約システムで",
     "note": ""
   },
   {
@@ -284,7 +284,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/others.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/application_guide_v2.pdf",
-    "lottery_period": "3ヶ月前の月1日-10日にシステムで抽選",
+    "lottery_period": "3ヶ月前の1日-10日にシステムで抽選、3ヶ月前の15日から空き施設を予約システムで",
     "note": ""
   },
   {
@@ -338,7 +338,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/others.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/application_guide_v2.pdf",
-    "lottery_period": "3ヶ月前の月1日-10日にシステムで抽選",
+    "lottery_period": "3ヶ月前の1日-10日にシステムで抽選、3ヶ月前の15日から空き施設を予約システムで",
     "note": ""
   },
   {
@@ -352,7 +352,8 @@
     "institution_size": "INSTITUTION_SIZE_SMALL",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -362,7 +363,11 @@
       },
       {
         "fee": 1000,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1000,
@@ -376,7 +381,11 @@
       },
       {
         "fee": 1000,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1000,
@@ -406,7 +415,8 @@
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -416,7 +426,11 @@
       },
       {
         "fee": 1800,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1800,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1800,
@@ -430,7 +444,11 @@
       },
       {
         "fee": 1800,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1800,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1800,
@@ -460,7 +478,8 @@
     "institution_size": "INSTITUTION_SIZE_SMALL",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -470,7 +489,11 @@
       },
       {
         "fee": 1000,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1000,
@@ -484,7 +507,11 @@
       },
       {
         "fee": 1000,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1000,
@@ -514,7 +541,8 @@
     "institution_size": "INSTITUTION_SIZE_SMALL",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -524,7 +552,11 @@
       },
       {
         "fee": 600,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 600,
@@ -538,7 +570,11 @@
       },
       {
         "fee": 600,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 600,
@@ -568,7 +604,8 @@
     "institution_size": "INSTITUTION_SIZE_SMALL",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -578,7 +615,11 @@
       },
       {
         "fee": 600,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 600,
@@ -592,7 +633,11 @@
       },
       {
         "fee": 600,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 600,
@@ -622,7 +667,8 @@
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -632,7 +678,11 @@
       },
       {
         "fee": 2200,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 2200,
@@ -646,7 +696,11 @@
       },
       {
         "fee": 2200,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 2200,
@@ -676,7 +730,8 @@
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -686,7 +741,11 @@
       },
       {
         "fee": 18800,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 18800,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 18800,
@@ -700,7 +759,11 @@
       },
       {
         "fee": 22600,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 22600,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 22600,
@@ -779,7 +842,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.persimmon.or.jp/about/gt.html",
     "layout_image_url": "https://www.persimmon.or.jp/media/gt_stage.pdf",
-    "lottery_period": "6ヶ月前抽選",
+    "lottery_period": "6ヶ月前の1日-8日抽選、6ヶ月前の16日から空き施設を予約システムで",
     "note": ""
   },
   {
@@ -793,7 +856,8 @@
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -803,7 +867,11 @@
       },
       {
         "fee": 2500,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 2500,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 2500,
@@ -817,7 +885,11 @@
       },
       {
         "fee": 2500,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 2500,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 2500,
@@ -847,7 +919,8 @@
     "institution_size": "INSTITUTION_SIZE_SMALL",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -857,7 +930,11 @@
       },
       {
         "fee": 1100,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1100,
@@ -871,7 +948,11 @@
       },
       {
         "fee": 1100,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1100,
@@ -901,7 +982,8 @@
     "institution_size": "INSTITUTION_SIZE_SMALL",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -911,7 +993,11 @@
       },
       {
         "fee": 1800,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1800,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1800,
@@ -925,7 +1011,11 @@
       },
       {
         "fee": 1800,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1800,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1800,
@@ -955,7 +1045,8 @@
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -965,7 +1056,11 @@
       },
       {
         "fee": 1500,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1500,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1500,
@@ -979,7 +1074,11 @@
       },
       {
         "fee": 1500,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1500,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1500,
@@ -1009,7 +1108,8 @@
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -1019,7 +1119,11 @@
       },
       {
         "fee": 1300,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1300,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1300,
@@ -1033,7 +1137,11 @@
       },
       {
         "fee": 1300,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1300,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1300,
@@ -1063,7 +1171,8 @@
     "institution_size": "INSTITUTION_SIZE_SMALL",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -1073,7 +1182,11 @@
       },
       {
         "fee": 1000,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1000,
@@ -1087,7 +1200,11 @@
       },
       {
         "fee": 1000,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1000,
@@ -1117,7 +1234,8 @@
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -1127,7 +1245,11 @@
       },
       {
         "fee": 2200,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 2200,
@@ -1141,7 +1263,11 @@
       },
       {
         "fee": 2200,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 2200,
@@ -1171,7 +1297,8 @@
     "institution_size": "INSTITUTION_SIZE_SMALL",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -1181,7 +1308,11 @@
       },
       {
         "fee": 700,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 700,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 700,
@@ -1195,7 +1326,11 @@
       },
       {
         "fee": 700,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 700,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 700,
@@ -1225,7 +1360,8 @@
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -1235,7 +1371,11 @@
       },
       {
         "fee": 1200,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1200,
@@ -1249,7 +1389,11 @@
       },
       {
         "fee": 1200,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1200,
@@ -1279,7 +1423,8 @@
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -1289,7 +1434,11 @@
       },
       {
         "fee": 2300,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 2300,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 2300,
@@ -1303,7 +1452,11 @@
       },
       {
         "fee": 2300,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 2300,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 2300,
@@ -1333,7 +1486,8 @@
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -1343,7 +1497,11 @@
       },
       {
         "fee": 1200,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1200,
@@ -1357,7 +1515,11 @@
       },
       {
         "fee": 1200,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 1200,
@@ -1387,7 +1549,8 @@
     "institution_size": "INSTITUTION_SIZE_SMALL",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
       "FEE_DIVISION_EVENING"
     ],
     "weekday_usage_fee": [
@@ -1397,7 +1560,11 @@
       },
       {
         "fee": 900,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 900,
@@ -1411,7 +1578,11 @@
       },
       {
         "fee": 900,
-        "division": "FEE_DIVISION_AFTERNOON"
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
       },
       {
         "fee": 900,

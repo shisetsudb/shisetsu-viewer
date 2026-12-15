@@ -1,59 +1,5 @@
 [
   {
-    "id": "1a0f6aea-2e9e-4e29-865a-ae1e696c1ef1",
-    "building_id": "ea503196-aeb4-4f2a-a765-f1e1049e9ae3",
-    "institution": "会議室",
-    "institution_kana": "カイギシツ",
-    "institution_system_name": "会議室",
-    "capacity": 25,
-    "area": 40.25,
-    "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [
-      "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
-      "FEE_DIVISION_EVENING"
-    ],
-    "weekday_usage_fee": [
-      {
-        "fee": 600,
-        "division": "FEE_DIVISION_MORNING"
-      },
-      {
-        "fee": 600,
-        "division": "FEE_DIVISION_AFTERNOON"
-      },
-      {
-        "fee": 600,
-        "division": "FEE_DIVISION_EVENING"
-      }
-    ],
-    "holiday_usage_fee": [
-      {
-        "fee": 600,
-        "division": "FEE_DIVISION_MORNING"
-      },
-      {
-        "fee": 600,
-        "division": "FEE_DIVISION_AFTERNOON"
-      },
-      {
-        "fee": 600,
-        "division": "FEE_DIVISION_EVENING"
-      }
-    ],
-    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
-    "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.city.toshima.lg.jp/581/kurashi/kuminkatsudo/007314/shukaishitsu/005167.html",
-    "layout_image_url": "",
-    "lottery_period": "2か月前初日からシステムor窓口で抽選予約、前月1日に結果発表",
-    "note": "防音室だが音を出す場合は事前に問い合わせろとのこと"
-  },
-  {
     "id": "a311175d-c2da-4b7e-9879-0e25fae03754",
     "building_id": "17cbbdfe-47ef-4d68-a068-1f0105b6838d",
     "institution": "洋室",
@@ -84,10 +30,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "http://www.city.toshima.lg.jp/082/kurashi/kuminkatsudo/007314/shisetsu/030599.html",
+    "website_url": "https://www.city.toshima.lg.jp/082/kurashi/kuminkatsudo/007314/shisetsu/030599.html",
     "layout_image_url": "",
-    "lottery_period": "2か月前初日からシステムor窓口で抽選予約、前月1日に結果発表",
-    "note": "日曜休館"
+    "lottery_period": "2ヶ月前1日-末日抽選（前月1日抽選）、前月1日9:00から先着",
+    "note": "夜間（17:30-21:30）のみ。日曜・祝日は利用不可"
   },
   {
     "id": "e653cc88-2529-4021-9baf-11620bf8f0a3",
@@ -120,10 +66,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "http://www.city.toshima.lg.jp/072/kurashi/kuminkatsudo/007314/shisetsu/030610.html",
+    "website_url": "https://www.city.toshima.lg.jp/072/kurashi/kuminkatsudo/007314/shisetsu/030610.html",
     "layout_image_url": "",
-    "lottery_period": "2か月前初日からシステムor窓口で抽選予約、前月1日に結果発表",
-    "note": "日曜休館"
+    "lottery_period": "2ヶ月前1日-末日抽選（前月1日抽選）、前月1日9:00から先着",
+    "note": "夜間（17:30-21:30）のみ。日曜・祝日は利用不可"
   },
   {
     "id": "6aaa7a22-f180-41aa-8b40-625997ca779c",
@@ -156,10 +102,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "http://www.city.toshima.lg.jp/072/kurashi/kuminkatsudo/007314/shisetsu/1910040908.html",
+    "website_url": "https://www.city.toshima.lg.jp/072/kurashi/kuminkatsudo/007314/shisetsu/1910040908.html",
     "layout_image_url": "",
-    "lottery_period": "2か月前初日からシステムor窓口で抽選予約、前月1日に結果発表",
-    "note": "日曜休館"
+    "lottery_period": "2ヶ月前1日-末日抽選（前月1日抽選）、前月1日9:00から先着",
+    "note": "夜間（17:30-21:30）のみ。日曜・祝日は利用不可"
   },
   {
     "id": "44e3c27c-355c-4791-9e75-7a97294cdc47",
@@ -212,7 +158,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_komagome/rooms.html",
     "layout_image_url": "https://www.toshima-mirai.or.jp/Portals/0/resources/center/e_komagome/documents/heimen_000.pdf",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -266,7 +212,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_komagome/rooms.html",
     "layout_image_url": "https://www.toshima-mirai.or.jp/Portals/0/resources/center/e_komagome/documents/heimen_000.pdf",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -320,7 +266,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_sugamo/index.html#list03",
     "layout_image_url": "",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能,フルオーケストラNG"
   },
   {
@@ -354,7 +300,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "http://www.city.toshima.lg.jp/454/shisetsu/koen/2008270918.html",
+    "website_url": "https://www.city.toshima.lg.jp/454/shisetsu/koen/2008270918.html",
     "layout_image_url": "",
     "lottery_period": "",
     "note": ""
@@ -410,7 +356,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_zoshigaya/#roomPR",
     "layout_image_url": "https://www.toshima-mirai.or.jp/Portals/0/resources/center/e_zoshigaya/documents/pv_b1.pdf",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -464,7 +410,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_zoshigaya/#roomPR",
     "layout_image_url": "https://www.toshima-mirai.or.jp/Portals/0/resources/center/e_zoshigaya/documents/layout_1ren_001.pdf",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -518,7 +464,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_zoshigaya/#roomPR",
     "layout_image_url": "https://www.toshima-mirai.or.jp/Portals/0/resources/center/e_zoshigaya/documents/layout_2ren_001.pdf",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -572,7 +518,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_zoshigaya/#roomPR",
     "layout_image_url": "https://www.toshima-mirai.or.jp/Portals/0/resources/center/e_zoshigaya/documents/pv_b1.pdf",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -626,7 +572,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_zoshigaya/#roomPR",
     "layout_image_url": "https://www.toshima-mirai.or.jp/Portals/0/resources/center/e_zoshigaya/documents/pv_b1.pdf",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -678,9 +624,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "http://www.city.toshima.lg.jp/089/kurashi/kuminkatsudo/007314/shukaishitsu/005170.html",
+    "website_url": "https://www.city.toshima.lg.jp/089/kurashi/kuminkatsudo/007314/shukaishitsu/005170.html",
     "layout_image_url": "",
-    "lottery_period": "2か月前初日からシステムor窓口で抽選予約、前月1日に結果発表",
+    "lottery_period": "2ヶ月前1日-末日抽選（前月1日抽選）、前月1日9:00から先着",
     "note": "室外への音漏れ禁止"
   },
   {
@@ -732,10 +678,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.toshima-mirai.or.jp/center/e_chihaya/",
+    "website_url": "https://www.city.toshima.lg.jp/134/bunka/shogai/009982/005246.html",
     "layout_image_url": "",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
-    "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
+    "note": "改築工事で休館中（2027年春ごろ再開予定）。追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
     "id": "12e5abfa-5aaa-7040-22f2-051474468465",
@@ -786,10 +732,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.toshima-mirai.or.jp/center/e_chihaya/",
+    "website_url": "https://www.city.toshima.lg.jp/134/bunka/shogai/009982/005246.html",
     "layout_image_url": "",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
-    "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
+    "note": "改築工事で休館中（2027年春ごろ再開予定）。追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
     "id": "9c0491bf-4ff9-271d-381b-51be4712449a",
@@ -840,10 +786,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.toshima-mirai.or.jp/center/e_chihaya/",
+    "website_url": "https://www.city.toshima.lg.jp/134/bunka/shogai/009982/005246.html",
     "layout_image_url": "",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
-    "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
+    "note": "改築工事で休館中（2027年春ごろ再開予定）。追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
     "id": "c8a47397-3ebc-039b-9518-1181d98e4fb8",
@@ -894,10 +840,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.toshima-mirai.or.jp/center/e_chihaya/",
+    "website_url": "https://www.city.toshima.lg.jp/134/bunka/shogai/009982/005246.html",
     "layout_image_url": "",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
-    "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
+    "note": "改築工事で休館中（2027年春ごろ再開予定）。追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
     "id": "c3872168-791d-47e0-9f0a-89db83d4e3a2",
@@ -950,8 +896,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.geigeki.jp/rent/others/",
     "layout_image_url": "https://www.geigeki.jp/facilities/floor_map/",
-    "lottery_period": "3ヶ月前初日（要団体予約）",
-    "note": "3ヶ月前初日,要団体予約"
+    "lottery_period": "4ヶ月前25日-末日抽選（芸術文化団体）、3ヶ月前2日から電話仮予約、その他の団体は3ヶ月前8日から先着",
+    "note": "要団体登録（新規登録は事前予約制）。極端に音量の大きい楽器・和太鼓等は不可"
   },
   {
     "id": "b4ede96f-3eb1-483d-bbac-f0ba68b7fb73",
@@ -1004,8 +950,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.geigeki.jp/rent/others/",
     "layout_image_url": "https://www.geigeki.jp/facilities/floor_map/",
-    "lottery_period": "3ヶ月前初日（要団体予約）",
-    "note": "3ヶ月前初日,要団体予約"
+    "lottery_period": "4ヶ月前25日-末日抽選（芸術文化団体）、3ヶ月前2日から電話仮予約、その他の団体は3ヶ月前8日から先着",
+    "note": "要団体登録（新規登録は事前予約制）"
   },
   {
     "id": "e5b5608f-ac45-4732-8fc4-129348c417e3",
@@ -1058,8 +1004,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.geigeki.jp/rent/others/",
     "layout_image_url": "https://www.geigeki.jp/facilities/floor_map/",
-    "lottery_period": "3ヶ月前初日（要団体予約）",
-    "note": "3ヶ月前初日,要団体予約"
+    "lottery_period": "4ヶ月前25日-末日抽選（芸術文化団体）、3ヶ月前2日から電話仮予約、その他の団体は3ヶ月前8日から先着",
+    "note": "要団体登録（新規登録は事前予約制）"
   },
   {
     "id": "c9dae7b7-e3b0-4b0b-921a-acfb1bc74890",
@@ -1112,8 +1058,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.geigeki.jp/rent/others/",
     "layout_image_url": "https://www.geigeki.jp/facilities/floor_map/",
-    "lottery_period": "3ヶ月前初日（要団体予約）",
-    "note": "3ヶ月前初日,要団体予約"
+    "lottery_period": "4ヶ月前25日-末日抽選（芸術文化団体）、3ヶ月前2日から電話仮予約、その他の団体は3ヶ月前8日から先着",
+    "note": "要団体登録（新規登録は事前予約制）"
   },
   {
     "id": "fcc02928-23c5-4a7a-8da9-0df8dfb31ded",
@@ -1166,8 +1112,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.geigeki.jp/rent/others/",
     "layout_image_url": "https://www.geigeki.jp/facilities/floor_map/",
-    "lottery_period": "3ヶ月前初日（要団体予約）",
-    "note": "3ヶ月前初日,要団体予約"
+    "lottery_period": "4ヶ月前25日-末日抽選（芸術文化団体）、3ヶ月前2日から電話仮予約、その他の団体は3ヶ月前8日から先着",
+    "note": "要団体登録（新規登録は事前予約制）"
   },
   {
     "id": "2e3e283c-4fa1-47fc-b23d-e5c5cf5e02dd",
@@ -1220,8 +1166,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.geigeki.jp/rent/others/",
     "layout_image_url": "https://www.geigeki.jp/facilities/floor_map/",
-    "lottery_period": "3ヶ月前初日（要団体予約）",
-    "note": "3ヶ月前初日,要団体予約"
+    "lottery_period": "4ヶ月前25日-末日抽選（芸術文化団体）、3ヶ月前2日から電話仮予約、その他の団体は3ヶ月前8日から先着",
+    "note": "要団体登録（新規登録は事前予約制）"
   },
   {
     "id": "3e487e18-325f-4b01-bfef-76e718328864",
@@ -1274,8 +1220,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.geigeki.jp/rent/others/",
     "layout_image_url": "https://www.geigeki.jp/facilities/floor_map/",
-    "lottery_period": "3ヶ月前初日（要団体予約）",
-    "note": "3ヶ月前初日,要団体予約"
+    "lottery_period": "4ヶ月前25日-末日抽選（芸術文化団体）、3ヶ月前2日から電話仮予約、その他の団体は3ヶ月前8日から先着",
+    "note": "要団体登録（新規登録は事前予約制）"
   },
   {
     "id": "f001710b-cbb8-40dd-afc5-50847c41dddb",
@@ -1328,8 +1274,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.geigeki.jp/rent/others/",
     "layout_image_url": "https://www.geigeki.jp/facilities/floor_map/",
-    "lottery_period": "3ヶ月前初日（要団体予約）",
-    "note": "3ヶ月前初日,要団体予約"
+    "lottery_period": "4ヶ月前25日-末日抽選（芸術文化団体）、3ヶ月前2日から電話仮予約、その他の団体は3ヶ月前8日から先着",
+    "note": "要団体登録（新規登録は事前予約制）"
   },
   {
     "id": "7aee8a70-30fe-40f1-96f6-ac23eb3a83f8",
@@ -1382,8 +1328,8 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.geigeki.jp/rent/others/",
     "layout_image_url": "https://www.geigeki.jp/facilities/floor_map/",
-    "lottery_period": "3ヶ月前初日（要団体予約）",
-    "note": "3ヶ月前初日,要団体予約"
+    "lottery_period": "4ヶ月前25日-末日抽選（芸術文化団体）、3ヶ月前2日から電話仮予約、その他の団体は3ヶ月前8日から先着",
+    "note": "要団体登録（新規登録は事前予約制）"
   },
   {
     "id": "7372c890-1497-0a0e-c579-9ba89d04b10e",
@@ -1401,29 +1347,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 9600,
+        "fee": 4800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 13000,
+        "fee": 6500,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 13000,
+        "fee": 6500,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 12000,
+        "fee": 6000,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 16400,
+        "fee": 8120,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 16400,
+        "fee": 8120,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -1434,10 +1380,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://toshima-civic-center.jp/facilities/",
-    "layout_image_url": "https://toshima-civic-center.jp/facilities/",
-    "lottery_period": "13か月前10日（区民以外登録団体は12ヶ月前20日から）",
-    "note": "区民以外団体は料金2倍"
+    "website_url": "https://toshima-civic-center.jp/facilities/hall-small/",
+    "layout_image_url": "https://toshima-civic-center.jp/download/hall_small/s02_floor.pdf",
+    "lottery_period": "13ヶ月前10日-12ヶ月前1日抽選（区民団体）、12ヶ月前10日から区民団体の先着（区民以外は20日から）",
+    "note": "料金は区民（区民以外の団体と営利目的の利用はそれぞれ2倍）"
   },
   {
     "id": "fd3351d1-ccfa-4db5-846b-14a191d1be35",
@@ -1455,29 +1401,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1200,
+        "fee": 600,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1600,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 1600,
+        "fee": 800,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1200,
+        "fee": 600,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1600,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 1600,
+        "fee": 800,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -1488,10 +1434,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://toshima-civic-center.jp/facilities/",
-    "layout_image_url": "https://toshima-civic-center.jp/facilities/",
-    "lottery_period": "4か月前10日（区民以外登録団体は3ヶ月前20日から）",
-    "note": "区民以外団体は料金2倍"
+    "website_url": "https://toshima-civic-center.jp/facilities/studio-a/",
+    "layout_image_url": "https://toshima-civic-center.jp/download/studio/studio_a.pdf",
+    "lottery_period": "4ヶ月前10日-3ヶ月前1日抽選（区民団体）、3ヶ月前10日から区民団体の先着（区民以外は20日から）",
+    "note": "料金は区民（区民以外の団体と営利目的の利用はそれぞれ2倍）"
   },
   {
     "id": "885d0685-b54b-4d8d-a786-f890c0d853d2",
@@ -1509,29 +1455,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 2400,
+        "fee": 1200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 3200,
+        "fee": 1600,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 3200,
+        "fee": 1600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 2400,
+        "fee": 1200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 3200,
+        "fee": 1600,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 3200,
+        "fee": 1600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -1542,10 +1488,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://toshima-civic-center.jp/facilities/",
-    "layout_image_url": "https://toshima-civic-center.jp/facilities/",
-    "lottery_period": "4か月前10日（区民以外登録団体は3ヶ月前20日から）",
-    "note": "区民以外団体は料金2倍"
+    "website_url": "https://toshima-civic-center.jp/facilities/studio-b/",
+    "layout_image_url": "https://toshima-civic-center.jp/download/studio/studio_b.pdf",
+    "lottery_period": "4ヶ月前10日-3ヶ月前1日抽選（区民団体）、3ヶ月前10日から区民団体の先着（区民以外は20日から）",
+    "note": "料金は区民（区民以外の団体と営利目的の利用はそれぞれ2倍）"
   },
   {
     "id": "3bd571cc-3be8-4110-9e70-e6e29d8c2f59",
@@ -1563,29 +1509,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 3600,
+        "fee": 1800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4800,
+        "fee": 2400,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 4800,
+        "fee": 2400,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 3600,
+        "fee": 1800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4800,
+        "fee": 2400,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 4800,
+        "fee": 2400,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -1596,10 +1542,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://toshima-civic-center.jp/facilities/",
-    "layout_image_url": "https://toshima-civic-center.jp/facilities/",
-    "lottery_period": "4か月前10日（区民以外登録団体は3ヶ月前20日から）",
-    "note": "区民以外団体は料金2倍"
+    "website_url": "https://toshima-civic-center.jp/facilities/studio-c/",
+    "layout_image_url": "https://toshima-civic-center.jp/download/studio/studio_c.pdf",
+    "lottery_period": "4ヶ月前10日-3ヶ月前1日抽選（区民団体）、3ヶ月前10日から区民団体の先着（区民以外は20日から）",
+    "note": "料金は区民（区民以外の団体と営利目的の利用はそれぞれ2倍）"
   },
   {
     "id": "348789ac-be11-d700-03a2-ce5a6bada896",
@@ -1617,29 +1563,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 26400,
+        "fee": 13200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 35200,
+        "fee": 17600,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 35200,
+        "fee": 17600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 33000,
+        "fee": 16500,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 44000,
+        "fee": 22000,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 44000,
+        "fee": 22000,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -1650,10 +1596,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://toshima-civic-center.jp/facilities/",
-    "layout_image_url": "https://toshima-civic-center.jp/facilities/",
-    "lottery_period": "13か月前10日（区民以外登録団体は12ヶ月前20日から）",
-    "note": "区民以外団体は料金2倍",
+    "website_url": "https://toshima-civic-center.jp/facilities/hall-multipurpose/",
+    "layout_image_url": "https://toshima-civic-center.jp/download/hall_multipurpose/m02_1stfloor.pdf",
+    "lottery_period": "13ヶ月前10日-12ヶ月前1日抽選（区民団体）、12ヶ月前10日から区民団体の先着（区民以外は20日から）",
+    "note": "料金は区民（区民以外の団体と営利目的の利用はそれぞれ2倍）",
     "hall": {
       "seats": 408,
       "stage_width": 7.0,
@@ -1857,10 +1803,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "http://www.city.toshima.lg.jp/069/kurashi/kuminkatsudo/007314/003516/furusatosenkawa.html",
+    "website_url": "https://www.city.toshima.lg.jp/069/kurashi/kuminkatsudo/007314/003516/furusatosenkawa.html",
     "layout_image_url": "",
-    "lottery_period": "2か月前初日からシステムor窓口で抽選予約、前月1日に結果発表",
-    "note": ""
+    "lottery_period": "前月1日9:00から先着（抽選なし）",
+    "note": "室外に音が響く利用（大音量の楽器演奏など）は不可"
   },
   {
     "id": "8a7150db-aee1-43a4-b1df-995bcf41f591",
@@ -1893,10 +1839,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "http://www.city.toshima.lg.jp/069/kurashi/kuminkatsudo/007314/003516/furusatosenkawa.html",
+    "website_url": "https://www.city.toshima.lg.jp/069/kurashi/kuminkatsudo/007314/003516/furusatosenkawa.html",
     "layout_image_url": "",
-    "lottery_period": "2か月前初日からシステムor窓口で抽選予約、前月1日に結果発表",
-    "note": ""
+    "lottery_period": "前月1日9:00から先着（抽選なし）",
+    "note": "室外に音が響く利用（大音量の楽器演奏など）は不可"
   },
   {
     "id": "952b3c9c-bae1-4fa1-8f6f-409fd20f91ed",
@@ -1905,7 +1851,7 @@
     "institution_kana": "オンガクシツ",
     "institution_system_name": "音楽室",
     "capacity": 40,
-    "area": 119,
+    "area": 84,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
@@ -1949,7 +1895,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_otsuka/",
     "layout_image_url": "",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -1958,8 +1904,8 @@
     "institution": "第1会議室",
     "institution_kana": "ダイ1カイギシツ",
     "institution_system_name": "第１会議室",
-    "capacity": 127,
-    "area": 80,
+    "capacity": 80,
+    "area": 127,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
@@ -2003,7 +1949,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_otsuka/",
     "layout_image_url": "",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -2057,7 +2003,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_otsuka/",
     "layout_image_url": "",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -2067,7 +2013,7 @@
     "institution_kana": "ダイ3カイギシツ",
     "institution_system_name": "第３会議室",
     "capacity": 24,
-    "area": 49,
+    "area": 50,
     "institution_size": "INSTITUTION_SIZE_SMALL",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
@@ -2111,7 +2057,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_otsuka/",
     "layout_image_url": "",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -2165,7 +2111,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_otsuka/",
     "layout_image_url": "",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -2174,8 +2120,8 @@
     "institution": "第5会議室",
     "institution_kana": "ダイ5カイギシツ",
     "institution_system_name": "第５会議室",
-    "capacity": 40,
-    "area": 140,
+    "capacity": 30,
+    "area": 59,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
@@ -2184,29 +2130,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 3000,
+        "fee": 1700,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4100,
+        "fee": 2300,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 4100,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 3000,
+        "fee": 1700,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 4100,
+        "fee": 2300,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 4100,
+        "fee": 2300,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -2219,7 +2165,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_otsuka/",
     "layout_image_url": "",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -2273,7 +2219,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "website_url": "https://www.toshima-mirai.or.jp/center/e_otsuka/",
     "layout_image_url": "",
-    "lottery_period": "1か月前1日から3日（先着順予約）",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
@@ -2325,9 +2271,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "http://www.city.toshima.lg.jp/072/kurashi/kuminkatsudo/007314/shukaishitsu/005174.html",
+    "website_url": "https://www.city.toshima.lg.jp/072/kurashi/kuminkatsudo/007314/shukaishitsu/005174.html",
     "layout_image_url": "",
-    "lottery_period": "2か月前初日からシステムor窓口で抽選予約、前月1日に結果発表",
-    "note": "出せる音条件不明"
+    "lottery_period": "2ヶ月前1日-末日抽選（前月1日抽選）、前月1日9:00から先着",
+    "note": "防音設備なし。特に夜間は室外に音が漏れる利用を控える"
   }
 ]

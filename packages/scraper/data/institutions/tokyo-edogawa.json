@@ -173,9 +173,9 @@
   {
     "id": "611d59d7-f428-429c-94a0-e3a4b747045b",
     "building_id": "05cb693e-dd32-48fb-9298-a9df21fbc214",
-    "institution": "集会室",
-    "institution_kana": "シュウカイシツ",
-    "institution_system_name": "集会室",
+    "institution": "集会室第1",
+    "institution_kana": "シュウカイシツダイ1",
+    "institution_system_name": "集会室第1（旧:集会室）",
     "capacity": 60,
     "area": 105,
     "institution_size": "INSTITUTION_SIZE_LARGE",
@@ -213,7 +213,7 @@
     "institution_kana": "フレアイルーム",
     "institution_system_name": "ふれあいルーム",
     "capacity": 50,
-    "area": 108,
+    "area": 113,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
       "FEE_DIVISION_ONE_HOUR"
@@ -285,7 +285,7 @@
     "institution_kana": "オンガクシツ",
     "institution_system_name": "音楽室",
     "capacity": 20,
-    "area": 52,
+    "area": 60,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
       "FEE_DIVISION_ONE_HOUR"
@@ -392,7 +392,7 @@
     "institution": "音楽室",
     "institution_kana": "オンガクシツ",
     "institution_system_name": "音楽室",
-    "capacity": 40,
+    "capacity": 45,
     "area": 73.04,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
@@ -492,7 +492,7 @@
     "website_url": "https://www.city.edogawa.tokyo.jp/e035/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_koiwa_urban/guide.html",
     "layout_image_url": "https://www.city.edogawa.tokyo.jp/e035/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_koiwa_urban/map.html",
     "lottery_period": "3ヶ月前抽選",
-    "note": ""
+    "note": "全館改修工事で2027年2月28日まで休館"
   },
   {
     "id": "13b1f574-8997-4882-8287-d9ca37d93331",
@@ -528,7 +528,7 @@
     "website_url": "https://www.city.edogawa.tokyo.jp/e035/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_koiwa_urban/room.html",
     "layout_image_url": "https://www.city.edogawa.tokyo.jp/e035/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_koiwa_urban/map.html",
     "lottery_period": "3ヶ月前抽選",
-    "note": "集会室第1と第2はつなげてご利用することができ、その場合のみカラオケや演劇、ピアノ等楽器演奏などでもご利用いただけます"
+    "note": "全館改修工事で2027年2月28日まで休館。集会室第1と第2はつなげてご利用することができ、その場合のみカラオケや演劇、ピアノ等楽器演奏などでもご利用いただけます"
   },
   {
     "id": "6dc5f3ea-9092-4e74-9c24-443af098748c",
@@ -582,7 +582,7 @@
     "website_url": "https://www.city.edogawa.tokyo.jp/e035/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_koiwa_urban/guide.html",
     "layout_image_url": "https://www.city.edogawa.tokyo.jp/documents/6717/butai.pdf",
     "lottery_period": "11ヶ月前抽選",
-    "note": "",
+    "note": "全館改修工事で2027年2月28日まで休館",
     "hall": {
       "seats": 386,
       "stage_width": null,
@@ -1623,7 +1623,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.towerhall.jp/1facility/facility-up.html",
+    "website_url": "https://www.towerhall.jp/facility/",
     "layout_image_url": "https://www.towerhall.jp/tower/wp-content/uploads/2022/03/302.gif",
     "lottery_period": "5ヶ月前抽選",
     "note": ""
@@ -1677,7 +1677,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.towerhall.jp/1facility/facility-up.html",
+    "website_url": "https://www.towerhall.jp/facility/",
     "layout_image_url": "https://www.towerhall.jp/tower/wp-content/uploads/2022/04/hallsmall-za.jpg",
     "lottery_period": "12ヶ月前抽選",
     "note": "",
@@ -1740,7 +1740,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.towerhall.jp/1facility/facility-up.html",
+    "website_url": "https://www.towerhall.jp/facility/",
     "layout_image_url": "https://www.towerhall.jp/tower/wp-content/uploads/2022/04/hallbig-za.jpg",
     "lottery_period": "12ヶ月前抽選",
     "note": "",
@@ -1761,7 +1761,7 @@
     "institution_kana": "リハーサルシツ",
     "institution_system_name": "リハーサル室",
     "capacity": null,
-    "area": 198,
+    "area": 253,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
@@ -1803,8 +1803,8 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.towerhall.jp/1facility/facility-up.html",
-    "layout_image_url": "https://www.towerhall.jp/1facility/4F_map.html",
+    "website_url": "https://www.towerhall.jp/facility/",
+    "layout_image_url": "https://www.towerhall.jp/tower/wp-content/uploads/2023/12/4F-all.gif",
     "lottery_period": "5ヶ月前抽選",
     "note": ""
   },
@@ -1814,8 +1814,8 @@
     "institution": "集会室いちょう",
     "institution_kana": "シュウカイシツイチョウ",
     "institution_system_name": "集会室いちょう",
-    "capacity": 45,
-    "area": 78,
+    "capacity": 39,
+    "area": 66,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
       "FEE_DIVISION_ONE_HOUR"
@@ -1850,8 +1850,8 @@
     "institution": "集会室くすのき",
     "institution_kana": "シュウカイシツクスノキ",
     "institution_system_name": "集会室くすのき",
-    "capacity": 39,
-    "area": 66,
+    "capacity": 45,
+    "area": 78,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
       "FEE_DIVISION_ONE_HOUR"
@@ -2991,7 +2991,7 @@
     "website_url": "https://www.city.edogawa.tokyo.jp/e034/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_rinkaichou/room.html",
     "layout_image_url": "https://www.city.edogawa.tokyo.jp/e034/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_rinkaichou/map.html",
     "lottery_period": "3ヶ月前抽選",
-    "note": "太鼓・ドラムなど、他室への影響が考えられる場合はご利用いただけない場合もございますので、事前にご相談ください"
+    "note": "空調設備等改修工事で2027年3月31日まで休館。太鼓・ドラムなど、他室への影響が考えられる場合はご利用いただけない場合もございますので、事前にご相談ください"
   },
   {
     "id": "3a679c61-b8ac-423a-ad27-bb874317b4cf",
@@ -3027,6 +3027,6 @@
     "website_url": "https://www.city.edogawa.tokyo.jp/e034/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_rinkaichou/guide.html",
     "layout_image_url": "https://www.city.edogawa.tokyo.jp/e034/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_rinkaichou/map.html",
     "lottery_period": "3ヶ月前抽選",
-    "note": ""
+    "note": "空調設備等改修工事で2027年3月31日まで休館"
   }
 ]

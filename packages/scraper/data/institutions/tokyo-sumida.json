@@ -2,7 +2,7 @@
   {
     "id": "3dc315a8-5374-4417-930a-f5ee99056836",
     "building_id": "8b44ff9e-309d-4db3-a3cf-0403d71307c8",
-    "institution": "第１講習室",
+    "institution": "第1講習室",
     "institution_kana": "ダイイチコウシュウシツ",
     "institution_system_name": "第１講習室",
     "capacity": 30,
@@ -13,13 +13,13 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 400,
+        "fee": 270,
         "division": "FEE_DIVISION_ONE_HOUR"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 400,
+        "fee": 270,
         "division": "FEE_DIVISION_ONE_HOUR"
       }
     ],
@@ -38,7 +38,7 @@
   {
     "id": "f4a361c6-647f-4331-b86e-231e5397bbbc",
     "building_id": "8b44ff9e-309d-4db3-a3cf-0403d71307c8",
-    "institution": "第２講習室",
+    "institution": "第2講習室",
     "institution_kana": "ダイニコウシュウシツ",
     "institution_system_name": "第２講習室",
     "capacity": 20,
@@ -49,13 +49,13 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 400,
+        "fee": 270,
         "division": "FEE_DIVISION_ONE_HOUR"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 400,
+        "fee": 270,
         "division": "FEE_DIVISION_ONE_HOUR"
       }
     ],
@@ -85,13 +85,13 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1320,
+        "fee": 880,
         "division": "FEE_DIVISION_ONE_HOUR"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1320,
+        "fee": 880,
         "division": "FEE_DIVISION_ONE_HOUR"
       }
     ],
@@ -121,13 +121,13 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 400,
+        "fee": 270,
         "division": "FEE_DIVISION_ONE_HOUR"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 400,
+        "fee": 270,
         "division": "FEE_DIVISION_ONE_HOUR"
       }
     ],
@@ -159,29 +159,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1050,
+        "fee": 700,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1200,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 1200,
+        "fee": 800,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1050,
+        "fee": 700,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1200,
+        "fee": 800,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 1200,
+        "fee": 800,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -192,7 +192,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/yutoriya/index.html",
+    "website_url": "https://www.yutoriya.jp/usage-guidance/",
     "layout_image_url": "https://www.yutoriya.jp/wp-content/uploads/2025/09/map_4F01.png",
     "lottery_period": "（機械抽選）4か月前の15日から25日まで",
     "note": "利用延長は午前8時から9時、午後9時から10時までの前後の利用延長ができます。この場合は、利用日の4日前までに延長申請をしてください。"
@@ -213,29 +213,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1800,
+        "fee": 1200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 2100,
+        "fee": 1400,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 2100,
+        "fee": 1400,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1800,
+        "fee": 1200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 2100,
+        "fee": 1400,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 2100,
+        "fee": 1400,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -246,7 +246,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/yutoriya/index.html",
+    "website_url": "https://www.yutoriya.jp/usage-guidance/",
     "layout_image_url": "https://www.yutoriya.jp/wp-content/uploads/2020/03/map_3F.png",
     "lottery_period": "（機械抽選）4か月前の15日から25日まで",
     "note": "利用延長は午前8時から9時、午後9時から10時までの前後の利用延長ができます。この場合は、利用日の4日前までに延長申請をしてください。"
@@ -267,29 +267,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 3300,
+        "fee": 2200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 3600,
+        "fee": 2400,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 3600,
+        "fee": 2400,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 3300,
+        "fee": 2200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 3600,
+        "fee": 2400,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 3600,
+        "fee": 2400,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -300,7 +300,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/yutoriya/index.html",
+    "website_url": "https://www.yutoriya.jp/usage-guidance/",
     "layout_image_url": "https://www.yutoriya.jp/wp-content/uploads/2020/03/map_3F.png",
     "lottery_period": "（機械抽選）4か月前の15日から25日まで",
     "note": "利用延長は午前8時から9時、午後9時から10時までの前後の利用延長ができます。この場合は、利用日の4日前までに延長申請をしてください。"
@@ -321,29 +321,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 9750,
+        "fee": 6500,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 11400,
+        "fee": 7600,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 11400,
+        "fee": 7600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 9750,
+        "fee": 6500,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 11400,
+        "fee": 7600,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 11400,
+        "fee": 7600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -354,7 +354,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/yutoriya/index.html",
+    "website_url": "https://www.yutoriya.jp/usage-guidance/dome/",
     "layout_image_url": "https://www.yutoriya.jp/wp-content/uploads/2025/09/map_4F01.png",
     "lottery_period": "3ヶ月前の1日",
     "note": "利用延長は午前8時から9時、午後9時から10時までの前後の利用延長ができます。この場合は、利用日の4日前までに延長申請をしてください。"
@@ -375,29 +375,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 15750,
+        "fee": 10500,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 18300,
+        "fee": 12200,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 18300,
+        "fee": 12200,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 15750,
+        "fee": 10500,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 18300,
+        "fee": 12200,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 18300,
+        "fee": 12200,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -408,7 +408,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/yutoriya/index.html",
+    "website_url": "https://www.yutoriya.jp/usage-guidance/master/",
     "layout_image_url": "https://www.yutoriya.jp/wp-content/uploads/2020/03/map_2F.png",
     "lottery_period": "3ヶ月前の1日",
     "note": "利用延長は午前8時から9時、午後9時から10時までの前後の利用延長ができます。この場合は、利用日の4日前までに延長申請をしてください。",
@@ -438,29 +438,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 5700,
+        "fee": 3800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 6600,
+        "fee": 4400,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 6600,
+        "fee": 4400,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 5700,
+        "fee": 3800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 6600,
+        "fee": 4400,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 6600,
+        "fee": 4400,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -471,7 +471,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/yutoriya/index.html",
+    "website_url": "https://www.yutoriya.jp/usage-guidance/",
     "layout_image_url": "https://www.yutoriya.jp/wp-content/uploads/2020/03/map_1F.png",
     "lottery_period": "（機械抽選）4か月前の15日から25日まで",
     "note": "利用延長は午前8時から9時、午後9時から10時までの前後の利用延長ができます。この場合は、利用日の4日前までに延長申請をしてください。"
@@ -479,7 +479,7 @@
   {
     "id": "682b639f-7ceb-4848-9bd6-a47a7632c927",
     "building_id": "9ac6531b-2ed0-45b4-b400-aef43e7beb81",
-    "institution": "第１会議室",
+    "institution": "第1会議室",
     "institution_kana": "ダイイチカイギシツ",
     "institution_system_name": "第１会議室",
     "capacity": 42,
@@ -525,15 +525,15 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/hikibunec.html",
-    "layout_image_url": "https://www.hikifune-bunka.jp/src/2022/04/floormap.pdf",
-    "lottery_period": "3ヶ月前上旬",
+    "website_url": "https://www.hikifune-bunka.jp/about/other/",
+    "layout_image_url": "https://www.hikifune-bunka.jp/src/pdf/floormap.pdf",
+    "lottery_period": "（機械抽選）4か月前の15日から25日まで",
     "note": "利用時間延長可"
   },
   {
     "id": "771b6dbb-781f-4041-9861-c5c0f7f866fe",
     "building_id": "9ac6531b-2ed0-45b4-b400-aef43e7beb81",
-    "institution": "レクリエーションホール（Ａ面）",
+    "institution": "レクリエーションホール（A面）",
     "institution_kana": "レクリエーションホール（エイメン）",
     "institution_system_name": "レクリエーションホール（Ａ面）",
     "capacity": 125,
@@ -579,8 +579,8 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/hikibunec.html",
-    "layout_image_url": "https://www.hikifune-bunka.jp/src/2022/04/floormap.pdf",
+    "website_url": "https://www.hikifune-bunka.jp/about/recreation/",
+    "layout_image_url": "https://www.hikifune-bunka.jp/src/pdf/floormap.pdf",
     "lottery_period": "6ヶ月前上旬",
     "note": "利用時間延長可"
   },
@@ -633,15 +633,15 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/hikibunec.html",
-    "layout_image_url": "https://www.hikifune-bunka.jp/src/2022/04/floormap.pdf",
+    "website_url": "https://www.hikifune-bunka.jp/about/recreation/",
+    "layout_image_url": "https://www.hikifune-bunka.jp/src/pdf/floormap.pdf",
     "lottery_period": "6ヶ月前上旬",
     "note": "利用時間延長可"
   },
   {
     "id": "20e92d8b-edcb-466c-8822-565ac51fd2b2",
     "building_id": "9ac6531b-2ed0-45b4-b400-aef43e7beb81",
-    "institution": "レクリエーションホール（Ｂ面）",
+    "institution": "レクリエーションホール（B面）",
     "institution_kana": "レクリエーションホール（ビーメン）",
     "institution_system_name": "レクリエーションホール（Ｂ面）",
     "capacity": 125,
@@ -687,8 +687,8 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/hikibunec.html",
-    "layout_image_url": "https://www.hikifune-bunka.jp/src/2022/04/floormap.pdf",
+    "website_url": "https://www.hikifune-bunka.jp/about/recreation/",
+    "layout_image_url": "https://www.hikifune-bunka.jp/src/pdf/floormap.pdf",
     "lottery_period": "6ヶ月前上旬",
     "note": "利用時間延長可"
   },
@@ -708,29 +708,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1700,
+        "fee": 4600,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 2200,
+        "fee": 6100,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 2200,
+        "fee": 6100,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1700,
+        "fee": 4600,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 2200,
+        "fee": 6100,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 2200,
+        "fee": 6100,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -741,9 +741,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/hikibunec.html",
-    "layout_image_url": "https://www.hikifune-bunka.jp/src/2022/04/floormap.pdf",
-    "lottery_period": "3ヶ月前上旬",
+    "website_url": "https://www.hikifune-bunka.jp/about/other/",
+    "layout_image_url": "https://www.hikifune-bunka.jp/src/pdf/floormap.pdf",
+    "lottery_period": "（機械抽選）4か月前の15日から25日まで",
     "note": "利用時間延長可"
   },
   {
@@ -762,29 +762,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 10800,
+        "fee": 7200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 12900,
+        "fee": 8600,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 12900,
+        "fee": 8600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 10800,
+        "fee": 7200,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 12900,
+        "fee": 8600,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 12900,
+        "fee": 8600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -795,7 +795,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/midori_communityc.html",
+    "website_url": "https://www.sumidaku-midoricc.com/facility/",
     "layout_image_url": "",
     "lottery_period": "（機械抽選）4か月前の15日から25日まで",
     "note": "ピアノはアップライト（有料）、前後1時間延長可"
@@ -816,29 +816,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1300,
+        "fee": 900,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1600,
+        "fee": 1100,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 1600,
+        "fee": 1100,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1300,
+        "fee": 900,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 1600,
+        "fee": 1100,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 1600,
+        "fee": 1100,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -849,7 +849,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/midori_communityc.html",
+    "website_url": "https://www.sumidaku-midoricc.com/facility/",
     "layout_image_url": "",
     "lottery_period": "（機械抽選）4か月前の15日から25日まで",
     "note": "ピアノは電子ピアノ（無料）、前後1時間延長可"
@@ -870,29 +870,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 9000,
+        "fee": 6000,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 10800,
+        "fee": 7200,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 10800,
+        "fee": 7200,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 9000,
+        "fee": 6000,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 10800,
+        "fee": 7200,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 10800,
+        "fee": 7200,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -903,9 +903,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.sumida.lg.jp/sisetu_info/tamokuteki/midori_communityc.html",
+    "website_url": "https://www.sumidaku-midoricc.com/facility/",
     "layout_image_url": "",
     "lottery_period": "（機械抽選）4か月前の15日から25日まで",
-    "note": ""
+    "note": "2027年2月1日～2月20日は照明改修工事で利用休止"
   }
 ]

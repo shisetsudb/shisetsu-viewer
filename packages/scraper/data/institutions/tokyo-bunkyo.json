@@ -469,7 +469,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/bunka/academy/bunkyo.html",
+    "website_url": "https://www.b-academy.jp/rental/ac-bunkyo/music-b.html",
     "layout_image_url": "https://www.b-academy.jp/rental/upload/floor_b2.jpg",
     "lottery_period": "3ヵ月前20日-月末",
     "note": "吹奏楽・打楽器不可",
@@ -488,7 +488,7 @@
     "institution_kana": "レクリエーションホール",
     "institution_system_name": "レクリエーションホール",
     "capacity": 160,
-    "area": 199.5,
+    "area": 195.5,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
       "FEE_DIVISION_MORNING",
@@ -551,40 +551,40 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 1600,
+        "fee": 600,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 2100,
+        "fee": 700,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 1600,
+        "fee": 600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 1600,
+        "fee": 600,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 2100,
+        "fee": 700,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 1600,
+        "fee": 600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_brass": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/bunka/academy/mukougaoka.html",
+    "website_url": "https://www.city.bunkyo.lg.jp/b014/p006736.html",
     "layout_image_url": "https://www.city.bunkyo.lg.jp/images/6467/mitorizu_2f_1.png",
     "lottery_period": "3ヵ月前20日-月末",
     "note": ""
@@ -638,7 +638,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/bunka/academy/mukougaoka.html",
+    "website_url": "https://www.city.bunkyo.lg.jp/b014/p006736.html",
     "layout_image_url": "https://www.city.bunkyo.lg.jp/images/6467/mitorizu_1f_1.png",
     "lottery_period": "3ヵ月前20日-月末",
     "note": "大音量不可"
@@ -692,7 +692,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/bunka/academy/mukougaoka.html",
+    "website_url": "https://www.city.bunkyo.lg.jp/b014/p006736.html",
     "layout_image_url": "https://www.city.bunkyo.lg.jp/images/6467/mitorizu_2f_1.png",
     "lottery_period": "3ヵ月前20日-月末",
     "note": "大音量不可"
@@ -757,7 +757,7 @@
     "institution": "レクリエーションホールB",
     "institution_kana": "レクリエーションホールB",
     "institution_system_name": "レクリエーションホールＢ",
-    "capacity": 120,
+    "capacity": 200,
     "area": 251.4,
     "institution_size": "INSTITUTION_SIZE_LARGE",
     "fee_divisions": [
@@ -908,9 +908,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/kumin/chiiki/ohara.html",
+    "website_url": "https://www.city.bunkyo.lg.jp/b011/p006657.html",
     "layout_image_url": "https://www.city.bunkyo.lg.jp/documents/6390/ooharapannfuretto20241220.pdf",
-    "lottery_period": "2か月前から",
+    "lottery_period": "2ヵ月前20日-月末",
     "note": "文京区民半額"
   },
   {
@@ -962,9 +962,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/kumin/chiiki/ohara.html",
+    "website_url": "https://www.city.bunkyo.lg.jp/b011/p006657.html",
     "layout_image_url": "https://www.city.bunkyo.lg.jp/documents/6390/ooharapannfuretto20241220.pdf",
-    "lottery_period": "2か月前から",
+    "lottery_period": "2ヵ月前20日-月末",
     "note": "文京区民半額"
   },
   {
@@ -1016,9 +1016,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/kumin/chiiki/ohara.html",
+    "website_url": "https://www.city.bunkyo.lg.jp/b011/p006657.html",
     "layout_image_url": "https://www.city.bunkyo.lg.jp/documents/6390/ooharapannfuretto20241220.pdf",
-    "lottery_period": "2か月前から",
+    "lottery_period": "2ヵ月前20日-月末",
     "note": "文京区民半額"
   },
   {
@@ -1070,10 +1070,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/kumin/chiiki/komagome/honkoma.html",
+    "website_url": "https://www.city.bunkyo.lg.jp/b011/p006672.html",
     "layout_image_url": "https://www.city.bunkyo.lg.jp/documents/6405/komagome_huroagaido20250225.pdf",
-    "lottery_period": "2か月前から",
-    "note": "文京区民半額,使用可能楽器の記載なし"
+    "lottery_period": "2ヵ月前20日-月末",
+    "note": "文京区民半額,使用可能楽器の記載なし。改修工事で2027-01-25〜2027-03-31（予定）は貸出休止"
   },
   {
     "id": "0f6eb962-3058-4151-b665-80afaf47c10f",
@@ -1124,10 +1124,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/kumin/chiiki/komagome/honkoma.html",
+    "website_url": "https://www.city.bunkyo.lg.jp/b011/p006672.html",
     "layout_image_url": "https://www.city.bunkyo.lg.jp/documents/6405/komagome_huroagaido20250225.pdf",
-    "lottery_period": "2か月前から",
-    "note": "文京区民半額"
+    "lottery_period": "3ヵ月前20日-月末",
+    "note": "文京区民半額。改修工事で2026-07-01〜2027-03-31（予定）は貸出休止"
   },
   {
     "id": "7cd39244-2d6b-4b5c-9530-cee07bdef83e",
@@ -1178,10 +1178,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/kumin/chiiki/komagome/honkoma.html",
+    "website_url": "https://www.city.bunkyo.lg.jp/b011/p006672.html",
     "layout_image_url": "https://www.city.bunkyo.lg.jp/documents/6405/komagome_huroagaido20250225.pdf",
-    "lottery_period": "3か月前から",
-    "note": "文京区民半額,ホールA・B同時申し込み"
+    "lottery_period": "3ヵ月前20日-月末",
+    "note": "文京区民半額,ホールA・B同時申し込み。改修工事で2026-07-01〜2027-03-31（予定）は貸出休止"
   },
   {
     "id": "1987bb5f-7cd4-4509-83b5-18f0dc71d832",
@@ -1232,10 +1232,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/kumin/chiiki/komagome/honkoma.html",
+    "website_url": "https://www.city.bunkyo.lg.jp/b011/p006672.html",
     "layout_image_url": "https://www.city.bunkyo.lg.jp/documents/6405/komagome_huroagaido20250225.pdf",
-    "lottery_period": "2か月前から",
-    "note": "文京区民半額"
+    "lottery_period": "3ヵ月前20日-月末",
+    "note": "文京区民半額。改修工事で2026-07-01〜2027-03-31（予定）は貸出休止"
   },
   {
     "id": "efdf9f12-5b36-42d1-94b5-05d2b1d94ea5",
@@ -1286,7 +1286,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/kumin/chiiki/shiomi.html",
+    "website_url": "https://www.city.bunkyo.lg.jp/b011/p006669/index.html",
     "layout_image_url": "",
     "lottery_period": "2ヵ月前20日-月末",
     "note": ""
@@ -1340,7 +1340,7 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/kumin/chiiki/shiomi.html",
+    "website_url": "https://www.city.bunkyo.lg.jp/b011/p006669/index.html",
     "layout_image_url": "",
     "lottery_period": "2ヵ月前20日-月末",
     "note": ""
@@ -1394,9 +1394,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/kumin/shukai/shinobazu.html",
-    "layout_image_url": "https://www.city.bunkyo.lg.jp/var/rev0/0197/6691/fureaikan_pamphlet.pdf",
-    "lottery_period": "2ヵ月前から",
+    "website_url": "https://www.city.bunkyo.lg.jp/b011/p006686/index.html",
+    "layout_image_url": "",
+    "lottery_period": "3ヵ月前20日-月末",
     "note": "文京区民半額"
   },
   {
@@ -1419,7 +1419,7 @@
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 8000,
+        "fee": 8800,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
@@ -1433,7 +1433,7 @@
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 8000,
+        "fee": 8800,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
@@ -1448,9 +1448,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/kumin/shukai/shinobazu.html",
-    "layout_image_url": "https://www.city.bunkyo.lg.jp/var/rev0/0197/6691/fureaikan_pamphlet.pdf",
-    "lottery_period": "3ヵ月前から",
+    "website_url": "https://www.city.bunkyo.lg.jp/b011/p006686/index.html",
+    "layout_image_url": "",
+    "lottery_period": "3ヵ月前20日-月末",
     "note": "文京区民半額"
   },
   {
@@ -1473,7 +1473,7 @@
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 9500,
+        "fee": 10300,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
@@ -1487,7 +1487,7 @@
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 9500,
+        "fee": 10300,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
@@ -1502,9 +1502,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "https://www.city.bunkyo.lg.jp/shisetsu/kumin/shukai/shinobazu.html",
-    "layout_image_url": "https://www.city.bunkyo.lg.jp/var/rev0/0197/6691/fureaikan_pamphlet.pdf",
-    "lottery_period": "3ヵ月前から",
+    "website_url": "https://www.city.bunkyo.lg.jp/b011/p006686/index.html",
+    "layout_image_url": "",
+    "lottery_period": "3ヵ月前20日-月末",
     "note": "文京区民半額"
   },
   {
@@ -1523,29 +1523,29 @@
     ],
     "weekday_usage_fee": [
       {
-        "fee": 5900,
+        "fee": 5800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 6700,
+        "fee": 6600,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 6700,
+        "fee": 6600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
     "holiday_usage_fee": [
       {
-        "fee": 5900,
+        "fee": 5800,
         "division": "FEE_DIVISION_MORNING"
       },
       {
-        "fee": 6700,
+        "fee": 6600,
         "division": "FEE_DIVISION_AFTERNOON"
       },
       {
-        "fee": 6700,
+        "fee": 6600,
         "division": "FEE_DIVISION_EVENING"
       }
     ],
@@ -1556,10 +1556,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.bunkyo-danjo.jp/index.aspx",
+    "website_url": "https://www.bunkyo-danjo.jp/roomtop.aspx",
     "layout_image_url": "",
     "lottery_period": "2ヵ月前1日(登録団体)、1ヵ月前1日から",
-    "note": ""
+    "note": "防音なし。楽器は午前・午後のみで事前に相談。サクソフォーン・金管楽器・打楽器不可、ファゴット・ハープは2台、クラリネット・フルート・オーボエは4台、弦楽器は四重奏まで"
   },
   {
     "id": "39558a3c-6df6-4f08-8139-dab9bff422c0",
@@ -1610,10 +1610,10 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
-    "website_url": "https://www.bunkyo-danjo.jp/index.aspx",
+    "website_url": "https://www.bunkyo-danjo.jp/roomtop.aspx",
     "layout_image_url": "",
     "lottery_period": "2ヵ月前1日(登録団体)、1ヵ月前1日から",
-    "note": ""
+    "note": "防音なし。楽器は午前・午後のみで事前に相談。サクソフォーン・金管楽器・打楽器不可、ファゴット・ハープは2台、クラリネット・フルート・オーボエは4台、弦楽器は四重奏まで"
   },
   {
     "id": "54c016ab-f9c2-4ec1-a741-77a8708684a5",
@@ -1729,7 +1729,7 @@
     "institution": "第3洋室",
     "institution_kana": "ダイ3ヨウシツ",
     "institution_system_name": "第３洋室",
-    "capacity": 15,
+    "capacity": 24,
     "area": 61,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
     "fee_divisions": [
@@ -2033,9 +2033,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "website_url": "http://www.care-net.biz/13/lien/chiki.php",
+    "website_url": "https://www.city.bunkyo.lg.jp/b017/p003269/index.html",
     "layout_image_url": "https://www.city.bunkyo.lg.jp/documents/3190/mitorizu.pdf",
-    "lottery_period": "3か月前の20日-月末",
+    "lottery_period": "3ヵ月前20日-月末(優先受付団体)、1ヵ月前1日から",
     "note": "防音室,「音量に配慮すべきことございます」要確認"
   },
   {
@@ -2087,9 +2087,9 @@
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_equipped_music_stand": "EQUIPMENT_DIVISION_EQUIPPED",
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
-    "website_url": "http://www.care-net.biz/13/lien/chiki.php",
+    "website_url": "https://www.city.bunkyo.lg.jp/b017/p003269/index.html",
     "layout_image_url": "https://www.city.bunkyo.lg.jp/documents/3190/mitorizu.pdf",
-    "lottery_period": "3か月前の20日-月末",
+    "lottery_period": "3ヵ月前20日-月末(優先受付団体)、1ヵ月前1日から",
     "note": ""
   },
   {
@@ -2144,7 +2144,7 @@
     "website_url": "https://list.nihonhoiku.co.jp/school/detail/mejirodaikouryukan/",
     "layout_image_url": "",
     "lottery_period": "2ヵ月前20日-月末",
-    "note": ""
+    "note": "改修工事で2027-09-19〜2028-02-29（予定）は休館。2027-05-06〜07-16と2027-09-01〜09-18は日曜終日・月曜午前休館"
   },
   {
     "id": "e042b76f-84d2-43ec-962a-bc19cef55393",
@@ -2198,6 +2198,6 @@
     "website_url": "https://list.nihonhoiku.co.jp/school/detail/mejirodaikouryukan/",
     "layout_image_url": "",
     "lottery_period": "2ヵ月前20日-月末",
-    "note": ""
+    "note": "改修工事で2027-09-19〜2028-02-29（予定）は休館。2027-05-06〜07-16と2027-09-01〜09-18は日曜終日・月曜午前休館"
   }
 ]
