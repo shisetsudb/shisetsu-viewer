@@ -41,6 +41,14 @@ function extractMunicipalityOptions(workflowPath: string): string[] {
   return options;
 }
 
+function readData<T>(dir: string, file: string): T[] {
+  return JSON.parse(readFileSync(join(scraperRoot, "data", dir, file), "utf8")) as T[];
+}
+
+function jsonFiles(dir: string): string[] {
+  return readdirSync(join(scraperRoot, "data", dir)).filter((f) => f.endsWith(".json"));
+}
+
 function sorted(values: readonly string[]): string[] {
   return [...values].sort();
 }
@@ -88,11 +96,6 @@ describe("registry drift", () => {
   });
 
   it("施設 JSON の料金区分がすべて registry の feeDivision にラベルを持っている", () => {
-    const readData = <T>(dir: string, file: string): T[] =>
-      JSON.parse(readFileSync(join(scraperRoot, "data", dir, file), "utf8")) as T[];
-    const jsonFiles = (dir: string) =>
-      readdirSync(join(scraperRoot, "data", dir)).filter((f) => f.endsWith(".json"));
-
     type Building = { id: string; municipality: string; reservation_system: string | null };
     type Institution = {
       institution: string;
@@ -102,7 +105,9 @@ describe("registry drift", () => {
       holiday_usage_fee: { division: string }[];
     };
     const buildings = new Map(
-      jsonFiles("buildings").flatMap((f) => readData<Building>("buildings", f).map((b) => [b.id, b]))
+      jsonFiles("buildings").flatMap((f) =>
+        readData<Building>("buildings", f).map((b) => [b.id, b])
+      )
     );
 
     const missing: string[] = [];
@@ -117,7 +122,8 @@ describe("registry drift", () => {
           ...room.holiday_usage_fee.map((f) => f.division),
         ]);
         for (const division of divisions) {
-          if (!labels?.feeDivision[division]) missing.push(`${file}: ${room.institution} ${division}`);
+          if (!labels?.feeDivision[division])
+            missing.push(`${file}: ${room.institution} ${division}`);
         }
       }
     }
