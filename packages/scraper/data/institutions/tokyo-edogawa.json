@@ -173,9 +173,9 @@
   {
     "id": "611d59d7-f428-429c-94a0-e3a4b747045b",
     "building_id": "05cb693e-dd32-48fb-9298-a9df21fbc214",
-    "institution": "集会室",
-    "institution_kana": "シュウカイシツ",
-    "institution_system_name": "集会室",
+    "institution": "集会室第1",
+    "institution_kana": "シュウカイシツダイ1",
+    "institution_system_name": "集会室第1（旧:集会室）",
     "capacity": 60,
     "area": 105,
     "institution_size": "INSTITUTION_SIZE_LARGE",
