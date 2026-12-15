@@ -310,6 +310,11 @@ const KITA_COCOKITA_LABELS = {
     [FeeDivision.AFTERNOON_TWO]: "午後2",
     [FeeDivision.EVENING]: "夜間",
     [FeeDivision.ONE_HOUR]: "1時間",
+    [FeeDivision.DIVISION_6]: "9:00-10:45",
+    [FeeDivision.DIVISION_7]: "11:00-12:45",
+    [FeeDivision.DIVISION_8]: "13:00-14:45",
+    [FeeDivision.DIVISION_9]: "15:00-16:45",
+    [FeeDivision.DIVISION_10]: "17:00-18:45",
   },
 } as const satisfies ReservationLabels;
 
@@ -567,8 +572,11 @@ const NAKANO_LABELS = {
   feeDivision: {
     [FeeDivision.MORNING]: "午前",
     [FeeDivision.AFTERNOON]: "午後",
+    [FeeDivision.AFTERNOON_ONE]: "午後1",
+    [FeeDivision.AFTERNOON_TWO]: "午後2",
     [FeeDivision.EVENING]: "夜間",
     [FeeDivision.ONE_HOUR]: "1時間",
+    [FeeDivision.TWO_HOUR]: "2時間",
   },
 } as const satisfies ReservationLabels;
 
@@ -621,6 +629,8 @@ const MEGURO_LABELS = {
   feeDivision: {
     [FeeDivision.MORNING]: "午前",
     [FeeDivision.AFTERNOON]: "午後",
+    [FeeDivision.AFTERNOON_ONE]: "午後1",
+    [FeeDivision.AFTERNOON_TWO]: "午後2",
     [FeeDivision.EVENING]: "夜間",
   },
 } as const satisfies ReservationLabels;
@@ -650,6 +660,8 @@ const SETAGAYA_LABELS = {
   },
   feeDivision: {
     [FeeDivision.MORNING]: "午前",
+    [FeeDivision.MORNING_ONE]: "午前1",
+    [FeeDivision.MORNING_TWO]: "午前2",
     [FeeDivision.AFTERNOON_ONE]: "午後A",
     [FeeDivision.AFTERNOON_TWO]: "午後B",
     [FeeDivision.EVENING_ONE]: "夕方",
@@ -680,7 +692,7 @@ const TAITO_LABELS = {
     [FeeDivision.MORNING]: "午前",
     [FeeDivision.AFTERNOON]: "午後",
     [FeeDivision.EVENING_ONE]: "夜間1",
-    [FeeDivision.EVENING_TWO]: "夜間2",
+    [FeeDivision.EVENING_TWO]: "夜間1・2",
     [FeeDivision.DIVISION_1]: "全日",
   },
 } as const satisfies ReservationLabels;
@@ -859,7 +871,11 @@ const ITABASHI_LABELS = {
   feeDivision: {
     [FeeDivision.MORNING]: "午前",
     [FeeDivision.AFTERNOON]: "午後",
+    [FeeDivision.AFTERNOON_ONE]: "12:00-14:00",
+    [FeeDivision.AFTERNOON_TWO]: "14:30-16:30",
     [FeeDivision.EVENING]: "夜間",
+    [FeeDivision.EVENING_ONE]: "17:00-19:00",
+    [FeeDivision.EVENING_TWO]: "19:30-21:30",
   },
 } as const satisfies ReservationLabels;
 

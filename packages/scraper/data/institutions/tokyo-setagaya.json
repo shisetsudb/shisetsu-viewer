@@ -1008,9 +1008,57 @@
     "capacity": 50,
     "area": 95.46,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING_ONE",
+      "FEE_DIVISION_MORNING_TWO",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1080,
+        "division": "FEE_DIVISION_MORNING_ONE"
+      },
+      {
+        "fee": 1080,
+        "division": "FEE_DIVISION_MORNING_TWO"
+      },
+      {
+        "fee": 1080,
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1080,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
+      },
+      {
+        "fee": 1620,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1080,
+        "division": "FEE_DIVISION_MORNING_ONE"
+      },
+      {
+        "fee": 1080,
+        "division": "FEE_DIVISION_MORNING_TWO"
+      },
+      {
+        "fee": 1080,
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1080,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
+      },
+      {
+        "fee": 1620,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",

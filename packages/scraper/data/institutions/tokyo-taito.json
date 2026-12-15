@@ -8,9 +8,48 @@
     "capacity": 8,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -21,7 +60,7 @@
     "website_url": "https://www.city.taito.lg.jp/gakushu/shogaigakushu/shogaigakushusisetsu/syougaigakusyuucente/furoaannai/tika1kai.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍）"
   },
   {
     "id": "9ae2bc28-5653-4ed7-b76b-cb72078c4e1f",
@@ -32,9 +71,48 @@
     "capacity": 8,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -45,7 +123,7 @@
     "website_url": "https://www.city.taito.lg.jp/gakushu/shogaigakushu/shogaigakushusisetsu/syougaigakusyuucente/furoaannai/tika1kai.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍）"
   },
   {
     "id": "212773ba-c148-4a6c-b451-a3504c816968",
@@ -56,9 +134,48 @@
     "capacity": 27,
     "area": 81,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 2500,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 2500,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -69,7 +186,7 @@
     "website_url": "https://www.city.taito.lg.jp/gakushu/shogaigakushu/shogaigakushusisetsu/syougaigakusyuucente/furoaannai/3kai.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍）"
   },
   {
     "id": "d248e507-bd64-4808-b321-0df374f17851",
@@ -80,9 +197,48 @@
     "capacity": 6,
     "area": 19,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -93,7 +249,7 @@
     "website_url": "https://www.city.taito.lg.jp/gakushu/shogaigakushu/shogaigakushusisetsu/syougaigakusyuucente/furoaannai/3kai.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍）"
   },
   {
     "id": "7d6149d6-94d4-4ac5-a4fa-1e0a3fb2ae2b",
@@ -104,9 +260,48 @@
     "capacity": 5,
     "area": 16,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -117,7 +312,7 @@
     "website_url": "https://www.city.taito.lg.jp/gakushu/shogaigakushu/shogaigakushusisetsu/syougaigakusyuucente/furoaannai/3kai.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍）"
   },
   {
     "id": "5d153c72-7b20-49c6-b2e7-7ce45f10f333",
@@ -128,9 +323,48 @@
     "capacity": 10,
     "area": 30,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 800,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 900,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -141,7 +375,7 @@
     "website_url": "https://www.city.taito.lg.jp/gakushu/shogaigakushu/shogaigakushusisetsu/syougaigakusyuucente/furoaannai/3kai.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍）"
   },
   {
     "id": "f042c1f3-47ae-4f9f-90e8-309eaf676dc1",
@@ -152,9 +386,21 @@
     "capacity": null,
     "area": 329,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_DIVISION_1"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 81000,
+        "division": "FEE_DIVISION_DIVISION_1"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 99000,
+        "division": "FEE_DIVISION_DIVISION_1"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -165,7 +411,7 @@
     "website_url": "https://www.city.taito.lg.jp/gakushu/shogaigakushu/shogaigakushusisetsu/syougaigakusyuucente/furoaannai/2kai.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "",
+    "note": "入場料ありは割増",
     "hall": {
       "seats": 300,
       "stage_width": 12.4,
@@ -185,9 +431,48 @@
     "capacity": null,
     "area": 329,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 19000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 31000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 31000,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 42000,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 23000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 37000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 39000,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 53000,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -198,7 +483,7 @@
     "website_url": "https://www.city.taito.lg.jp/gakushu/shogaigakushu/shogaigakushusisetsu/syougaigakusyuucente/furoaannai/2kai.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "",
+    "note": "入場料ありは割増",
     "hall": {
       "seats": 300,
       "stage_width": 12.4,
@@ -218,9 +503,48 @@
     "capacity": 130,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -242,9 +566,48 @@
     "capacity": 40,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 2500,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 2500,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -266,9 +629,48 @@
     "capacity": 50,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 4100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 4100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -290,9 +692,48 @@
     "capacity": 45,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 2500,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 2500,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -327,7 +768,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/shogaigakushu2/shakaikyoiku.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "建替えで休館中（2028年度再開予定）"
   },
   {
     "id": "8b07c005-7c3b-4323-9f29-a294862beca5",
@@ -351,7 +792,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/shogaigakushu2/shakaikyoiku.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "建替えで休館中（2028年度再開予定）"
   },
   {
     "id": "d8d817b5-3c98-467c-a087-0cd94750c328",
@@ -375,7 +816,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/shogaigakushu2/shakaikyoiku.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "建替えで休館中（2028年度再開予定）"
   },
   {
     "id": "95371e07-c4be-4cf4-a842-f2a03fda3f16",
@@ -399,7 +840,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/shogaigakushu2/shakaikyoiku.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "建替えで休館中（2028年度再開予定）"
   },
   {
     "id": "d34297c0-016e-4bac-a3d8-ec46a3027570",
@@ -410,9 +851,48 @@
     "capacity": 60,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -434,9 +914,48 @@
     "capacity": 40,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -458,9 +977,48 @@
     "capacity": 30,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -482,9 +1040,48 @@
     "capacity": 50,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 4100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 4100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -506,9 +1103,48 @@
     "capacity": 30,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -530,9 +1166,48 @@
     "capacity": 40,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -554,9 +1229,48 @@
     "capacity": null,
     "area": 386,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 6600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 8100,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 9200,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 12200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 6600,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 8100,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 9200,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 12200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -567,7 +1281,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan1.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "",
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）",
     "hall": {
       "seats": 120,
       "stage_width": null,
@@ -587,9 +1301,48 @@
     "capacity": 30,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 4100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 4100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -600,7 +1353,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan1.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）"
   },
   {
     "id": "38bf1ebd-540e-4594-be23-6498a5db8a5e",
@@ -635,9 +1388,48 @@
     "capacity": 48,
     "area": 93,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 4100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 4100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -648,7 +1440,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan2.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "エレベーター改修のため 2027-01-04〜01-31 は利用不可"
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）。エレベーター改修のため 2027-01-04〜01-31 は利用不可"
   },
   {
     "id": "bc1deaff-a965-471e-9bc9-9c3e8a744bfe",
@@ -683,9 +1475,48 @@
     "capacity": null,
     "area": 127,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -696,7 +1527,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan4.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "",
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）",
     "hall": {
       "seats": 50,
       "stage_width": null,
@@ -740,9 +1571,48 @@
     "capacity": null,
     "area": 180,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -753,7 +1623,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan6.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "大規模改修で休館中。2027-04-26 から利用再開（4月分の抽選申込は 2027-01-04 から）",
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）。大規模改修で休館中。2027-04-26 から利用再開（4月分の抽選申込は 2027-01-04 から）",
     "hall": {
       "seats": 144,
       "stage_width": null,
@@ -773,9 +1643,48 @@
     "capacity": 26,
     "area": 36,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -786,7 +1695,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan7.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）"
   },
   {
     "id": "7923afd7-5da0-4964-95ab-43b87d0f70f1",
@@ -797,9 +1706,48 @@
     "capacity": 38,
     "area": 50,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -810,7 +1758,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan7.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）"
   },
   {
     "id": "4a1d73a6-a0d0-4a19-ba5a-50409330bd1c",
@@ -821,9 +1769,48 @@
     "capacity": 38,
     "area": 50,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -834,7 +1821,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan7.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）"
   },
   {
     "id": "8d7cdc72-57da-46bf-856c-fde9b946a248",
@@ -845,9 +1832,48 @@
     "capacity": 64,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 2500,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1800,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 2500,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -858,7 +1884,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan7.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）"
   },
   {
     "id": "6996927b-712c-442c-99c7-092395663e9b",
@@ -869,9 +1895,48 @@
     "capacity": 76,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 4100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 4100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -882,7 +1947,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan7.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）"
   },
   {
     "id": "52ffc6f2-50e2-43db-85a1-b168143022b7",
@@ -893,9 +1958,48 @@
     "capacity": 102,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -906,7 +2010,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan7.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）"
   },
   {
     "id": "41b07061-874a-46c2-b48e-cec795876ada",
@@ -917,9 +2021,48 @@
     "capacity": null,
     "area": 148,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -930,7 +2073,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan7.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "",
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）",
     "hall": {
       "seats": 80,
       "stage_width": null,
@@ -950,9 +2093,48 @@
     "capacity": 75,
     "area": 100,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 4100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 4100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -963,7 +2145,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan8.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）"
   },
   {
     "id": "9ec1673c-4662-484b-bbc8-b56003492ce8",
@@ -974,9 +2156,48 @@
     "capacity": 18,
     "area": 43,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1600,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -987,7 +2208,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan8.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": ""
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）"
   },
   {
     "id": "9f57e923-4fb9-46b4-927e-64f4358cc0e9",
@@ -998,9 +2219,48 @@
     "capacity": null,
     "area": 123,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -1011,7 +2271,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan8.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "",
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）",
     "hall": {
       "seats": 70,
       "stage_width": null,
@@ -1055,9 +2315,48 @@
     "capacity": null,
     "area": 124,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 3300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 4000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 4600,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 6100,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -1068,7 +2367,7 @@
     "website_url": "https://www.city.taito.lg.jp/kusei/shisetsu/hall/kuminkan/kuminkan9.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "",
+    "note": "料金は区民（区外は1.5倍、入場料ありは割増）",
     "hall": {
       "seats": 60,
       "stage_width": null,

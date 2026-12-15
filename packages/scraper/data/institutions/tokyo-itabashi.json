@@ -720,9 +720,39 @@
     "capacity": 260,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 9000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 11400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 11400,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 9000,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 11400,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 11400,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -749,9 +779,39 @@
     "capacity": 130,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 4500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 5700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 5700,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 4500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 5700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 5700,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -778,9 +838,39 @@
     "capacity": 130,
     "area": null,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 4500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 5700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 5700,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 4500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 5700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 5700,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -861,9 +951,39 @@
     "capacity": 500,
     "area": 336,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 15200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 20000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 22500,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 15200,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 20000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 22500,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -874,7 +994,7 @@
     "website_url": "https://www.city.itabashi.tokyo.jp/bunka/shisetsu/chiiki/1004798.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "",
+    "note": "料金は入場料・授業料等の徴収や物品販売のとき5割増",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING": "9:00-12:00",
       "RESERVATION_DIVISION_AFTERNOON": "12:30-16:30",
@@ -890,9 +1010,39 @@
     "capacity": 1263,
     "area": 1502,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 86500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 170900,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 214800,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 86500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 170900,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 214800,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -903,7 +1053,7 @@
     "website_url": "https://www.itabashi-ci.org/culturehall/institution/bunka-h1.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "グランドピアノ3台（大ホール・小ホール共用）",
+    "note": "グランドピアノ3台（大ホール・小ホール共用）。料金は営利目的・入場料（音楽等の興行で7,001円以上）のとき5割増",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING": "9:00-12:00",
       "RESERVATION_DIVISION_AFTERNOON": "13:00-16:30",
@@ -919,9 +1069,39 @@
     "capacity": 306,
     "area": 393,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 19300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 37000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 46100,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 19300,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 37000,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 46100,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -932,7 +1112,7 @@
     "website_url": "https://www.itabashi-ci.org/culturehall/institution/bunka-h2.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "グランドピアノ3台（大ホール・小ホール共用）",
+    "note": "グランドピアノ3台（大ホール・小ホール共用）。料金は営利目的・入場料（音楽等の興行で7,001円以上）のとき5割増",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING": "9:00-12:00",
       "RESERVATION_DIVISION_AFTERNOON": "13:00-16:30",
@@ -948,9 +1128,39 @@
     "capacity": 40,
     "area": 121,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 6200,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 7700,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 3100,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 6200,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 7700,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -961,7 +1171,7 @@
     "website_url": "https://www.itabashi-ci.org/culturehall/institution/bunka-re.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "グランドピアノ等（有料）",
+    "note": "グランドピアノ等（有料）。料金は営利目的のとき10割増",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING": "9:00-12:00",
       "RESERVATION_DIVISION_AFTERNOON": "13:00-16:30",
@@ -977,9 +1187,57 @@
     "capacity": 15,
     "area": 52,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1400,
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1400,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1400,
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1400,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -1008,9 +1266,57 @@
     "capacity": 30,
     "area": 52,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1400,
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1400,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 1400,
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 1400,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
+      },
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 2200,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -1039,9 +1345,57 @@
     "capacity": 9,
     "area": 24,
     "institution_size": "INSTITUTION_SIZE_SMALL",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON_ONE",
+      "FEE_DIVISION_AFTERNOON_TWO",
+      "FEE_DIVISION_EVENING_ONE",
+      "FEE_DIVISION_EVENING_TWO"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 650,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 880,
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 880,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 1500,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 650,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 880,
+        "division": "FEE_DIVISION_AFTERNOON_ONE"
+      },
+      {
+        "fee": 880,
+        "division": "FEE_DIVISION_AFTERNOON_TWO"
+      },
+      {
+        "fee": 1100,
+        "division": "FEE_DIVISION_EVENING_ONE"
+      },
+      {
+        "fee": 1500,
+        "division": "FEE_DIVISION_EVENING_TWO"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -1070,9 +1424,39 @@
     "capacity": 300,
     "area": 218,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 8500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 17100,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 20600,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 8500,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 17100,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 20600,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -1083,7 +1467,7 @@
     "website_url": "https://www.itabashi-ci.org/greenhall/institution/green-h1.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "グランドピアノ1台（ヤマハ C3）",
+    "note": "グランドピアノ1台（ヤマハ C3）。料金は営利目的・入場料（音楽等の興行で5,001円以上）のとき5割増",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING": "9:00-12:00",
       "RESERVATION_DIVISION_AFTERNOON": "13:00-16:30",
@@ -1099,9 +1483,39 @@
     "capacity": 250,
     "area": 231,
     "institution_size": "INSTITUTION_SIZE_LARGE",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 12900,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 24700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 29600,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 12900,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 24700,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 29600,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_woodwind": "AVAILABILITY_DIVISION_UNKNOWN",
     "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
@@ -1112,7 +1526,7 @@
     "website_url": "https://www.itabashi-ci.org/greenhall/institution/green-h2.html",
     "layout_image_url": "",
     "lottery_period": "",
-    "note": "グランドピアノ1台（ヤマハ C5A）",
+    "note": "グランドピアノ1台（ヤマハ C5A）。料金は営利目的・入場料（音楽等の興行で5,001円以上）のとき5割増",
     "division_labels": {
       "RESERVATION_DIVISION_MORNING": "9:00-12:00",
       "RESERVATION_DIVISION_AFTERNOON": "13:00-16:30",

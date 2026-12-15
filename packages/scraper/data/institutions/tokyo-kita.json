@@ -422,9 +422,57 @@
     "capacity": 60,
     "area": 94,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
-    "fee_divisions": [],
-    "weekday_usage_fee": [],
-    "holiday_usage_fee": [],
+    "fee_divisions": [
+      "FEE_DIVISION_DIVISION_6",
+      "FEE_DIVISION_DIVISION_7",
+      "FEE_DIVISION_DIVISION_8",
+      "FEE_DIVISION_DIVISION_9",
+      "FEE_DIVISION_DIVISION_10"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_DIVISION_6"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_DIVISION_7"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_DIVISION_8"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_DIVISION_9"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_DIVISION_10"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_DIVISION_6"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_DIVISION_7"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_DIVISION_8"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_DIVISION_9"
+      },
+      {
+        "fee": 1000,
+        "division": "FEE_DIVISION_DIVISION_10"
+      }
+    ],
     "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
@@ -435,7 +483,7 @@
     "website_url": "https://kitabunka.or.jp/cocokita/room/facility_2/",
     "layout_image_url": "https://kitabunka.or.jp/system/wp-content/themes/kitabunka-2026/img/cocokita/cocokita_floorguide.pdf",
     "lottery_period": "4ヶ月前20日から区民抽選、3ヶ月前10日から区民予約（北区民以外は2ヶ月前1日）",
-    "note": ""
+    "note": "料金は区民（区外は1,500円）"
   },
   {
     "id": "ae96e0b9-4d69-461b-a9d5-76d805435140",
