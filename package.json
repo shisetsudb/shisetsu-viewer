@@ -15,10 +15,10 @@
   ],
   "devDependencies": {
     "@tsconfig/strictest": "2.0.9",
-    "@types/node": "24.19.4",
-    "knip": "6.53.0",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "@types/node": "24.19.5",
+    "knip": "6.55.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "tsrs": "0.22.0-ts7.1.0-beta",
     "typescript": "7.0.2"
   },
