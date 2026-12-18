@@ -1,0 +1,18 @@
+.section {
+  margin-top: 32px;
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.cell {
+  white-space: nowrap;
+}
+
+.caption {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}

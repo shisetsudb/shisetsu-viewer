@@ -879,6 +879,35 @@ const ITABASHI_LABELS = {
   },
 } as const satisfies ReservationLabels;
 
+export interface SourcedRule {
+  readonly sourceUrl: string;
+  readonly checkedAt: string; // YYYY-MM-DD
+}
+
+export type RoomKind = "hall";
+
+export interface RoomKindRules<T> {
+  readonly default: T;
+  // null はその種別を調べていない印。既定値に落とすと別の日程を正しいかのように見せてしまう。
+  readonly byRoomKind?: Partial<Record<RoomKind, T | null>>;
+}
+
+export interface CycleDate {
+  readonly monthsBefore: number;
+  readonly day: number | "last";
+  readonly time?: string; // HH:MM
+}
+
+export interface ReservationCycle extends SourcedRule {
+  readonly lottery?: {
+    readonly start: CycleDate;
+    readonly end: CycleDate;
+    readonly result: CycleDate;
+  };
+  readonly firstComeStart: CycleDate;
+  readonly note?: string;
+}
+
 export interface ReservationSystemConfig extends ReservationLabels {
   /** scraper の target 名。scraped なら同名のディレクトリがある */
   readonly key: string;
@@ -891,6 +920,22 @@ export interface ReservationSystemConfig extends ReservationLabels {
   readonly scraperViaJpProxy?: boolean;
   /** [開始時, 終了時)（JST、半開区間） */
   readonly maintenanceWindowJst?: readonly [number, number];
+  readonly reservationCycle?: RoomKindRules<ReservationCycle>;
+}
+
+export function getRoomKind(institution: { hall?: unknown }): RoomKind | undefined {
+  return institution.hall ? "hall" : undefined;
+}
+
+export function resolveRoomKindRule<T>(
+  rules: RoomKindRules<T> | undefined,
+  roomKind: RoomKind | undefined
+): T | undefined {
+  if (!rules) return undefined;
+  if (roomKind && rules.byRoomKind && roomKind in rules.byRoomKind) {
+    return rules.byRoomKind[roomKind] ?? undefined;
+  }
+  return rules.default;
 }
 
 export const RESERVATION_SYSTEMS = {
@@ -909,6 +954,20 @@ export const RESERVATION_SYSTEMS = {
     label: "文京区施設予約システム",
     url: "https://www.shisetsu.city.bunkyo.lg.jp/user/Home",
     scraped: true,
+    reservationCycle: {
+      default: {
+        lottery: {
+          start: { monthsBefore: 3, day: 20 },
+          end: { monthsBefore: 3, day: "last" },
+          result: { monthsBefore: 2, day: 1, time: "09:00" },
+        },
+        firstComeStart: { monthsBefore: 2, day: 8, time: "09:00" },
+        note: "区民センターの日程。12月の抽選申込は28日まで、1月の抽選は4日",
+        sourceUrl: "https://www.city.bunkyo.lg.jp/shisetsu/kumin/shukai/kumincenter.html",
+        checkedAt: "2026-12-18",
+      },
+      byRoomKind: { hall: null },
+    },
   },
   "tokyo-kita": {
     key: "tokyo-kita",
@@ -977,6 +1036,21 @@ export const RESERVATION_SYSTEMS = {
     url: "https://www.yoyaku.city.ota.tokyo.jp/eshisetsu/menu/Welcome.cgi",
     scraped: true,
     maintenanceWindowJst: [2, 5],
+    reservationCycle: {
+      default: {
+        lottery: {
+          start: { monthsBefore: 4, day: 16, time: "08:30" },
+          end: { monthsBefore: 4, day: "last" },
+          result: { monthsBefore: 3, day: 2, time: "08:30" },
+        },
+        firstComeStart: { monthsBefore: 3, day: 9, time: "08:30" },
+        note: "集会施設の日程（文化センターと一部の集会施設を除く）。12月の抽選申込は28日まで",
+        sourceUrl:
+          "https://www.city.ota.tokyo.jp/shisetsu/uguisunet_annai/music_studio.files/syuukaisiseturiyounonagare.pdf",
+        checkedAt: "2026-12-18",
+      },
+      byRoomKind: { hall: null },
+    },
   },
   "tokyo-suginami": {
     key: "tokyo-suginami",
@@ -1010,6 +1084,32 @@ export const RESERVATION_SYSTEMS = {
     label: "中央区施設予約システム",
     url: "https://chuo-yoyaku.openreaf02.jp/",
     scraped: true,
+    reservationCycle: {
+      default: {
+        lottery: {
+          start: { monthsBefore: 2, day: 1, time: "07:00" },
+          end: { monthsBefore: 2, day: 10, time: "21:00" },
+          result: { monthsBefore: 2, day: 12, time: "13:00" },
+        },
+        firstComeStart: { monthsBefore: 1, day: 2, time: "13:00" },
+        note: "社会教育会館の集会施設の日程。抽選は社会教育関係登録団体のみ",
+        sourceUrl: "https://chuo-shakyo.jp/guide/pre-order-lottery",
+        checkedAt: "2026-12-18",
+      },
+      byRoomKind: {
+        hall: {
+          lottery: {
+            start: { monthsBefore: 6, day: 1 },
+            end: { monthsBefore: 6, day: 1 },
+            result: { monthsBefore: 6, day: 1 },
+          },
+          firstComeStart: { monthsBefore: 6, day: 2, time: "13:00" },
+          note: "ホール全体利用の日程。抽選は各会館に集まって行う抽選会（1月は4日）",
+          sourceUrl: "https://chuo-shakyo.jp/guide/pre-order-lottery",
+          checkedAt: "2026-12-18",
+        },
+      },
+    },
   },
   "tokyo-shinagawa": {
     key: "tokyo-shinagawa",
@@ -1042,6 +1142,20 @@ export const RESERVATION_SYSTEMS = {
     label: "目黒区施設予約システム",
     url: "https://resv.city.meguro.tokyo.jp/Web/Home/WgR_ModeSelect",
     scraped: true,
+    reservationCycle: {
+      default: {
+        lottery: {
+          start: { monthsBefore: 4, day: 1 },
+          end: { monthsBefore: 4, day: "last" },
+          result: { monthsBefore: 3, day: 2 },
+        },
+        firstComeStart: { monthsBefore: 3, day: 5 },
+        note: "コミュニティルームの日程。先着は登録団体（区民団体）から始まり、一般団体は2か月前の1日から、すべての団体は1か月前の1日から",
+        sourceUrl: "https://www.city.meguro.tokyo.jp/toubu/kusei/onlineservice/communityroom.html",
+        checkedAt: "2026-12-18",
+      },
+      byRoomKind: { hall: null },
+    },
   },
   "tokyo-setagaya": {
     key: "tokyo-setagaya",
@@ -1050,6 +1164,20 @@ export const RESERVATION_SYSTEMS = {
     label: "せたがやiちば",
     url: "https://setagaya.keyakinet.net/Web/Home",
     scraped: true,
+    reservationCycle: {
+      default: {
+        lottery: {
+          start: { monthsBefore: 2, day: 1 },
+          end: { monthsBefore: 2, day: 4 },
+          result: { monthsBefore: 2, day: 5 },
+        },
+        firstComeStart: { monthsBefore: 2, day: 6, time: "12:00" },
+        note: "集会施設の日程。区内在勤・在学者の団体の空き施設予約は12日 12:00から",
+        sourceUrl: "https://www.city.setagaya.lg.jp/01111/8110.html",
+        checkedAt: "2026-12-18",
+      },
+      byRoomKind: { hall: null },
+    },
   },
   "tokyo-minato": {
     key: "tokyo-minato",
@@ -1117,6 +1245,20 @@ export const RESERVATION_SYSTEMS = {
     label: "ふれあいネット",
     url: "https://www.fureai-net.city.kawasaki.jp/web/index.jsp",
     scraped: true,
+    reservationCycle: {
+      default: {
+        lottery: {
+          start: { monthsBefore: 4, day: 17 },
+          end: { monthsBefore: 4, day: 23 },
+          result: { monthsBefore: 4, day: 24 },
+        },
+        firstComeStart: { monthsBefore: 4, day: 29 },
+        note: "市民館の会議室・教養室の日程",
+        sourceUrl: "https://www.city.kawasaki.jp/miyamae/category/117-11-3-1-0-0-0-0-0-0.html",
+        checkedAt: "2026-12-18",
+      },
+      byRoomKind: { hall: null },
+    },
   },
   "kanagawa-kawasaki-jichi": {
     key: "kanagawa-kawasaki-jichi",

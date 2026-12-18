@@ -30,6 +30,8 @@ export {
   getReservationSystem,
   getPrimaryReservationSystem,
   getReservationLabels,
+  getRoomKind,
+  resolveRoomKindRule,
 } from "./registry.ts";
 
 export type {
@@ -38,7 +40,16 @@ export type {
   ReservationLabels,
   ReservationSystemConfig,
   ReservationSystemKey,
+  CycleDate,
+  ReservationCycle,
+  RoomKind,
+  RoomKindRules,
+  SourcedRule,
 } from "./registry.ts";
+
+export { getUpcomingSchedules, resolveCycleDate } from "./reservationCycle.ts";
+
+export type { CycleMoment, CyclePhase, UsageMonthSchedule } from "./reservationCycle.ts";
 
 export { canonicalizeReservation } from "./reservationJson.ts";
 
