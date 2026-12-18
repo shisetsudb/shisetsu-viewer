@@ -20,6 +20,15 @@ function requireEnv(name: string): string {
 
 class RetryableError extends Error {}
 
+// 送信先はどれも冪等（GET と upsert の PUT）なので、ECONNRESET などの通信断も 5xx と同じく再送してよい。
+async function fetchOrRetryable(url: string, init?: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init);
+  } catch (error) {
+    throw new RetryableError(`fetch failed: ${url}`, { cause: error });
+  }
+}
+
 async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
   for (let attempt = 0; ; attempt++) {
     try {
@@ -38,7 +47,7 @@ async function getAuthHeaders(): Promise<Record<string, string>> {
   if (requestUrl && requestToken) {
     const audience = process.env["OIDC_AUDIENCE"] ?? "https://api.shisetsudb.com";
     const value = await withRetry(async () => {
-      const res = await fetch(`${requestUrl}&audience=${encodeURIComponent(audience)}`, {
+      const res = await fetchOrRetryable(`${requestUrl}&audience=${encodeURIComponent(audience)}`, {
         headers: { Authorization: `bearer ${requestToken}` },
       });
       if (res.status >= 500) throw new RetryableError(`OIDC token fetch failed: ${res.status}`);
@@ -60,7 +69,7 @@ async function putJson<T>(path: string, body: unknown): Promise<T> {
   const endpoint = requireEnv("API_ENDPOINT");
   const headers = { "Content-Type": "application/json", ...(await getAuthHeaders()) };
   return withRetry(async () => {
-    const res = await fetch(`${endpoint}${path}`, {
+    const res = await fetchOrRetryable(`${endpoint}${path}`, {
       method: "PUT",
       headers,
       body: JSON.stringify(body),
@@ -115,9 +124,13 @@ async function getAllPages<T>(path: string, params: Record<string, string>): Pro
   do {
     const qs = new URLSearchParams({ ...params, limit: "100" });
     if (cursor) qs.set("cursor", cursor);
-    const res = await fetch(`${endpoint}${path}?${qs.toString()}`);
-    if (!res.ok) throw new Error(`D1 ${path} error ${res.status}: ${await res.text()}`);
-    const page = (await res.json()) as Page<T>;
+    const url = `${endpoint}${path}?${qs.toString()}`;
+    const page = await withRetry(async () => {
+      const res = await fetchOrRetryable(url);
+      if (res.status >= 500) throw new RetryableError(`D1 ${path} error ${res.status}`);
+      if (!res.ok) throw new Error(`D1 ${path} error ${res.status}: ${await res.text()}`);
+      return (await res.json()) as Page<T>;
+    });
     all.push(...page.items);
     cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
   } while (cursor);

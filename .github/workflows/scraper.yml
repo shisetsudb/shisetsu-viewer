@@ -158,7 +158,9 @@ jobs:
               });
               console.log(`Found ${jobs.length} total jobs via pagination.`);
               const failedShards = jobs
-                .filter((job) => job.name.startsWith('Scrape ') && job.conclusion === 'failure')
+                .filter((job) => job.name.startsWith('Scrape '))
+                // needs: scrape の直後でも、最後に終わったジョブの conclusion がまだ null で返ることがある
+                .filter((job) => job.conclusion !== 'success' && job.conclusion !== 'skipped')
                 .map((job) => job.name.match(/^Scrape (\S+) \((\d+)\/(\d+)\)$/))
                 .filter((m) => m !== null)
                 .map((m) => ({ municipality: m[1], shardIndex: m[2], shardTotal: m[3] }));
