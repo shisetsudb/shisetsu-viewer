@@ -9,6 +9,7 @@ import type { Division, Status, TransformOutput } from "../common/types.ts";
 // 区分の受付期間より先は部屋の行が無くなる。
 
 const CALENDAR_PATH = "cal.do";
+const REQUEST_TIMEOUT_MS = 30_000;
 // 空き（塗りなし）のコマは id が空なので、STATUS_MAP の INVALID（""）と分けるために置き換える
 export const VACANT_ID = "none";
 
@@ -21,7 +22,7 @@ export interface AservTarget {
 }
 
 export interface AservConfig {
-  /** 末尾スラッシュ必須（new URL で相対解決するため） */
+  /** 末尾スラッシュ必須（このページから cal.do を相対で送るため） */
   baseUrl: string;
   divisionMap: Readonly<Record<string, Division>>;
   statusMap: Readonly<Record<string, Status>>;
@@ -71,23 +72,37 @@ export function parseCalendar(html: string, day: string): AservRoom[] {
 
 async function fetchDay(
   page: Page,
-  config: AservConfig,
   target: AservTarget,
   date: Date
 ): Promise<AservRoom[]> {
-  const response = await page.request.post(new URL(CALENDAR_PATH, config.baseUrl).href, {
-    form: {
-      mokutekiCode: "-1",
-      kanCode: target.kanCode,
-      skubunCode: target.skubunCode,
-      shisetsuCode: "-1",
-      selectDate: format(date, "yyyy/MM/dd"),
+  // page.request は国内 proxy 経由だと接続をほぼ毎回張り直し、サイトが新しい接続をまれに
+  // 応答なしで止めるのに当たる。ブラウザの fetch なら proxy 越しでも接続を使い回す
+  const { status, body } = await page.evaluate(
+    async ({ path, form, timeoutMs }) => {
+      const response = await fetch(path, {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(form).toString(),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      return { status: response.status, body: await response.text() };
     },
-  });
-  if (!response.ok()) {
-    throw new Error(`aserv: 空き状況の取得が HTTP ${response.status()} で失敗しました`);
+    {
+      path: CALENDAR_PATH,
+      form: {
+        mokutekiCode: "-1",
+        kanCode: target.kanCode,
+        skubunCode: target.skubunCode,
+        shisetsuCode: "-1",
+        selectDate: format(date, "yyyy/MM/dd"),
+      },
+      timeoutMs: REQUEST_TIMEOUT_MS,
+    }
+  );
+  if (status !== 200) {
+    throw new Error(`aserv: 空き状況の取得が HTTP ${status} で失敗しました`);
   }
-  return parseCalendar(await response.text(), format(date, "yyyyMMdd"));
+  return parseCalendar(body, format(date, "yyyyMMdd"));
 }
 
 export function aservHooks(config: AservConfig): {
@@ -98,6 +113,7 @@ export function aservHooks(config: AservConfig): {
 } {
   return {
     async prepare(page) {
+      await page.goto(config.baseUrl);
       return page;
     },
 
@@ -108,7 +124,7 @@ export function aservHooks(config: AservConfig): {
         label: `${target.facilityName} ${target.roomNames.join("・")}`,
         extractPage: async (pageIndex) => {
           const date = addDays(start, pageIndex);
-          const rooms = (await fetchDay(page, config, target, date)).filter((room) =>
+          const rooms = (await fetchDay(page, target, date)).filter((room) =>
             target.roomNames.includes(room.roomName)
           );
           if (rooms.length === 0) return null;
