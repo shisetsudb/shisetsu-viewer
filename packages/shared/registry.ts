@@ -908,6 +908,21 @@ export interface ReservationCycle extends SourcedRule {
   readonly note?: string;
 }
 
+export type OutsiderAccess = "allowed" | "limited" | "denied";
+
+export interface AccessRule {
+  readonly outsiders: OutsiderAccess;
+  readonly detail: string;
+}
+
+export interface Eligibility extends SourcedRule {
+  readonly lottery: AccessRule;
+  readonly firstCome: AccessRule;
+  readonly registration?: string;
+  readonly note?: string;
+  readonly relatedUrls?: readonly string[];
+}
+
 export interface ReservationSystemConfig extends ReservationLabels {
   /** scraper の target 名。scraped なら同名のディレクトリがある */
   readonly key: string;
@@ -921,6 +936,7 @@ export interface ReservationSystemConfig extends ReservationLabels {
   /** [開始時, 終了時)（JST、半開区間） */
   readonly maintenanceWindowJst?: readonly [number, number];
   readonly reservationCycle?: RoomKindRules<ReservationCycle>;
+  readonly eligibility?: RoomKindRules<Eligibility>;
 }
 
 export function getRoomKind(institution: { hall?: unknown }): RoomKind | undefined {
@@ -968,6 +984,24 @@ export const RESERVATION_SYSTEMS = {
       },
       byRoomKind: { hall: null },
     },
+    eligibility: {
+      default: {
+        lottery: {
+          outsiders: "denied",
+          detail:
+            "区民センターの会議室は区内在住・在勤・在学の人と、区内にある会社・団体・学校などだけが使える",
+        },
+        firstCome: {
+          outsiders: "denied",
+          detail: "先着の空室申込も同じ条件",
+        },
+        registration: "窓口で利用者登録をする。氏名・団体名と住所・所在地を証明するものが要る",
+        note: "区民センターの条件",
+        sourceUrl: "https://www.city.bunkyo.lg.jp/shisetsu/kumin/shukai/kumincenter.html",
+        checkedAt: "2026-12-18",
+      },
+      byRoomKind: { hall: null },
+    },
   },
   "tokyo-kita": {
     key: "tokyo-kita",
@@ -1010,6 +1044,44 @@ export const RESERVATION_SYSTEMS = {
     label: "江戸川区施設予約システム",
     url: "https://www.shisetsuyoyaku.city.edogawa.tokyo.jp/user/Home",
     scraped: true,
+    eligibility: {
+      default: {
+        lottery: {
+          outsiders: "limited",
+          detail: "区民館・コミュニティ会館の集会室や諸室の抽選は、サークル団体だけ",
+        },
+        firstCome: {
+          outsiders: "allowed",
+          detail: "一般（区外）の個人登録でも予約できる",
+        },
+        registration:
+          "サークル団体は5名以上。文化活動団体なら区内在住・在勤・在学者が3分の2以上（青年・熟年者・障害者団体などは別の要件）",
+        note: "集会室・諸室の条件",
+        sourceUrl:
+          "https://www.city.edogawa.tokyo.jp/e030/qa/kusejoho/onlineservice/shisetsu/touroku/004.html",
+        checkedAt: "2026-12-18",
+        relatedUrls: [
+          "https://www.city.edogawa.tokyo.jp/e030/qa/kusejoho/onlineservice/shisetsu/touroku/010.html",
+        ],
+      },
+      byRoomKind: {
+        hall: {
+          lottery: {
+            outsiders: "allowed",
+            detail:
+              "ホール利用の抽選は一般（区外）の個人登録でも申し込める。総合文化センターとタワーホール船堀は大型文化施設利用団体（区外）の登録が要る",
+          },
+          firstCome: {
+            outsiders: "allowed",
+            detail: "一般（区外）の個人登録でも予約できる",
+          },
+          note: "ホール利用の条件",
+          sourceUrl:
+            "https://www.city.edogawa.tokyo.jp/e030/qa/kusejoho/onlineservice/shisetsu/touroku/004.html",
+          checkedAt: "2026-12-18",
+        },
+      },
+    },
   },
   "tokyo-arakawa": {
     key: "tokyo-arakawa",
@@ -1048,6 +1120,27 @@ export const RESERVATION_SYSTEMS = {
         sourceUrl:
           "https://www.city.ota.tokyo.jp/shisetsu/uguisunet_annai/music_studio.files/syuukaisiseturiyounonagare.pdf",
         checkedAt: "2026-12-18",
+      },
+      byRoomKind: { hall: null },
+    },
+    eligibility: {
+      default: {
+        lottery: {
+          outsiders: "limited",
+          detail:
+            "区外登録でも申し込めるが、同じコマで区内登録の申込と競合すると区内登録が優先される",
+        },
+        firstCome: {
+          outsiders: "allowed",
+          detail: "区外登録でも先着で予約できる",
+        },
+        registration:
+          "うぐいすネット受付窓口で個人登録（3年有効）。区内在勤・在学の人は証明書類で区内登録になる。減免・優先団体には団体登録（2年有効）がある",
+        note: "集会施設（文化センターと一部の集会施設を除く）の条件。区外登録では使えない施設がある",
+        sourceUrl:
+          "https://www.city.ota.tokyo.jp/shisetsu/uguisunet_annai/music_studio.files/syuukaisiseturiyounonagare.pdf",
+        checkedAt: "2026-12-18",
+        relatedUrls: ["https://www.city.ota.tokyo.jp/shisetsu/uguisunet_annai/ugu.html"],
       },
       byRoomKind: { hall: null },
     },
@@ -1110,6 +1203,42 @@ export const RESERVATION_SYSTEMS = {
         },
       },
     },
+    eligibility: {
+      default: {
+        lottery: {
+          outsiders: "limited",
+          detail:
+            "抽選に出られるのは社会教育関係登録団体だけ。登録の構成要件は公開されておらず、窓口で確かめる",
+        },
+        firstCome: {
+          outsiders: "allowed",
+          detail:
+            "区外の団体も一般登録団体として登録でき、利用月の前月の2日（1月は5日）13:00から先着で申し込める",
+        },
+        registration: "一般登録団体は各社会教育会館の窓口で、申請書と本人確認書類を出して登録する",
+        note: "社会教育会館の集会施設の条件",
+        sourceUrl: "https://chuo-shakyo.jp/guide/usage",
+        checkedAt: "2026-12-18",
+      },
+      byRoomKind: {
+        hall: {
+          lottery: {
+            outsiders: "limited",
+            detail: "抽選会に出られるのは社会教育関係登録団体だけ",
+          },
+          firstCome: {
+            outsiders: "allowed",
+            detail:
+              "区外の団体も一般登録団体として、ホール全体利用は利用月の6か月前の2日（1月は5日）13:00から先着で申し込める",
+          },
+          registration:
+            "一般登録団体は各社会教育会館の窓口で、申請書と本人確認書類を出して登録する",
+          note: "ホール全体利用の条件",
+          sourceUrl: "https://chuo-shakyo.jp/guide/usage",
+          checkedAt: "2026-12-18",
+        },
+      },
+    },
   },
   "tokyo-shinagawa": {
     key: "tokyo-shinagawa",
@@ -1156,6 +1285,28 @@ export const RESERVATION_SYSTEMS = {
       },
       byRoomKind: { hall: null },
     },
+    eligibility: {
+      default: {
+        lottery: {
+          outsiders: "limited",
+          detail: "抽選と優先空き申し込みは登録団体（区民団体）だけ",
+        },
+        firstCome: {
+          outsiders: "allowed",
+          detail:
+            "区外の団体（その他団体）も、すべての団体の空き申し込み期間（利用月の1か月前の1日から）に申し込める",
+        },
+        registration:
+          "誰でも利用者登録できる。登録団体・一般団体（区民団体）は、代表者が区内在住・在勤・在学の16歳以上で、構成員の半数以上が区内在住・在勤・在学",
+        note: "コミュニティルームの条件",
+        sourceUrl: "https://www.city.meguro.tokyo.jp/toubu/kusei/onlineservice/touroku.html",
+        checkedAt: "2026-12-18",
+        relatedUrls: [
+          "https://www.city.meguro.tokyo.jp/toubu/kusei/onlineservice/communityroom.html",
+        ],
+      },
+      byRoomKind: { hall: null },
+    },
   },
   "tokyo-setagaya": {
     key: "tokyo-setagaya",
@@ -1174,6 +1325,24 @@ export const RESERVATION_SYSTEMS = {
         firstComeStart: { monthsBefore: 2, day: 6, time: "12:00" },
         note: "集会施設の日程。区内在勤・在学者の団体の空き施設予約は12日 12:00から",
         sourceUrl: "https://www.city.setagaya.lg.jp/01111/8110.html",
+        checkedAt: "2026-12-18",
+      },
+      byRoomKind: { hall: null },
+    },
+    eligibility: {
+      default: {
+        lottery: {
+          outsiders: "limited",
+          detail: "抽選に申し込めるのは構成員の半数以上が区内在住の団体だけ",
+        },
+        firstCome: {
+          outsiders: "limited",
+          detail: "区内在住者の団体は6日 12:00から、区内在勤・在学者の団体は12日 12:00から",
+        },
+        registration:
+          "5人以上で、構成員の半数以上が区内在住・在勤・在学、代表者は原則区内在住。新規登録料1,500円（2年有効）。オンラインでも申請できる",
+        note: "集会施設の条件",
+        sourceUrl: "https://www.city.setagaya.lg.jp/documents/8107/riyo_annai_ver19.pdf",
         checkedAt: "2026-12-18",
       },
       byRoomKind: { hall: null },
@@ -1256,6 +1425,25 @@ export const RESERVATION_SYSTEMS = {
         note: "市民館の会議室・教養室の日程",
         sourceUrl: "https://www.city.kawasaki.jp/miyamae/category/117-11-3-1-0-0-0-0-0-0.html",
         checkedAt: "2026-12-18",
+      },
+      byRoomKind: { hall: null },
+    },
+    eligibility: {
+      default: {
+        lottery: {
+          outsiders: "denied",
+          detail: "抽選に申し込めるのは市内個人登録（在住・在勤・在学）の人だけ",
+        },
+        firstCome: {
+          outsiders: "allowed",
+          detail: "抽選確定後の空き施設は市外の人も予約できる",
+        },
+        registration:
+          "令和9年7月利用分の抽選から、市民館の体育室など一部の部屋は「抽選参加グループ」の登録が要る。5名以上で、代表者と構成員の半数以上が市内個人登録。市民館の窓口に全員の自筆署名の申請書を出す",
+        note: "団体登録は令和4年3月末で廃止された",
+        sourceUrl: "https://www.city.kawasaki.jp/templates/faq/250/0000012131.html",
+        checkedAt: "2026-12-18",
+        relatedUrls: ["https://www.city.kawasaki.jp/880/page/0000190582.html"],
       },
       byRoomKind: { hall: null },
     },

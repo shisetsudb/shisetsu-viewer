@@ -10,6 +10,7 @@ import { IconButton } from "../components/IconButton";
 import { OpenInNewIcon } from "../components/icons";
 import { Input } from "../components/Input";
 import { ReservationCycle } from "../components/ReservationCycle";
+import { ReservationEligibility } from "../components/ReservationEligibility";
 import { Skeleton } from "../components/Skeleton";
 import {
   Table,
@@ -195,6 +196,7 @@ const InstitutionTab = ({
           />
         </div>
         {institution && <ReservationCycle institution={institution} />}
+        {institution && <ReservationEligibility institution={institution} />}
       </div>
       <div className={styles["institutionRightArea"]} />
     </div>
