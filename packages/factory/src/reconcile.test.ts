@@ -91,6 +91,57 @@ test("infra が 2 回続けば needs-human で作り、所有者を assign す�
   assert.equal(op.assignOwner, true);
 });
 
+test("メンテ窓のスキップが 2 回続けば needs-human で作り、所有者を assign する", () => {
+  const ops = reconcile(
+    input({
+      summaries: [
+        summary(300, { "tokyo-katsushika": "maintenance" }),
+        summary(299, { "tokyo-katsushika": "maintenance" }),
+      ],
+    })
+  );
+  assert.equal(ops.length, 1);
+  const op = ops[0];
+  assert.ok(op?.type === "create");
+  assert.equal(op.key, "maintenance-skip:tokyo-katsushika");
+  assert.deepEqual(op.labels, [LABELS.base, LABELS.needsHuman]);
+  assert.equal(op.assignOwner, true);
+});
+
+test("メンテ窓のスキップが 1 回だけなら作らない", () => {
+  const ops = reconcile(
+    input({
+      summaries: [
+        summary(300, { "tokyo-katsushika": "maintenance" }),
+        summary(299, { "tokyo-katsushika": "ok" }),
+      ],
+    })
+  );
+  assert.deepEqual(ops, []);
+});
+
+test("メンテ窓のスキップでは修復項目を閉じも更新もしない", () => {
+  const ops = reconcile(
+    input({
+      summaries: [summary(301, { "tokyo-ota": "maintenance" })],
+      items: [item(10, "scraper-repair:tokyo-ota", [LABELS.base, LABELS.queued])],
+    })
+  );
+  assert.deepEqual(ops, []);
+});
+
+test("最新で ok に戻ればメンテ窓のスキップ項目をクローズする", () => {
+  const ops = reconcile(
+    input({
+      summaries: [summary(302, { "tokyo-katsushika": "ok" })],
+      items: [item(11, "maintenance-skip:tokyo-katsushika", [LABELS.base, LABELS.needsHuman])],
+    })
+  );
+  assert.equal(ops.length, 1);
+  assert.ok(ops[0]?.type === "close");
+  assert.equal(ops[0].number, 11);
+});
+
 test("最新で ok に戻れば既存項目をクローズする", () => {
   const ops = reconcile(
     input({

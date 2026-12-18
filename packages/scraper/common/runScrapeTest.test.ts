@@ -6,6 +6,7 @@ import { test } from "node:test";
 
 import type { Page } from "@playwright/test";
 
+import { MaintenanceWindowError } from "./errors.ts";
 import { collectPaginated, recordSkip } from "./paginate.ts";
 import { runScrapeTest } from "./runScrapeTest.ts";
 import type { TransformOutput } from "./types.ts";
@@ -86,6 +87,62 @@ test("prepare 失敗で step=prepare のレコードを書き、例外を再 thr
   assert.equal(json.failedStep, "prepare");
   assert.equal(json.classification, "transient");
   assert.equal(closed.count, 1);
+});
+
+test("メンテ窓の中なら prepare せず、_failures ではなく _skips に記録して MaintenanceWindowError を投げる", async () => {
+  const baseDir = await fs.mkdtemp(path.join(os.tmpdir(), "runscrape-"));
+  let prepared = false;
+  await assert.rejects(
+    runScrapeTest({
+      municipality: "tokyo-test",
+      facility: "施設M",
+      context: {},
+      sourceRef: "tokyo-test/index.ts",
+      page: fakePage({ count: 0 }),
+      baseDir,
+      maintenanceWindowJst: [0, 7],
+      now: new Date("2026-12-06T17:15:00Z"),
+      prepare: async () => {
+        prepared = true;
+        return fakePage({ count: 0 });
+      },
+      extract: async () => [1],
+      transform: async () => validOutput,
+      persist: async () => {},
+    }),
+    MaintenanceWindowError
+  );
+  assert.equal(prepared, false);
+  const json = JSON.parse(
+    await fs.readFile(path.join(baseDir, "tokyo-test", "_skips", "施設M.json"), "utf8")
+  );
+  assert.equal(json.municipality, "tokyo-test");
+  assert.equal(json.facility, "施設M");
+  assert.match(json.reason, /0:00-7:00 JST/);
+  await assert.rejects(() => fs.access(path.join(baseDir, "tokyo-test", "_failures")));
+});
+
+test("サイトが休止ページを返して MaintenanceWindowError になったときも _skips に記録する", async () => {
+  const baseDir = await fs.mkdtemp(path.join(os.tmpdir(), "runscrape-"));
+  await assert.rejects(
+    runScrapeTest({
+      municipality: "tokyo-test",
+      facility: "施設N",
+      context: {},
+      sourceRef: "tokyo-test/index.ts",
+      page: fakePage({ count: 0 }),
+      baseDir,
+      prepare: async () => {
+        throw new MaintenanceWindowError("システム休止: site under maintenance");
+      },
+      extract: async () => [1],
+      transform: async () => validOutput,
+      persist: async () => {},
+    }),
+    MaintenanceWindowError
+  );
+  await fs.access(path.join(baseDir, "tokyo-test", "_skips", "施設N.json"));
+  await assert.rejects(() => fs.access(path.join(baseDir, "tokyo-test", "_failures")));
 });
 
 test("extract が空配列なら step=extract・classification=unknown で捕捉する", async () => {

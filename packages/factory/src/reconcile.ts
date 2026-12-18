@@ -82,6 +82,7 @@ function scraperDesired(summaries: readonly RunSummary[]): {
       const reason = `run ${latest.runId}（${latest.runUrl}）で ${m.municipality} は全シャード成功したためクローズする。`;
       resolved.push({ key: `scraper-repair:${m.municipality}`, reason });
       resolved.push({ key: `infra:${m.municipality}`, reason });
+      resolved.push({ key: `maintenance-skip:${m.municipality}`, reason });
       continue;
     }
     const facilities =
@@ -103,6 +104,23 @@ function scraperDesired(summaries: readonly RunSummary[]): {
         state: { consecutive: repairN, lastRunId: latest.runId },
         stateLabel: LABELS.queued,
         assignOwner: false,
+      });
+    }
+    const skipN = consecutive(summaries, m.municipality, ["maintenance"]);
+    if (skipN >= THRESHOLD) {
+      desired.push({
+        key: `maintenance-skip:${m.municipality}`,
+        title: `[factory] メンテ窓のスキップが続いている: ${m.municipality}`,
+        text: [
+          `${m.municipality} の定期実行が ${skipN} 回連続でサイトのメンテナンス窓に当たり、スキップされている。予約データが更新されていない。`,
+          "cron の起動時刻が遅延で窓に入り続けていないか、registry の maintenanceWindowJst が実際の窓より広くないかを確認する。",
+          "",
+          `- スキップした施設: ${facilities}`,
+          `- 最新 run: ${latest.runUrl}`,
+        ].join("\n"),
+        state: { consecutive: skipN, lastRunId: latest.runId },
+        stateLabel: LABELS.needsHuman,
+        assignOwner: true,
       });
     }
     const infraN = consecutive(summaries, m.municipality, ["infra"]);

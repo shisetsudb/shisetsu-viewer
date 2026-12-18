@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { buildRunSummary, parseFailureRecord } from "./runSummary.ts";
-import type { FailureRecordLite, JobInfo } from "./types.ts";
+import { buildRunSummary, parseFailureRecord, parseSkipRecord } from "./runSummary.ts";
+import type { FailureRecordLite, JobInfo, SkipRecordLite } from "./types.ts";
 
 const META = {
   runId: 100,
@@ -17,6 +17,13 @@ const rec = (
   classification: FailureRecordLite["classification"]
 ): FailureRecordLite => ({ municipality, facility, classification });
 
+const skip = (
+  municipality: string,
+  facility: string,
+  shard: string,
+  phase: SkipRecordLite["phase"] = "scrape"
+): SkipRecordLite => ({ municipality, facility, phase, shard });
+
 test("全シャード成功なら ok", () => {
   const s = buildRunSummary(
     META,
@@ -26,6 +33,125 @@ test("全シャード成功なら ok", () => {
   assert.deepEqual(s.municipalities, [
     { municipality: "tokyo-kita", status: "ok", failedFacilities: [] },
   ]);
+});
+
+test("成功したシャードにメンテ窓のスキップがあれば maintenance とし、スキップした施設を並べる", () => {
+  const s = buildRunSummary(
+    META,
+    [
+      job("Scrape tokyo-katsushika (1/2)", "success"),
+      job("Scrape tokyo-katsushika (2/2)", "success"),
+      job("Scrape tokyo-kita (1/1)", "success"),
+    ],
+    [],
+    [
+      skip("tokyo-katsushika", "高砂地区センター", "1/2"),
+      skip("tokyo-katsushika", "青戸地区センター", "2/2"),
+      skip("tokyo-katsushika", "高砂地区センター", "1/2"),
+    ]
+  );
+  assert.deepEqual(s.municipalities, [
+    {
+      municipality: "tokyo-katsushika",
+      status: "maintenance",
+      failedFacilities: ["青戸地区センター", "高砂地区センター"],
+    },
+    { municipality: "tokyo-kita", status: "ok", failedFacilities: [] },
+  ]);
+});
+
+test("失敗したシャードがあればメンテ窓のスキップより失敗の分類を優先する", () => {
+  const s = buildRunSummary(
+    META,
+    [
+      job("Scrape tokyo-ota (1/2)", "success"),
+      job("Scrape tokyo-ota (2/2)", "failure"),
+      job("Retry Scrape tokyo-ota (2/2)", "failure"),
+    ],
+    [rec("tokyo-ota", "大田区民ホール", "structural")],
+    [skip("tokyo-ota", "池上文化センター", "1/2")]
+  );
+  assert.equal(s.municipalities[0]?.status, "structural");
+});
+
+test("retry で成功したシャードの scrape 時のスキップは数えず ok にする", () => {
+  const s = buildRunSummary(
+    META,
+    [
+      job("Scrape tokyo-ota (1/2)", "failure"),
+      job("Retry Scrape tokyo-ota (1/2)", "success"),
+      job("Scrape tokyo-ota (2/2)", "success"),
+    ],
+    [],
+    [skip("tokyo-ota", "池上文化センター", "1/2")]
+  );
+  assert.deepEqual(s.municipalities[0], {
+    municipality: "tokyo-ota",
+    status: "ok",
+    failedFacilities: [],
+  });
+});
+
+test("retry で成功したシャードでも retry 時にスキップした施設は maintenance に数える", () => {
+  const s = buildRunSummary(
+    META,
+    [job("Scrape tokyo-ota (1/2)", "failure"), job("Retry Scrape tokyo-ota (1/2)", "success")],
+    [],
+    [
+      skip("tokyo-ota", "池上文化センター", "1/2"),
+      skip("tokyo-ota", "大森文化センター", "1/2", "retry"),
+    ]
+  );
+  assert.deepEqual(s.municipalities[0], {
+    municipality: "tokyo-ota",
+    status: "maintenance",
+    failedFacilities: ["大森文化センター"],
+  });
+});
+
+test("retry の無いシャードの scrape 時のスキップは maintenance に数える", () => {
+  const s = buildRunSummary(
+    META,
+    [
+      job("Scrape tokyo-ota (1/2)", "failure"),
+      job("Retry Scrape tokyo-ota (1/2)", "success"),
+      job("Scrape tokyo-ota (2/2)", "success"),
+    ],
+    [],
+    [skip("tokyo-ota", "池上文化センター", "2/2")]
+  );
+  assert.equal(s.municipalities[0]?.status, "maintenance");
+});
+
+test("parseSkipRecord は記録からフェーズとシャードを読み、無ければ scrape と null にする", () => {
+  assert.deepEqual(
+    parseSkipRecord({
+      municipality: "a",
+      facility: "b",
+      reason: "r",
+      phase: "retry",
+      shard: "2/3",
+    }),
+    { municipality: "a", facility: "b", phase: "retry", shard: "2/3" }
+  );
+  assert.deepEqual(parseSkipRecord({ municipality: "a", facility: "b" }), {
+    municipality: "a",
+    facility: "b",
+    phase: "scrape",
+    shard: null,
+  });
+  assert.equal(parseSkipRecord({ municipality: "a" }), null);
+  assert.equal(parseSkipRecord(null), null);
+});
+
+test("シャードの分からないスキップは retry の成否にかかわらず maintenance に数える", () => {
+  const s = buildRunSummary(
+    META,
+    [job("Scrape tokyo-ota (1/1)", "failure"), job("Retry Scrape tokyo-ota (1/1)", "success")],
+    [],
+    [{ municipality: "tokyo-ota", facility: "池上文化センター", phase: "scrape", shard: null }]
+  );
+  assert.equal(s.municipalities[0]?.status, "maintenance");
 });
 
 test("scrape で落ちても retry で成功したシャードは ok", () => {

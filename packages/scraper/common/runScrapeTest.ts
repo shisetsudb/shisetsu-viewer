@@ -9,6 +9,7 @@ import {
   resetPaginationEvents,
   type PaginationTruncation,
 } from "./paginate.ts";
+import { writeSkipRecord } from "./skipRecord.ts";
 import { clearTruncationRecord, writeTruncationRecord } from "./truncationRecord.ts";
 import type { TransformOutput } from "./types.ts";
 import { findMissingRooms, validateTransformOutput } from "./validation.ts";
@@ -100,6 +101,17 @@ export async function runScrapeTest<E extends { length: number }>(
       await clearTruncationRecord(target);
     }
   } catch (e) {
+    if (e instanceof MaintenanceWindowError) {
+      console.warn(`[${label}] メンテ窓のためスキップ: ${e.message}`);
+      await writeSkipRecord({
+        municipality,
+        facility,
+        context,
+        reason: e.message,
+        ...(baseDir !== undefined && { baseDir }),
+      });
+      throw e;
+    }
     // extract で throw した場合はまだ drain していない
     if (truncations.length === 0) truncations = drainPaginationEvents();
     const failureContext =

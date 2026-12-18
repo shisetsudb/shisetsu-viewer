@@ -5,6 +5,7 @@ import type {
   MunicipalitySummary,
   RecordClassification,
   RunSummary,
+  SkipRecordLite,
 } from "./types.ts";
 
 // scraper.yml のジョブ名。prepare_retry も同じ形を前提にしている。
@@ -26,6 +27,18 @@ export function parseFailureRecord(value: unknown): FailureRecordLite | null {
   return { municipality, facility, classification: classification as RecordClassification };
 }
 
+export function parseSkipRecord(value: unknown): SkipRecordLite | null {
+  if (typeof value !== "object" || value === null) return null;
+  const { municipality, facility, phase, shard } = value as Record<string, unknown>;
+  if (typeof municipality !== "string" || typeof facility !== "string") return null;
+  return {
+    municipality,
+    facility,
+    phase: phase === "retry" ? "retry" : "scrape",
+    shard: typeof shard === "string" ? shard : null,
+  };
+}
+
 function statusFromRecords(records: readonly FailureRecordLite[]): MunicipalityStatus {
   if (records.some((r) => r.classification === "infra")) return "infra";
   if (records.some((r) => r.classification === "structural")) return "structural";
@@ -40,7 +53,8 @@ function statusFromRecords(records: readonly FailureRecordLite[]): MunicipalityS
 export function buildRunSummary(
   meta: { runId: number; runUrl: string; createdAt: string },
   jobs: readonly JobInfo[],
-  records: readonly FailureRecordLite[]
+  records: readonly FailureRecordLite[],
+  skips: readonly SkipRecordLite[] = []
 ): RunSummary {
   const retryConclusion = new Map<string, string | null>();
   for (const job of jobs) {
@@ -60,8 +74,22 @@ export function buildRunSummary(
     failed.add(municipality);
   }
 
+  // retry はシャードを丸ごと取り直すので、retry で成功したシャードの scrape 時のスキップはもう古い
+  const liveSkips = skips.filter(
+    (r) => r.phase === "retry" || retryConclusion.get(`${r.municipality}#${r.shard}`) !== "success"
+  );
+
   const summaries = [...municipalities].sort().map((municipality): MunicipalitySummary => {
-    if (!failed.has(municipality)) return { municipality, status: "ok", failedFacilities: [] };
+    if (!failed.has(municipality)) {
+      // 窓に当たったシャードもジョブは成功するので、ok と区別しないとデータが古いまま気づけない
+      const skipped = [
+        ...new Set(liveSkips.filter((r) => r.municipality === municipality).map((r) => r.facility)),
+      ].sort();
+      if (skipped.length > 0) {
+        return { municipality, status: "maintenance", failedFacilities: skipped };
+      }
+      return { municipality, status: "ok", failedFacilities: [] };
+    }
     const own = records.filter((r) => r.municipality === municipality);
     return {
       municipality,

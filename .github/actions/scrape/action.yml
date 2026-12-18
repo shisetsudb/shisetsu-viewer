@@ -125,6 +125,8 @@ runs:
         # dispatch で自治体を指定した場合は registry の CI 除外（scraperCiExcluded）を解除する
         SCRAPER_FORCE_INCLUDE: ${{ inputs.municipality }}
         SCRAPER_PROXY: ${{ steps.jp-proxy.outputs.viaJpProxy == 'true' && 'http://127.0.0.1:8888' || '' }}
+        SCRAPER_PHASE: ${{ inputs.phase }}
+        SCRAPER_SHARD: ${{ inputs.shardIndex }}/${{ inputs.shardTotal }}
       run: |
         # 位置引数はファイルパスへの正規表現。末尾 `/` でディレクトリ境界に固定する
         # （付けないと tokyo-kita が tokyo-kita-genkiplaza にも一致する）
@@ -159,6 +161,31 @@ runs:
         API_ENDPOINT: ${{ env.API_ENDPOINT }}
       run: |
         node tools/updateReservations.ts ${{ inputs.municipality }}
+    - name: Report maintenance skips
+      if: ${{ always() }}
+      shell: bash
+      working-directory: packages/scraper
+      run: |
+        shopt -s nullglob
+        files=(test-results/*/_skips/*.json)
+        if [ ${#files[@]} -gt 0 ]; then
+          jq -r '"::notice title=メンテ窓のためスキップ::\(.municipality) \(.facility): \(.reason)"' "${files[@]}"
+          {
+            echo "## メンテ窓のためスキップ"
+            echo
+            jq -r '"- \(.municipality) \(.facility): \(.reason)"' "${files[@]}"
+            echo
+          } >> "${GITHUB_STEP_SUMMARY}"
+        fi
+    - name: Upload skip records
+      if: ${{ always() }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: skips-${{ inputs.phase }}-${{ inputs.municipality }}-${{ inputs.shardIndex }}-${{ inputs.shardTotal }}
+        path: packages/scraper/test-results/*/_skips/
+        if-no-files-found: ignore
+        overwrite: true
+        retention-days: 7
     - name: Upload failure records
       if: ${{ always() }}
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
