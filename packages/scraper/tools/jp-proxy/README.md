@@ -1,6 +1,6 @@
 # 国内 proxy（Cloudflare Tunnel + tinyproxy）のセットアップ
 
-tokyo-sumida・tokyo-toshima・tokyo-taito・tokyo-adachi・tokyo-kita-cocokita・tokyo-suginami-koukaidou はサイト側が GitHub Actions からの接続を遮断しているため、
+tokyo-sumida・tokyo-toshima・tokyo-taito・tokyo-adachi・tokyo-kita-cocokita・tokyo-suginami-koukaidou・tokyo-katsushika-symphony-hills はサイト側が GitHub Actions からの接続を遮断しているため、
 CI は Cloudflare Tunnel で Mac の tinyproxy に接続し、住宅 IP からスクレイプする。
 
 Cloudflare が担うのは「CI ランナーから Mac の 8888 番へ到達する経路」だけである。
@@ -49,6 +49,7 @@ GH Actions runner
    ^shisetsu\.city\.taito\.lg\.jp$
    ^k5\.p-kashikan\.jp$
    ^k3\.p-kashikan\.jp$
+   ^reserve\.aserv\.jp$
    ```
 
    proxy 経由の自治体を増やすときは、この filter に 1 行追加する。

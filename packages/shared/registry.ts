@@ -1092,6 +1092,7 @@ export const RESERVATION_SYSTEMS = {
     label: "かつしかシンフォニーヒルズ・リリオホール",
     url: "https://reserve.aserv.jp/k-mil/",
     scraped: true,
+    scraperViaJpProxy: true,
   },
   "tokyo-itabashi": {
     key: "tokyo-itabashi",
