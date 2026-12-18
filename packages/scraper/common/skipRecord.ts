@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { recordSlug } from "./captureFailure.ts";
 
-export interface SkipRecord {
+interface SkipRecord {
   readonly municipality: string;
   readonly facility: string;
   readonly reason: string;
