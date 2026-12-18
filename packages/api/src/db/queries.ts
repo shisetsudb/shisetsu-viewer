@@ -1,5 +1,6 @@
 import {
   getReservationSystem,
+  NOTIFICATION_DIVISIONS,
   type BuildingDetail,
   type BuildingDto,
   type BuildingsQueryParams,
@@ -13,6 +14,7 @@ import {
   type ReservationSearchQueryParams,
   type Hall,
   type Holiday,
+  type NotificationRule,
   type ScrapeRun,
   type UsageFeeEntry,
 } from "@shisetsu-viewer/shared";
@@ -587,6 +589,22 @@ export async function searchReservations(
   }
 
   const sql = `
+    ${SEARCH_SELECT}
+    WHERE ${conditions.join(" AND ")}
+    ORDER BY r.date, r.institution_id
+    LIMIT ?`;
+  return fetchPage(
+    db,
+    sql,
+    args,
+    limit,
+    (row: SearchRow) => toSearchHit(row, since),
+    (last) => ({ date: last.date, institution_id: last.institution_id })
+  );
+}
+
+// 先頭の ? は IS_HOLIDAY_EXPR が使う祝日配列
+const SEARCH_SELECT = `
     SELECT r.institution_id, r.date, r.reservation, r.updated_at,
            r.has_morning_vacancy AS is_morning_vacant, r.has_afternoon_vacancy AS is_afternoon_vacant,
            r.has_evening_vacancy AS is_evening_vacant,
@@ -598,30 +616,69 @@ export async function searchReservations(
            b.reservation_system AS i_reservation_system
     FROM reservations r
     JOIN institutions i ON i.id = r.institution_id
-    JOIN buildings b ON b.id = i.building_id
-    WHERE ${conditions.join(" AND ")}
-    ORDER BY r.date, r.institution_id
-    LIMIT ?`;
-  return fetchPage(
-    db,
-    sql,
-    args,
-    limit,
-    (row: SearchRow) => ({
-      reservation: toReservationDto(row, since),
-      institution: {
-        id: row.i_id,
-        building_id: row.i_building_id,
-        municipality: row.i_municipality,
-        building: row.i_building,
-        institution: row.i_institution,
-        institution_size: row.i_institution_size,
-        division_labels: parseJsonObject(row.i_division_labels),
-        reservation_system: row.i_reservation_system,
-      },
-    }),
-    (last) => ({ date: last.date, institution_id: last.institution_id })
-  );
+    JOIN buildings b ON b.id = i.building_id`;
+
+function toSearchHit(row: SearchRow, since: string): ReservationSearchHit {
+  return {
+    reservation: toReservationDto(row, since),
+    institution: {
+      id: row.i_id,
+      building_id: row.i_building_id,
+      municipality: row.i_municipality,
+      building: row.i_building,
+      institution: row.i_institution,
+      institution_size: row.i_institution_size,
+      division_labels: parseJsonObject(row.i_division_labels),
+      reservation_system: row.i_reservation_system,
+    },
+  };
+}
+
+const MAX_NEW_VACANCIES = 100;
+
+// 予約の差分から出す。施設で先に絞るのは、日付インデックスから入ると全自治体の未来の行を読むため。
+export async function listNewVacancies(
+  db: D1Database,
+  rules: NotificationRule[],
+  today: string,
+  holidays: string[]
+): Promise<ReservationSearchHit[]> {
+  if (rules.length === 0) return [];
+  const since = newlyVacantSince();
+  const statements = rules.map((rule) => {
+    const divisions = rule.divisions.length > 0 ? rule.divisions : NOTIFICATION_DIVISIONS;
+    const conditions = [
+      `r.institution_id IN (
+         SELECT i2.id FROM institutions i2 JOIN buildings b2 ON b2.id = i2.building_id
+         WHERE b2.municipality = ?${rule.institution_id ? " AND i2.id = ?" : ""})`,
+      `r.date >= ?`,
+      `(${divisions.map((d) => `(r.is_${d}_vacant = 1 AND r.${d}_vacated_at >= ?)`).join(" OR ")})`,
+    ];
+    const args: unknown[] = [JSON.stringify(holidays), rule.municipality];
+    if (rule.institution_id) args.push(rule.institution_id);
+    args.push(today, ...divisions.map(() => since));
+    if (rule.weekdays.length > 0) {
+      conditions.push(
+        `CAST(strftime('%w', r.date) AS INTEGER) IN (${placeholders(rule.weekdays.length)})`
+      );
+      args.push(...rule.weekdays);
+    }
+    return db
+      .prepare(`${SEARCH_SELECT} WHERE ${conditions.join(" AND ")} LIMIT ?`)
+      .bind(...args, MAX_NEW_VACANCIES);
+  });
+  const results = await db.batch<SearchRow>(statements);
+  const hits = new Map<string, ReservationSearchHit>();
+  for (const row of results.flatMap((r) => r.results)) {
+    hits.set(`${row.institution_id}/${row.date}`, toSearchHit(row, since));
+  }
+  return [...hits.values()]
+    .sort(
+      (a, b) =>
+        a.reservation.date.localeCompare(b.reservation.date) ||
+        a.institution.id.localeCompare(b.institution.id)
+    )
+    .slice(0, MAX_NEW_VACANCIES);
 }
 
 /**

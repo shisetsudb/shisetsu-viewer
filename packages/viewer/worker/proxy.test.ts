@@ -1,8 +1,20 @@
 import { describe, expect, it } from "vitest";
 
-import { isAllowedApiPath, proxyToApi } from "./proxy.ts";
+import { allowedMethods, isAllowedApiPath, proxyToApi } from "./proxy.ts";
 
 describe("isAllowedApiPath", () => {
+  it("通知条件と新着の空きを許可する", () => {
+    expect(isAllowedApiPath("/v1/me/notification-rules")).toBe(true);
+    expect(isAllowedApiPath("/v1/me/new-vacancies")).toBe(true);
+    expect(isAllowedApiPath("/v1/me")).toBe(false);
+  });
+
+  it("書き込みは通知条件の PUT と DELETE だけ", () => {
+    expect(allowedMethods("/v1/me/notification-rules")).toEqual(["GET", "PUT", "DELETE"]);
+    expect(allowedMethods("/v1/me/new-vacancies")).toEqual(["GET"]);
+    expect(allowedMethods("/v1/reservations/search")).toEqual(["GET"]);
+  });
+
   it("読み取り 8 経路を許可する", () => {
     expect(isAllowedApiPath("/v1/institutions")).toBe(true);
     expect(isAllowedApiPath("/v1/institutions/abc-123")).toBe(true);
@@ -120,6 +132,23 @@ describe("proxyToApi", () => {
     });
 
     expect(capture.request?.headers.get("CF-Connecting-IP")).toBe("203.0.113.7");
+  });
+
+  it("PUT はメソッドと本文を引き継ぐ", async () => {
+    const capture: { request?: Request } = {};
+    await proxyToApi({
+      api: stubApi(capture),
+      request: new Request("https://app.test/api/v1/me/notification-rules", {
+        method: "PUT",
+        body: JSON.stringify({ items: [] }),
+      }),
+      apiPath: "/v1/me/notification-rules",
+      token: "jwt-token",
+    });
+
+    expect(capture.request?.method).toBe("PUT");
+    expect(capture.request?.headers.get("Content-Type")).toBe("application/json");
+    expect(await capture.request?.json()).toEqual({ items: [] });
   });
 
   it("api の応答をそのまま返す", async () => {

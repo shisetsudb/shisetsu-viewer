@@ -167,3 +167,19 @@ export interface ReservationSearchQueryParams {
   limit?: number | undefined;
   cursor?: string | undefined;
 }
+
+export const NOTIFICATION_DIVISIONS = ["morning", "afternoon", "evening"] as const;
+export type NotificationDivision = (typeof NOTIFICATION_DIVISIONS)[number];
+export const MAX_NOTIFICATION_RULES = 10;
+
+/** weekdays は 0=日〜6=土。空配列は全曜日、divisions の空配列は全時間帯 */
+export interface NotificationRule {
+  municipality: string; // MUNICIPALITY_*
+  institution_id: string | null;
+  weekdays: number[];
+  divisions: NotificationDivision[];
+}
+
+export interface NotificationRules {
+  items: NotificationRule[];
+}
