@@ -1100,6 +1100,7 @@ export const RESERVATION_SYSTEMS = {
     label: "ITA-リザーブ",
     url: "https://www.itabashi-shisetsu-yoyaku.jp/eshisetsu/menu/Welcome.cgi",
     scraped: true,
+    maintenanceWindowJst: [2, 5],
   },
   "tokyo-taito": {
     key: "tokyo-taito",
