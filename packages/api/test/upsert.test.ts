@@ -126,6 +126,15 @@ const readVacatedAt = () =>
     .bind(INST_ID)
     .first<{ m: string | null; a: string | null; e: string | null }>();
 
+const afternoonRow = (one: string, two: string) => ({
+  institution_id: INST_ID,
+  date: "2026-08-01",
+  reservation: {
+    RESERVATION_DIVISION_AFTERNOON_ONE: one,
+    RESERVATION_DIVISION_AFTERNOON_TWO: two,
+  },
+});
+
 describe("upsertReservations の *_vacated_at", () => {
   it("初めて取得した空き枠には付けない", async () => {
     await upsertReservations(env.DB, [vacancyRow(VACANT, VACANT)]);
@@ -161,16 +170,8 @@ describe("upsertReservations の *_vacated_at", () => {
   });
 
   it("分割枠は片方が空きに変わった時点で付ける", async () => {
-    const afternoon = (one: string, two: string) => ({
-      institution_id: INST_ID,
-      date: "2026-08-01",
-      reservation: {
-        RESERVATION_DIVISION_AFTERNOON_ONE: one,
-        RESERVATION_DIVISION_AFTERNOON_TWO: two,
-      },
-    });
-    await upsertReservations(env.DB, [afternoon(FILLED, FILLED)]);
-    await upsertReservations(env.DB, [afternoon(VACANT, FILLED)]);
+    await upsertReservations(env.DB, [afternoonRow(FILLED, FILLED)]);
+    await upsertReservations(env.DB, [afternoonRow(VACANT, FILLED)]);
     expect((await readVacatedAt())?.a).not.toBeNull();
   });
 });
