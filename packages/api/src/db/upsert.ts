@@ -6,8 +6,27 @@ export interface UpsertResult {
 
 const NOW = `strftime('%Y-%m-%dT%H:%M:%fZ', 'now')`;
 
-const VACATED = (division: "morning" | "afternoon" | "evening") =>
-  `(excluded.is_${division}_vacant AND NOT reservations.is_${division}_vacant)`;
+const slotPaths = (division: string) =>
+  ["", "_ONE", "_TWO"].map((slot) => `'$.RESERVATION_DIVISION_${division}${slot}'`);
+
+// コマの構成が同じ行だけコマごとに比べる。has_*_vacancy の 0→1 だけでは空きのコマの入れ替わりを取りこぼし、
+// コマごとだけでは午後 → 午後1/2 の切り替えで、無かったコマが「空いた」扱いになり既存の空きに一斉に付く。
+const VACATED = (division: "morning" | "afternoon" | "evening") => {
+  const paths = slotPaths(division.toUpperCase());
+  const sameSlots = paths
+    .map(
+      (p) => `(excluded.reservation ->> ${p} IS NULL) = (reservations.reservation ->> ${p} IS NULL)`
+    )
+    .join(" AND ");
+  const slotVacated = paths
+    .map(
+      (p) => `(excluded.reservation ->> ${p} = 'RESERVATION_STATUS_VACANT'
+        AND reservations.reservation ->> ${p} IS NOT 'RESERVATION_STATUS_VACANT')`
+    )
+    .join(" OR ");
+  return `(CASE WHEN ${sameSlots} THEN (${slotVacated})
+    ELSE (excluded.has_${division}_vacancy AND NOT reservations.has_${division}_vacancy) END)`;
+};
 
 function rowsWritten(result: D1Response): number {
   return result.meta.rows_written ?? result.meta.changes ?? 0;

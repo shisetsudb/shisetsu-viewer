@@ -1,11 +1,13 @@
 import { defineScraper } from "../common/defineScraper.ts";
 import type { Division, Status } from "../common/types.ts";
-import { webrGrandHooks, type WebrGrandTarget } from "../engines/webrGrand.ts";
+import { webrGrandSlotHooks, type WebrGrandTarget } from "../engines/webrGrand.ts";
 
 export const DIVISION_MAP: Record<string, Division> = {
   "": "RESERVATION_DIVISION_INVALID",
   午前: "RESERVATION_DIVISION_MORNING",
   午後: "RESERVATION_DIVISION_AFTERNOON",
+  午後１: "RESERVATION_DIVISION_AFTERNOON_ONE",
+  午後２: "RESERVATION_DIVISION_AFTERNOON_TWO",
   夜間: "RESERVATION_DIVISION_EVENING",
 };
 
@@ -72,8 +74,9 @@ export const scraper = defineScraper({
   targets,
   horizon: { startOffsetDays: 1, monthsAhead: 7, unit: "twoWeeks" },
   facility: (t) => t.facilityName,
-  ...webrGrandHooks({
+  ...webrGrandSlotHooks({
     baseUrl: "https://resv.city.meguro.tokyo.jp/Web/Home/WgR_ModeSelect",
+    maxSelection: 10,
     categoryMap: CATEGORY_MAP,
     divisionMap: DIVISION_MAP,
     statusMap: STATUS_MAP,

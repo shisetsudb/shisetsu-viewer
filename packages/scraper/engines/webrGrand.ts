@@ -338,11 +338,24 @@ async function readSlotTables(page: Page): Promise<WebrGrandSlotTable[]> {
       )
     )
   );
-  return tables.flatMap(([header, ...rows]) => {
-    const date = slotDateToISO(header?.[0] ?? "");
-    if (!header || !date) return [];
-    return [{ date, header: header.slice(1).map(normalizeSlotHeader), rows }];
+  return tables.flatMap((cells) => {
+    const table = toSlotTable(cells);
+    return table ? [table] : [];
   });
+}
+
+const CAPACITY = "定員";
+
+export function toSlotTable([header, ...rows]: readonly string[][]): WebrGrandSlotTable | null {
+  const date = slotDateToISO(header?.[0] ?? "");
+  if (!header || !date) return null;
+  const keep = header.map((h, i) => i === 0 || h !== CAPACITY);
+  const pick = (cells: readonly string[]) => cells.filter((_, i) => keep[i] ?? true);
+  return {
+    date,
+    header: pick(header).slice(1).map(normalizeSlotHeader),
+    rows: rows.map(pick),
+  };
 }
 
 async function fetchSlotTables(

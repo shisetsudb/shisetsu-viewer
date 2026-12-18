@@ -504,7 +504,8 @@ export async function listInstitutionReservations(
   }
   const sql = `
     SELECT institution_id, date, reservation,
-           is_morning_vacant, is_afternoon_vacant, is_evening_vacant, updated_at,
+           has_morning_vacancy AS is_morning_vacant, has_afternoon_vacancy AS is_afternoon_vacant,
+           has_evening_vacancy AS is_evening_vacant, updated_at,
            morning_vacated_at, afternoon_vacated_at, evening_vacated_at,
            ${IS_HOLIDAY_EXPR("date")} AS is_holiday
     FROM reservations
@@ -554,9 +555,9 @@ export async function searchReservations(
     args.push(JSON.stringify(holidays));
   }
   const vacancyFilters: [boolean | undefined, string][] = [
-    [params.isMorningVacant, "r.is_morning_vacant"],
-    [params.isAfternoonVacant, "r.is_afternoon_vacant"],
-    [params.isEveningVacant, "r.is_evening_vacant"],
+    [params.isMorningVacant, "r.has_morning_vacancy"],
+    [params.isAfternoonVacant, "r.has_afternoon_vacancy"],
+    [params.isEveningVacant, "r.has_evening_vacancy"],
   ];
   for (const [flag, column] of vacancyFilters) {
     if (flag === true) {
@@ -587,7 +588,8 @@ export async function searchReservations(
 
   const sql = `
     SELECT r.institution_id, r.date, r.reservation, r.updated_at,
-           r.is_morning_vacant, r.is_afternoon_vacant, r.is_evening_vacant,
+           r.has_morning_vacancy AS is_morning_vacant, r.has_afternoon_vacancy AS is_afternoon_vacant,
+           r.has_evening_vacancy AS is_evening_vacant,
            r.morning_vacated_at, r.afternoon_vacated_at, r.evening_vacated_at,
            ${IS_HOLIDAY_EXPR("r.date")} AS is_holiday,
            i.id AS i_id, i.building_id AS i_building_id, b.municipality AS i_municipality,

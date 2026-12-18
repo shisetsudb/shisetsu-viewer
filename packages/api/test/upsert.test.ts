@@ -126,6 +126,20 @@ const readVacatedAt = () =>
     .bind(INST_ID)
     .first<{ m: string | null; a: string | null; e: string | null }>();
 
+const singleAfternoonRow = (status: string) => ({
+  institution_id: INST_ID,
+  date: "2026-08-01",
+  reservation: { RESERVATION_DIVISION_AFTERNOON: status },
+});
+const afternoonRow = (one: string, two: string) => ({
+  institution_id: INST_ID,
+  date: "2026-08-01",
+  reservation: {
+    RESERVATION_DIVISION_AFTERNOON_ONE: one,
+    RESERVATION_DIVISION_AFTERNOON_TWO: two,
+  },
+});
+
 describe("upsertReservations の *_vacated_at", () => {
   it("初めて取得した空き枠には付けない", async () => {
     await upsertReservations(env.DB, [vacancyRow(VACANT, VACANT)]);
@@ -158,6 +172,42 @@ describe("upsertReservations の *_vacated_at", () => {
     await new Promise((resolve) => setTimeout(resolve, 5));
     await upsertReservations(env.DB, [vacancyRow(VACANT, "RESERVATION_STATUS_STATUS_2")]);
     expect(await readVacatedAt()).toEqual(first);
+  });
+
+  it("分割枠は片方が空きに変わった時点で付ける", async () => {
+    await upsertReservations(env.DB, [afternoonRow(FILLED, FILLED)]);
+    await upsertReservations(env.DB, [afternoonRow(VACANT, FILLED)]);
+    expect((await readVacatedAt())?.a).not.toBeNull();
+  });
+
+  it("分割枠の片方が空いたまま、もう片方が空いたときにも付ける", async () => {
+    await upsertReservations(env.DB, [afternoonRow(VACANT, FILLED)]);
+    await upsertReservations(env.DB, [afternoonRow(VACANT, VACANT)]);
+    expect((await readVacatedAt())?.a).not.toBeNull();
+  });
+
+  it("午後から午後1・午後2 への切り替えでは、空いたままの枠に付けない", async () => {
+    await upsertReservations(env.DB, [singleAfternoonRow(VACANT)]);
+    await upsertReservations(env.DB, [afternoonRow(VACANT, FILLED)]);
+    expect((await readVacatedAt())?.a).toBeNull();
+  });
+
+  it("午後1・午後2 から午後への巻き戻しでは、空いたままの枠に付けない", async () => {
+    await upsertReservations(env.DB, [afternoonRow(VACANT, FILLED)]);
+    await upsertReservations(env.DB, [singleAfternoonRow(VACANT)]);
+    expect((await readVacatedAt())?.a).toBeNull();
+  });
+
+  it("コマの構成が変わり、埋まっていた午後が空いたときは付ける", async () => {
+    await upsertReservations(env.DB, [singleAfternoonRow(FILLED)]);
+    await upsertReservations(env.DB, [afternoonRow(FILLED, VACANT)]);
+    expect((await readVacatedAt())?.a).not.toBeNull();
+  });
+
+  it("分割枠で空いているコマが入れ替わったときにも付ける", async () => {
+    await upsertReservations(env.DB, [afternoonRow(VACANT, FILLED)]);
+    await upsertReservations(env.DB, [afternoonRow(FILLED, VACANT)]);
+    expect((await readVacatedAt())?.a).not.toBeNull();
   });
 });
 
