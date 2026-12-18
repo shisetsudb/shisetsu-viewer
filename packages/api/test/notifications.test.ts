@@ -41,6 +41,20 @@ async function insertReservation(
     .run();
 }
 
+async function insertSplitAfternoon(institutionId: string, date: string, vacatedAt: string) {
+  const reservation = canonicalizeReservation({
+    RESERVATION_DIVISION_MORNING: BOOKED,
+    RESERVATION_DIVISION_AFTERNOON_ONE: VACANT,
+    RESERVATION_DIVISION_AFTERNOON_TWO: BOOKED,
+    RESERVATION_DIVISION_EVENING: BOOKED,
+  });
+  await env.DB.prepare(
+    `INSERT INTO reservations (institution_id, date, reservation, afternoon_vacated_at) VALUES (?, ?, ?, ?)`
+  )
+    .bind(institutionId, date, reservation, vacatedAt)
+    .run();
+}
+
 const recently = () => new Date(Date.now() - 60 * 60 * 1000).toISOString();
 const longAgo = () => new Date(Date.now() - 3 * 86_400_000).toISOString();
 
@@ -60,6 +74,7 @@ beforeAll(async () => {
   await insertReservation(KOUTOU_ROOM, daysFromToday(6), BOOKED, recently());
   await insertReservation(KOUTOU_ROOM, daysFromToday(-2), VACANT, recently());
   await insertReservation(TOSHIMA_ROOM, daysFromToday(3), VACANT, recently());
+  await insertSplitAfternoon(TOSHIMA_ROOM, daysFromToday(8), recently());
 });
 
 async function tokenFor(sub: string, role = "user"): Promise<string> {
@@ -220,6 +235,15 @@ describe("GET /v1/me/new-vacancies", () => {
       { id: KOUTOU_ROOM, date: daysFromToday(3) },
       { id: TOSHIMA_ROOM, date: daysFromToday(3) },
       { id: KOUTOU_HALL, date: daysFromToday(4) },
+      { id: TOSHIMA_ROOM, date: daysFromToday(8) },
     ]);
+  });
+
+  it("2 コマに分かれた時間帯は、片方のコマだけ空いても返す", async () => {
+    const token = await tokenFor("auth0|split");
+    await call("PUT", "/v1/me/notification-rules", token, {
+      items: [rule({ municipality: "MUNICIPALITY_TOSHIMA", divisions: ["afternoon"] })],
+    });
+    expect(await newVacancies(token)).toEqual([{ id: TOSHIMA_ROOM, date: daysFromToday(8) }]);
   });
 });

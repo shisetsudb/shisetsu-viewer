@@ -652,7 +652,7 @@ export async function listNewVacancies(
          SELECT i2.id FROM institutions i2 JOIN buildings b2 ON b2.id = i2.building_id
          WHERE b2.municipality = ?${rule.institution_id ? " AND i2.id = ?" : ""})`,
       `r.date >= ?`,
-      `(${divisions.map((d) => `(r.is_${d}_vacant = 1 AND r.${d}_vacated_at >= ?)`).join(" OR ")})`,
+      `(${divisions.map((d) => `(r.has_${d}_vacancy = 1 AND r.${d}_vacated_at >= ?)`).join(" OR ")})`,
     ];
     const args: unknown[] = [JSON.stringify(holidays), rule.municipality];
     if (rule.institution_id) args.push(rule.institution_id);
