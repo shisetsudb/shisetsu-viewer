@@ -70,11 +70,7 @@ export function parseCalendar(html: string, day: string): AservRoom[] {
   });
 }
 
-async function fetchDay(
-  page: Page,
-  target: AservTarget,
-  date: Date
-): Promise<AservRoom[]> {
+async function fetchDay(page: Page, target: AservTarget, date: Date): Promise<AservRoom[]> {
   // page.request は国内 proxy 経由だと接続をほぼ毎回張り直し、サイトが新しい接続をまれに
   // 応答なしで止めるのに当たる。ブラウザの fetch なら proxy 越しでも接続を使い回す
   const { status, body } = await page.evaluate(
