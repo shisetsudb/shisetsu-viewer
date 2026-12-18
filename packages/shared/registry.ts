@@ -624,6 +624,8 @@ const MEGURO_LABELS = {
   reservationDivision: {
     [ReservationDivision.MORNING]: "午前",
     [ReservationDivision.AFTERNOON]: "午後",
+    [ReservationDivision.AFTERNOON_ONE]: "午後1",
+    [ReservationDivision.AFTERNOON_TWO]: "午後2",
     [ReservationDivision.EVENING]: "夜間",
   },
   feeDivision: {

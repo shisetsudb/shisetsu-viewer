@@ -6,6 +6,7 @@ import {
   keepDatesCoveredByAllDivisions,
   normalizeSlotHeader,
   slotPagesToRawSlots,
+  toSlotTable,
   webrGrandHooks,
 } from "./webrGrand.ts";
 
@@ -202,4 +203,22 @@ test("rooms に無い部屋の行は使わない", () => {
 
 test("時間帯の見出しは空白を詰め、波ダッシュを全角チルダにそろえる", () => {
   assert.equal(normalizeSlotHeader("9:00 〜\n12:00"), "9:00～12:00");
+});
+
+test("時間帯別の表に定員列があれば、見出しと各行から除く", () => {
+  assert.deepEqual(
+    toSlotTable([
+      ["2026年12月18日(金)", "定員", "午前", "午後１", "午後２", "夜間"],
+      ["Ｂ１０２（レクホール）", "21人", "○", "×", "○", "×"],
+    ]),
+    {
+      date: "2026-12-18",
+      header: ["午前", "午後１", "午後２", "夜間"],
+      rows: [["Ｂ１０２（レクホール）", "○", "×", "○", "×"]],
+    }
+  );
+});
+
+test("日付の無い表は時間帯別の表として扱わない", () => {
+  assert.equal(toSlotTable([["2026年12月", "定員", "18/金"]]), null);
 });
