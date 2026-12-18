@@ -3,6 +3,7 @@ import type { Page } from "@playwright/test";
 import { toISODateString } from "../common/dateUtils.ts";
 import { defineScraper } from "../common/defineScraper.ts";
 import { ScrapeStructureError } from "../common/errors.ts";
+import { pagesForHorizon } from "../common/horizon.ts";
 import { collectPaginated } from "../common/paginate.ts";
 import { getCellValue } from "../common/playwrightUtils.ts";
 import { type RawSlot, rawSlotsToOutput } from "../common/reservation.ts";
@@ -34,14 +35,19 @@ export const STATUS_MAP: Record<string, Status> = {
 interface KawasakiTarget {
   facilityName: string;
   roomNames: string[];
+  monthsAhead?: number;
 }
+
+const DEFAULT_MONTHS_AHEAD = 13;
 
 const targets: KawasakiTarget[] = [
   { facilityName: "国際交流センター", roomNames: ["ホール", "レセプションルーム"] },
   { facilityName: "すくらむ２１", roomNames: ["ホール"] },
+  // 音楽ホールの公演利用だけ 18 か月先まで出る。練習室と同じ target だと、練習室も同じ週数を送る
+  { facilityName: "ミューザ川崎シンフォニーホール", roomNames: ["音楽ホール"], monthsAhead: 18 },
   {
     facilityName: "ミューザ川崎シンフォニーホール",
-    roomNames: ["音楽ホール", "市民交流室", "練習室１", "練習室３", "練習室２"],
+    roomNames: ["市民交流室", "練習室１", "練習室３", "練習室２"],
   },
   { facilityName: "川崎市民プラザ", roomNames: ["ステージ", "ふるさと劇場"] },
   { facilityName: "産業振興会館", roomNames: ["ホール"] },
@@ -102,9 +108,22 @@ async function extractWeek(page: Page): Promise<KawasakiWeek> {
 export const scraper = defineScraper({
   municipality: "kanagawa-kawasaki",
   targets,
-  horizon: { startOffsetDays: 0, monthsAhead: 13, unit: "calendarWeek" },
+  horizon: (t) =>
+    pagesForHorizon({
+      startOffsetDays: 0,
+      monthsAhead: t.monthsAhead ?? DEFAULT_MONTHS_AHEAD,
+      unit: "calendarWeek",
+    }),
   facility: (t) => t.facilityName,
-  context: (t) => ({ roomNames: t.roomNames }),
+  title: (t) => `${t.facilityName} ${t.roomNames.join("・")}`,
+  context: (t) => ({ roomName: t.roomNames.join("・"), roomNames: t.roomNames }),
+  outputs: (data, t) => [
+    {
+      fileName: `${t.facilityName}-${t.roomNames.join("・")}`,
+      facilityName: t.facilityName,
+      data,
+    },
+  ],
   expectedRooms: (t) => t.roomNames,
 
   async prepare(page, target) {

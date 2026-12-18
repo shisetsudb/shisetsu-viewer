@@ -1,4 +1,5 @@
 import { defineScraper } from "../common/defineScraper.ts";
+import { pagesForHorizon } from "../common/horizon.ts";
 import type { Division, Status } from "../common/types.ts";
 import { openreafHooks, type OpenreafTarget } from "../engines/openreaf.ts";
 
@@ -32,26 +33,39 @@ export const STATUS_MAP: Record<string, Status> = {
   使用禁止: "RESERVATION_STATUS_STATUS_12",
 };
 
-const targets: OpenreafTarget[] = [
+interface KitaTarget extends OpenreafTarget {
+  monthsAhead?: number;
+}
+
+// サイトが空きを出すのは部屋ごとの抽選月まで
+const HOKUTOPIA_HALL_MONTHS_AHEAD = 13;
+const HALL_MONTHS_AHEAD = 7;
+const DEFAULT_MONTHS_AHEAD = 5;
+
+const targets: KitaTarget[] = [
   {
     facilityName: "赤羽会館",
     roomName: "講堂",
     links: ["集会施設", "赤羽会館", "講堂"],
+    monthsAhead: HALL_MONTHS_AHEAD,
   },
   {
     facilityName: "滝野川会館",
     roomName: "大ホール （平土間）",
     links: ["集会施設", "滝野川会館", "大ホール （平土間）"],
+    monthsAhead: HALL_MONTHS_AHEAD,
   },
   {
     facilityName: "滝野川会館",
     roomName: "大ホール （客席）",
     links: ["集会施設", "滝野川会館", "大ホール （客席）"],
+    monthsAhead: HALL_MONTHS_AHEAD,
   },
   {
     facilityName: "滝野川会館",
     roomName: "小ホール",
     links: ["集会施設", "滝野川会館", "小ホール"],
+    monthsAhead: HALL_MONTHS_AHEAD,
   },
   {
     facilityName: "滝野川会館",
@@ -67,16 +81,19 @@ const targets: OpenreafTarget[] = [
     facilityName: "北とぴあ",
     roomName: "カナリアホール",
     links: ["集会施設", "北とぴあ", "カナリアホール（定員110名）"],
+    monthsAhead: HOKUTOPIA_HALL_MONTHS_AHEAD,
   },
   {
     facilityName: "北とぴあ",
     roomName: "スカイホール",
     links: ["集会施設", "北とぴあ", "スカイホール（定員138名）"],
+    monthsAhead: HOKUTOPIA_HALL_MONTHS_AHEAD,
   },
   {
     facilityName: "北とぴあ",
     roomName: "ドームホール",
     links: ["集会施設", "北とぴあ", "ドームホール（定員150名）"],
+    monthsAhead: HOKUTOPIA_HALL_MONTHS_AHEAD,
   },
   {
     facilityName: "北とぴあ",
@@ -133,7 +150,12 @@ const targets: OpenreafTarget[] = [
 export const scraper = defineScraper({
   municipality: "tokyo-kita",
   targets,
-  horizon: { startOffsetDays: 1, monthsAhead: 5, unit: "day" },
+  horizon: (t) =>
+    pagesForHorizon({
+      startOffsetDays: 1,
+      monthsAhead: t.monthsAhead ?? DEFAULT_MONTHS_AHEAD,
+      unit: "day",
+    }),
   facility: (t) => t.facilityName,
   title: (t) => `${t.facilityName} ${t.roomName}`,
   context: (t) => ({ roomName: t.roomName, links: t.links }),

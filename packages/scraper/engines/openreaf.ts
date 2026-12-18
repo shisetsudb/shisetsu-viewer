@@ -62,6 +62,9 @@ export function mergeBanks(lines: readonly (readonly string[])[]): {
 const NAV_LINK_RE =
   /^(次の一覧|前の一覧|もどる|戻る|メニュー|トップ|ヘルプ|ログイン|申込|色・文字サイズ|文字サイズ)/;
 
+// 抽選月のセルは「抽選(2)」のように応募数が付く。数で別の状態にしない
+const LOTTERY_WITH_COUNT_RE = /^抽選[(（]\d+[)）]$/;
+
 export function stripCapacitySuffix(roomLink: string): string {
   return roomLink.replace(/[（(]定員\s*\d+\s*名[）)]$/, "").trim();
 }
@@ -181,7 +184,7 @@ export function openreafHooks(config: OpenreafConfig): {
           roomName: target.roomName,
           date: toISODateString(date),
           division: header[index] ?? "",
-          status,
+          status: status.replace(LOTTERY_WITH_COUNT_RE, "抽選"),
         }))
       );
       return rawSlotsToOutput(slots, config.divisionMap, config.statusMap);

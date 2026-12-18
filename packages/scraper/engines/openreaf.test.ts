@@ -16,6 +16,7 @@ const hooks = openreafHooks({
     "○": "RESERVATION_STATUS_VACANT",
     "×": "RESERVATION_STATUS_STATUS_2",
     休館: "RESERVATION_STATUS_STATUS_4",
+    抽選: "RESERVATION_STATUS_STATUS_7",
   },
 });
 
@@ -116,6 +117,24 @@ describe("openreaf", () => {
           },
         },
       ]);
+    });
+
+    it("応募数つきの「抽選(n)」は数によらず「抽選」として扱う", () => {
+      const output = hooks.transform(
+        [
+          {
+            date: "令和10年1月5日(水)",
+            header: ["9:00-12:00", "13:00-17:00", "18:00-22:00"],
+            row: ["抽選(0)", "抽選(12)", "抽選（3）"],
+          },
+        ],
+        target
+      );
+      assert.deepEqual(output[0]?.reservation, {
+        RESERVATION_DIVISION_MORNING: "RESERVATION_STATUS_STATUS_7",
+        RESERVATION_DIVISION_AFTERNOON: "RESERVATION_STATUS_STATUS_7",
+        RESERVATION_DIVISION_EVENING: "RESERVATION_STATUS_STATUS_7",
+      });
     });
   });
 });

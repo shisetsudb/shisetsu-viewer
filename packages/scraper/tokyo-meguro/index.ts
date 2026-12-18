@@ -1,4 +1,5 @@
 import { defineScraper } from "../common/defineScraper.ts";
+import { pagesForHorizon } from "../common/horizon.ts";
 import type { Division, Status } from "../common/types.ts";
 import { webrGrandSlotHooks, type WebrGrandTarget } from "../engines/webrGrand.ts";
 
@@ -34,7 +35,13 @@ const CATEGORY_MAP: Record<string, string> = {
   緑が丘文化会館: "社会教育・文化会館",
 };
 
-const targets: WebrGrandTarget[] = [
+interface MeguroTarget extends WebrGrandTarget {
+  monthsAhead?: number;
+}
+
+const DEFAULT_MONTHS_AHEAD = 7;
+
+const targets: MeguroTarget[] = [
   { facilityName: "中小企業センター", rooms: ["ホール"] },
   {
     facilityName: "田道住区センター三田分室",
@@ -49,9 +56,11 @@ const targets: WebrGrandTarget[] = [
     facilityName: "上目黒住区センター",
     rooms: ["Ｂ１０１【旧第１会議室】", "Ｂ１０２（レクホール）", "Ｂ１０３（音楽室）"],
   },
+  // 大ホールだけ 13 か月先まで出る。館ごと伸ばすと、練習室が「－」になった先の週まで送り続ける
+  { facilityName: "めぐろパーシモンホール", rooms: ["大ホール"], monthsAhead: 13 },
   {
     facilityName: "めぐろパーシモンホール",
-    rooms: ["大ホール", "小ホール", "リハーサル室", "第１練習室", "第２練習室", "第３練習室"],
+    rooms: ["小ホール", "リハーサル室", "第１練習室", "第２練習室", "第３練習室"],
   },
   { facilityName: "中目黒ＧＴプラザホール", rooms: ["中目黒ＧＴプラザホール"] },
   {
@@ -69,11 +78,25 @@ const targets: WebrGrandTarget[] = [
   { facilityName: "緑が丘文化会館", rooms: ["３０１（視聴覚室）", "別館２０３（音楽室）"] },
 ];
 
+function roomsLabel(t: MeguroTarget): string {
+  return t.rooms?.join("・") ?? "";
+}
+
 export const scraper = defineScraper({
   municipality: "tokyo-meguro",
   targets,
-  horizon: { startOffsetDays: 1, monthsAhead: 7, unit: "twoWeeks" },
+  horizon: (t) =>
+    pagesForHorizon({
+      startOffsetDays: 1,
+      monthsAhead: t.monthsAhead ?? DEFAULT_MONTHS_AHEAD,
+      unit: "twoWeeks",
+    }),
   facility: (t) => t.facilityName,
+  title: (t) => `${t.facilityName} ${roomsLabel(t)}`,
+  context: (t) => ({ roomName: roomsLabel(t) }),
+  outputs: (data, t) => [
+    { fileName: `${t.facilityName}-${roomsLabel(t)}`, facilityName: t.facilityName, data },
+  ],
   ...webrGrandSlotHooks({
     baseUrl: "https://resv.city.meguro.tokyo.jp/Web/Home/WgR_ModeSelect",
     maxSelection: 10,

@@ -3,6 +3,7 @@ import type { Page } from "@playwright/test";
 import { toISODateString } from "../common/dateUtils.ts";
 import { defineScraper } from "../common/defineScraper.ts";
 import { MaintenanceWindowError, TargetNotFoundError } from "../common/errors.ts";
+import { pagesForHorizon } from "../common/horizon.ts";
 import { collectPaginated } from "../common/paginate.ts";
 import { getCellValue } from "../common/playwrightUtils.ts";
 import { type RawSlot, rawSlotsToOutput } from "../common/reservation.ts";
@@ -39,7 +40,12 @@ interface OtaTarget {
   category: string;
   buildingName: string;
   siteRoomName?: string;
+  monthsAhead?: number;
 }
+
+const DEFAULT_MONTHS_AHEAD = 5;
+const LARGE_HALL_MONTHS_AHEAD = 13;
+const HALL_MONTHS_AHEAD = 7;
 
 const targets: OtaTarget[] = [
   {
@@ -138,30 +144,35 @@ const targets: OtaTarget[] = [
     facilityName: "大田区民ホール・アプリコ",
     roomName: "大ホール",
     category: "ホール",
+    monthsAhead: LARGE_HALL_MONTHS_AHEAD,
     buildingName: "大田区民ホール・アプリコ",
   },
   {
     facilityName: "大田区民ホール・アプリコ",
     roomName: "小ホール",
     category: "ホール",
+    monthsAhead: HALL_MONTHS_AHEAD,
     buildingName: "大田区民ホール・アプリコ",
   },
   {
     facilityName: "大田区民プラザ",
     roomName: "大ホール",
     category: "ホール",
+    monthsAhead: LARGE_HALL_MONTHS_AHEAD,
     buildingName: "大田区民プラザ",
   },
   {
     facilityName: "大田区民プラザ",
     roomName: "小ホール（集会使用）",
     category: "ホール",
+    monthsAhead: HALL_MONTHS_AHEAD,
     buildingName: "大田区民プラザ",
   },
   {
     facilityName: "大田文化の森",
     roomName: "ホール",
     category: "ホール",
+    monthsAhead: HALL_MONTHS_AHEAD,
     buildingName: "大田文化の森",
   },
   {
@@ -243,7 +254,12 @@ async function extractWeek(page: Page): Promise<OtaDay[]> {
 export const scraper = defineScraper({
   municipality: "tokyo-ota",
   targets,
-  horizon: { startOffsetDays: 1, monthsAhead: 5, unit: "day" },
+  horizon: (t) =>
+    pagesForHorizon({
+      startOffsetDays: 1,
+      monthsAhead: t.monthsAhead ?? DEFAULT_MONTHS_AHEAD,
+      unit: "day",
+    }),
   facility: (t) => t.facilityName,
   title: (t) => `${t.facilityName} ${t.roomName}`,
   context: (t) => ({ roomName: t.roomName, category: t.category, buildingName: t.buildingName }),

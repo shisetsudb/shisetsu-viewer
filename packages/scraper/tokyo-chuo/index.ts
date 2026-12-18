@@ -1,4 +1,5 @@
 import { defineScraper } from "../common/defineScraper.ts";
+import { pagesForHorizon } from "../common/horizon.ts";
 import type { Division, Status } from "../common/types.ts";
 import { openreafHooks, type OpenreafTarget } from "../engines/openreaf.ts";
 
@@ -23,7 +24,14 @@ export const STATUS_MAP: Record<string, Status> = {
   抽選確認中: "RESERVATION_STATUS_STATUS_9",
 };
 
-const targets: OpenreafTarget[] = [
+interface ChuoTarget extends OpenreafTarget {
+  monthsAhead?: number;
+}
+
+const HALL_MONTHS_AHEAD = 6;
+const DEFAULT_MONTHS_AHEAD = 5;
+
+const targets: ChuoTarget[] = [
   {
     facilityName: "築地社会教育会館",
     roomName: "音楽室",
@@ -38,21 +46,25 @@ const targets: OpenreafTarget[] = [
     facilityName: "日本橋社会教育会館",
     roomName: "ホール全体（舞台・客席付）",
     links: ["社会教育会館", "日本橋社会教育会館（ホール）", "ホール 全体（舞台・客席付）"],
+    monthsAhead: HALL_MONTHS_AHEAD,
   },
   {
     facilityName: "日本橋社会教育会館",
     roomName: "ホールフロア（床のみ）",
     links: ["社会教育会館", "日本橋社会教育会館（ホール）", "ホール フロア（床のみ）"],
+    monthsAhead: HALL_MONTHS_AHEAD,
   },
   {
     facilityName: "月島社会教育会館",
     roomName: "ホール全体（舞台・客席付）",
     links: ["社会教育会館", "月島社会教育会館（ホール）", "ホール 全体（舞台・客席付）"],
+    monthsAhead: HALL_MONTHS_AHEAD,
   },
   {
     facilityName: "月島社会教育会館",
     roomName: "ホールフロア（床のみ）",
     links: ["社会教育会館", "月島社会教育会館（ホール）", "ホール フロア（床のみ）"],
+    monthsAhead: HALL_MONTHS_AHEAD,
   },
   {
     facilityName: "アートはるみ",
@@ -64,7 +76,12 @@ const targets: OpenreafTarget[] = [
 export const scraper = defineScraper({
   municipality: "tokyo-chuo",
   targets,
-  horizon: { startOffsetDays: 1, monthsAhead: 5, unit: "day" },
+  horizon: (t) =>
+    pagesForHorizon({
+      startOffsetDays: 1,
+      monthsAhead: t.monthsAhead ?? DEFAULT_MONTHS_AHEAD,
+      unit: "day",
+    }),
   facility: (t) => t.facilityName,
   title: (t) => `${t.facilityName} ${t.roomName}`,
   context: (t) => ({ roomName: t.roomName, links: t.links }),
