@@ -198,6 +198,31 @@ describe("listInstitutionReservations", () => {
 });
 
 describe("searchReservations", () => {
+  it("isAfternoonVacant は午後1・午後2 のどちらかが空きの行を返す", async () => {
+    const date = "2027-02-01";
+    await env.DB.prepare(
+      `INSERT INTO reservations (institution_id, date, reservation) VALUES (?, ?, ?)`
+    )
+      .bind(
+        INSTITUTIONS[0].id,
+        date,
+        canonicalizeReservation({
+          RESERVATION_DIVISION_AFTERNOON_ONE: "RESERVATION_STATUS_VACANT",
+          RESERVATION_DIVISION_AFTERNOON_TWO: "RESERVATION_STATUS_STATUS_2",
+        })
+      )
+      .run();
+    const holidays = await loadHolidays(env.DB);
+    const page = await searchReservations(
+      env.DB,
+      { startDate: date, endDate: date, isAfternoonVacant: true },
+      holidays
+    );
+    expect(page.items.map((h) => [h.reservation.date, h.reservation.is_afternoon_vacant])).toEqual([
+      [date, true],
+    ]);
+  });
+
   it("isMorningVacant で空き行だけ返す（JOIN 形状）", async () => {
     const holidays = await loadHolidays(env.DB);
     const page = await searchReservations(
@@ -381,7 +406,7 @@ describe("生成列のセマンティクス（IMMV 同値）", () => {
       .bind(id, date, canonicalizeReservation(reservation))
       .run();
     const row = await env.DB.prepare(
-      `SELECT is_morning_vacant AS m, is_afternoon_vacant AS a, is_evening_vacant AS e
+      `SELECT has_morning_vacancy AS m, has_afternoon_vacancy AS a, has_evening_vacancy AS e
        FROM reservations WHERE institution_id = ? AND date = ?`
     )
       .bind(id, date)
@@ -397,23 +422,25 @@ describe("生成列のセマンティクス（IMMV 同値）", () => {
     });
   });
 
-  it("分割枠は ONE と TWO の両方 VACANT のときだけ vacant", async () => {
+  it("分割枠は ONE と TWO のどちらかが VACANT なら vacant", async () => {
     expect(
-      (
-        await flagsFor({
-          RESERVATION_DIVISION_AFTERNOON_ONE: "RESERVATION_STATUS_VACANT",
-          RESERVATION_DIVISION_AFTERNOON_TWO: "RESERVATION_STATUS_VACANT",
-        })
-      ).a
-    ).toBe(1);
+      await flagsFor({
+        RESERVATION_DIVISION_MORNING_ONE: "RESERVATION_STATUS_STATUS_1",
+        RESERVATION_DIVISION_MORNING_TWO: "RESERVATION_STATUS_VACANT",
+        RESERVATION_DIVISION_AFTERNOON_ONE: "RESERVATION_STATUS_VACANT",
+        RESERVATION_DIVISION_AFTERNOON_TWO: "RESERVATION_STATUS_STATUS_1",
+        RESERVATION_DIVISION_EVENING_ONE: "RESERVATION_STATUS_VACANT",
+      })
+    ).toEqual({ m: 1, a: 1, e: 1 });
+  });
+
+  it("分割枠が両方とも VACANT でなければ vacant でない", async () => {
     expect(
-      (
-        await flagsFor({
-          RESERVATION_DIVISION_AFTERNOON_ONE: "RESERVATION_STATUS_VACANT",
-          RESERVATION_DIVISION_AFTERNOON_TWO: "RESERVATION_STATUS_STATUS_1",
-        })
-      ).a
-    ).toBe(0);
+      await flagsFor({
+        RESERVATION_DIVISION_AFTERNOON_ONE: "RESERVATION_STATUS_STATUS_1",
+        RESERVATION_DIVISION_AFTERNOON_TWO: "RESERVATION_STATUS_STATUS_2",
+      })
+    ).toEqual({ m: 0, a: 0, e: 0 });
   });
 
   it("DIVISION_N のみの自治体は常に 0", async () => {

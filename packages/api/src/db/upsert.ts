@@ -7,7 +7,7 @@ export interface UpsertResult {
 const NOW = `strftime('%Y-%m-%dT%H:%M:%fZ', 'now')`;
 
 const VACATED = (division: "morning" | "afternoon" | "evening") =>
-  `(excluded.is_${division}_vacant AND NOT reservations.is_${division}_vacant)`;
+  `(excluded.has_${division}_vacancy AND NOT reservations.has_${division}_vacancy)`;
 
 function rowsWritten(result: D1Response): number {
   return result.meta.rows_written ?? result.meta.changes ?? 0;

@@ -159,6 +159,20 @@ describe("upsertReservations の *_vacated_at", () => {
     await upsertReservations(env.DB, [vacancyRow(VACANT, "RESERVATION_STATUS_STATUS_2")]);
     expect(await readVacatedAt()).toEqual(first);
   });
+
+  it("分割枠は片方が空きに変わった時点で付ける", async () => {
+    const afternoon = (one: string, two: string) => ({
+      institution_id: INST_ID,
+      date: "2026-08-01",
+      reservation: {
+        RESERVATION_DIVISION_AFTERNOON_ONE: one,
+        RESERVATION_DIVISION_AFTERNOON_TWO: two,
+      },
+    });
+    await upsertReservations(env.DB, [afternoon(FILLED, FILLED)]);
+    await upsertReservations(env.DB, [afternoon(VACANT, FILLED)]);
+    expect((await readVacatedAt())?.a).not.toBeNull();
+  });
 });
 
 const BUILDING_ID = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
