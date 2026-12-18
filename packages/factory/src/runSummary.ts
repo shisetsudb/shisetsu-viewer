@@ -27,20 +27,15 @@ export function parseFailureRecord(value: unknown): FailureRecordLite | null {
   return { municipality, facility, classification: classification as RecordClassification };
 }
 
-// scrape アクションの artifact 名 skips-<phase>-<municipality>-<shardIndex>-<shardTotal>
-const SKIP_ARTIFACT_RE = /^skips-(scrape|retry)-\S+-(\d+)-(\d+)$/;
-
-export function parseSkipRecord(value: unknown, artifactName: string): SkipRecordLite | null {
-  const a = SKIP_ARTIFACT_RE.exec(artifactName);
-  if (a === null) return null;
+export function parseSkipRecord(value: unknown): SkipRecordLite | null {
   if (typeof value !== "object" || value === null) return null;
-  const { municipality, facility } = value as Record<string, unknown>;
+  const { municipality, facility, phase, shard } = value as Record<string, unknown>;
   if (typeof municipality !== "string" || typeof facility !== "string") return null;
   return {
     municipality,
     facility,
-    phase: a[1] === "retry" ? "retry" : "scrape",
-    shard: `${a[2]}/${a[3]}`,
+    phase: phase === "retry" ? "retry" : "scrape",
+    shard: typeof shard === "string" ? shard : null,
   };
 }
 

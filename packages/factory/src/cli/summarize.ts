@@ -1,11 +1,11 @@
 // GH_TOKEN と GH_REPO が要る（手元では gh の認証とカレントリポジトリで代わる）
 import fs from "node:fs";
-import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { gh, ghJson } from "../gh.ts";
+import { readRecords } from "../readRecords.ts";
 import { buildRunSummary, parseFailureRecord, parseSkipRecord } from "../runSummary.ts";
-import type { JobInfo, SkipRecordLite } from "../types.ts";
+import type { JobInfo } from "../types.ts";
 
 const { values } = parseArgs({
   options: {
@@ -24,39 +24,6 @@ if (!runId || !failuresDir || !out) {
     "usage: summarize.ts --run-id <id> --failures-dir <dir> [--skips-dir <dir>] --out <file>"
   );
   process.exit(2);
-}
-
-function readRecords<R>(dir: string, parse: (value: unknown) => R | null): R[] {
-  let entries: fs.Dirent[];
-  try {
-    entries = fs.readdirSync(dir, { withFileTypes: true });
-  } catch {
-    return [];
-  }
-  return entries.flatMap((entry) => {
-    const p = path.join(dir, entry.name);
-    if (entry.isDirectory()) return readRecords(p, parse);
-    if (!entry.name.endsWith(".json")) return [];
-    try {
-      const record = parse(JSON.parse(fs.readFileSync(p, "utf8")));
-      return record === null ? [] : [record];
-    } catch {
-      return [];
-    }
-  });
-}
-
-// 記録のファイル名は施設の slug だけなので、artifact ごとのディレクトリに展開したものを読む
-function readSkipRecords(dir: string): SkipRecordLite[] {
-  let entries: fs.Dirent[];
-  try {
-    entries = fs.readdirSync(dir, { withFileTypes: true });
-  } catch {
-    return [];
-  }
-  return entries
-    .filter((e) => e.isDirectory())
-    .flatMap((e) => readRecords(path.join(dir, e.name), (value) => parseSkipRecord(value, e.name)));
 }
 
 const run = ghJson<{ html_url: string; created_at: string }>([
@@ -78,7 +45,7 @@ const summary = buildRunSummary(
   { runId: Number(runId), runUrl: run.html_url, createdAt: run.created_at },
   jobs,
   readRecords(failuresDir, parseFailureRecord),
-  skipsDir ? readSkipRecords(skipsDir) : []
+  skipsDir ? readRecords(skipsDir, parseSkipRecord) : []
 );
 fs.writeFileSync(out, `${JSON.stringify(summary, null, 2)}\n`);
 

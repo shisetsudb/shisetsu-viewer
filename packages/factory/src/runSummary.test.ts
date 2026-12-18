@@ -123,18 +123,35 @@ test("retry の無いシャードの scrape 時のスキップは maintenance �
   assert.equal(s.municipalities[0]?.status, "maintenance");
 });
 
-test("parseSkipRecord は artifact 名からフェーズとシャードを読み、読めなければ null", () => {
-  const value = { municipality: "tokyo-kita-cocokita", facility: "b", reason: "r" };
-  assert.deepEqual(parseSkipRecord(value, "skips-retry-tokyo-kita-cocokita-2-3"), {
-    municipality: "tokyo-kita-cocokita",
+test("parseSkipRecord は記録からフェーズとシャードを読み、無ければ scrape と null にする", () => {
+  assert.deepEqual(
+    parseSkipRecord({
+      municipality: "a",
+      facility: "b",
+      reason: "r",
+      phase: "retry",
+      shard: "2/3",
+    }),
+    { municipality: "a", facility: "b", phase: "retry", shard: "2/3" }
+  );
+  assert.deepEqual(parseSkipRecord({ municipality: "a", facility: "b" }), {
+    municipality: "a",
     facility: "b",
-    phase: "retry",
-    shard: "2/3",
+    phase: "scrape",
+    shard: null,
   });
-  assert.equal(parseSkipRecord(value, "skips-scrape-tokyo-kita-cocokita-1-3")?.phase, "scrape");
-  assert.equal(parseSkipRecord(value, "failures-scrape-tokyo-kita-1-3"), null);
-  assert.equal(parseSkipRecord({ municipality: "a" }, "skips-scrape-a-1-1"), null);
-  assert.equal(parseSkipRecord(null, "skips-scrape-a-1-1"), null);
+  assert.equal(parseSkipRecord({ municipality: "a" }), null);
+  assert.equal(parseSkipRecord(null), null);
+});
+
+test("シャードの分からないスキップは retry の成否にかかわらず maintenance に数える", () => {
+  const s = buildRunSummary(
+    META,
+    [job("Scrape tokyo-ota (1/1)", "failure"), job("Retry Scrape tokyo-ota (1/1)", "success")],
+    [],
+    [{ municipality: "tokyo-ota", facility: "池上文化センター", phase: "scrape", shard: null }]
+  );
+  assert.equal(s.municipalities[0]?.status, "maintenance");
 });
 
 test("scrape で落ちても retry で成功したシャードは ok", () => {
