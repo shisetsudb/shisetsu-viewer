@@ -1269,6 +1269,42 @@
     "note": ""
   },
   {
+    "id": "b25d342e-d027-40db-b58e-fdd998441626",
+    "building_id": "30a27694-7894-4322-8688-527a47e8ba2a",
+    "institution": "音楽室第2",
+    "institution_kana": "オンガクシツダイ2",
+    "institution_system_name": "音楽室第２",
+    "capacity": 20,
+    "area": 34,
+    "institution_size": "INSTITUTION_SIZE_SMALL",
+    "fee_divisions": [
+      "FEE_DIVISION_ONE_HOUR"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 230,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 230,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.city.edogawa.tokyo.jp/e034/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_seishinchou/guide.html",
+    "layout_image_url": "https://www.city.edogawa.tokyo.jp/e034/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_seishinchou/map.html",
+    "lottery_period": "3ヶ月前抽選",
+    "note": ""
+  },
+  {
     "id": "894bef5c-906f-4a76-8928-fd8ef7e5e550",
     "building_id": "30a27694-7894-4322-8688-527a47e8ba2a",
     "institution": "ホール",
@@ -1963,7 +1999,7 @@
     "building_id": "4c589f5d-2e57-4f72-9e7d-23b76c4ca826",
     "institution": "音楽室第1",
     "institution_kana": "オンガクシツダイ1",
-    "institution_system_name": "音楽室１",
+    "institution_system_name": "音楽室第１（単独利用）",
     "capacity": 24,
     "area": 58,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
@@ -1999,7 +2035,7 @@
     "building_id": "4c589f5d-2e57-4f72-9e7d-23b76c4ca826",
     "institution": "音楽室第2",
     "institution_kana": "オンガクシツダイ2",
-    "institution_system_name": "音楽室２",
+    "institution_system_name": "音楽室第２（単独利用）",
     "capacity": 24,
     "area": 60,
     "institution_size": "INSTITUTION_SIZE_MEDIUM",
@@ -2668,6 +2704,42 @@
     "layout_image_url": "https://www.city.edogawa.tokyo.jp/e031/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_matsue/map.html",
     "lottery_period": "3ヶ月前抽選",
     "note": ""
+  },
+  {
+    "id": "5ed5cf18-74cf-48b6-a235-132ec8c1caec",
+    "building_id": "4afdbfe0-c1f2-4112-b8fd-9064b76b7b95",
+    "institution": "音楽室",
+    "institution_kana": "オンガクシツ",
+    "institution_system_name": "音楽室",
+    "capacity": 15,
+    "area": 40,
+    "institution_size": "INSTITUTION_SIZE_SMALL",
+    "fee_divisions": [
+      "FEE_DIVISION_ONE_HOUR"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 230,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 230,
+        "division": "FEE_DIVISION_ONE_HOUR"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.city.edogawa.tokyo.jp/e031/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_matsue/guide.html",
+    "layout_image_url": "https://www.city.edogawa.tokyo.jp/e031/kuseijoho/gaiyo/shisetsuguide/bunya/bunkachiiki/c_matsue/map.html",
+    "lottery_period": "3ヶ月前抽選",
+    "note": "ピアノは電子ピアノ。エレキギター・太鼓などの演奏不可"
   },
   {
     "id": "fb88389a-92a8-45a1-bef2-194cf1d94597",

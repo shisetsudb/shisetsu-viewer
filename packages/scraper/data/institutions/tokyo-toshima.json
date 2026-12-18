@@ -632,56 +632,50 @@
   {
     "id": "fa732db1-f2e1-4ce7-b241-0fa72f760f6c",
     "building_id": "15fddeca-ef6a-4408-a06a-f9dacd96962a",
-    "institution": "音楽室",
-    "institution_kana": "オンガクシツ",
-    "institution_system_name": "音楽室",
-    "capacity": 50,
-    "area": 79,
-    "institution_size": "INSTITUTION_SIZE_MEDIUM",
-    "fee_divisions": [
-      "FEE_DIVISION_MORNING",
-      "FEE_DIVISION_AFTERNOON",
-      "FEE_DIVISION_EVENING"
-    ],
-    "weekday_usage_fee": [
-      {
-        "fee": 2400,
-        "division": "FEE_DIVISION_MORNING"
-      },
-      {
-        "fee": 3400,
-        "division": "FEE_DIVISION_AFTERNOON"
-      },
-      {
-        "fee": 3400,
-        "division": "FEE_DIVISION_EVENING"
-      }
-    ],
-    "holiday_usage_fee": [
-      {
-        "fee": 2400,
-        "division": "FEE_DIVISION_MORNING"
-      },
-      {
-        "fee": 3400,
-        "division": "FEE_DIVISION_AFTERNOON"
-      },
-      {
-        "fee": 3400,
-        "division": "FEE_DIVISION_EVENING"
-      }
-    ],
+    "institution": "第1音楽室",
+    "institution_kana": "ダイ1オンガクシツ",
+    "institution_system_name": "第１音楽室",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_UNKNOWN",
+    "fee_divisions": [],
+    "weekday_usage_fee": [],
+    "holiday_usage_fee": [],
     "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_available_percussion": "AVAILABILITY_DIVISION_UNKNOWN",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
     "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
-    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNEQUIPPED",
-    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
     "website_url": "https://www.city.toshima.lg.jp/134/bunka/shogai/009982/005246.html",
     "layout_image_url": "",
     "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
-    "note": "改築工事で休館中（2027年春ごろ再開予定）。追加料金で08:30-09:00, 12:00-13:00も予約可能"
+    "note": "改築工事で休館中（2027年2月1日再開予定）。改築後の定員・面積・料金は未公表"
+  },
+  {
+    "id": "acffd014-f6fc-4640-bfef-b40107076cd7",
+    "building_id": "15fddeca-ef6a-4408-a06a-f9dacd96962a",
+    "institution": "第2音楽室",
+    "institution_kana": "ダイ2オンガクシツ",
+    "institution_system_name": "第２音楽室",
+    "capacity": null,
+    "area": null,
+    "institution_size": "INSTITUTION_SIZE_UNKNOWN",
+    "fee_divisions": [],
+    "weekday_usage_fee": [],
+    "holiday_usage_fee": [],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_UNKNOWN",
+    "website_url": "https://www.city.toshima.lg.jp/134/bunka/shogai/009982/005246.html",
+    "layout_image_url": "",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
+    "note": "改築工事で休館中（2027年2月1日再開予定）。改築後の定員・面積・料金は未公表"
   },
   {
     "id": "12e5abfa-5aaa-7040-22f2-051474468465",
@@ -1897,6 +1891,60 @@
     "layout_image_url": "",
     "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
     "note": "追加料金で08:30-09:00, 12:00-13:00も予約可能"
+  },
+  {
+    "id": "222b669d-39ed-45d1-ac70-b6684c41d6ca",
+    "building_id": "5f78a0b4-ce5a-45bf-8b42-43d16178874a",
+    "institution": "防音室",
+    "institution_kana": "ボウオンシツ",
+    "institution_system_name": "防音室",
+    "capacity": 24,
+    "area": 49,
+    "institution_size": "INSTITUTION_SIZE_SMALL",
+    "fee_divisions": [
+      "FEE_DIVISION_MORNING",
+      "FEE_DIVISION_AFTERNOON",
+      "FEE_DIVISION_EVENING"
+    ],
+    "weekday_usage_fee": [
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2300,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 2300,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "holiday_usage_fee": [
+      {
+        "fee": 1700,
+        "division": "FEE_DIVISION_MORNING"
+      },
+      {
+        "fee": 2300,
+        "division": "FEE_DIVISION_AFTERNOON"
+      },
+      {
+        "fee": 2300,
+        "division": "FEE_DIVISION_EVENING"
+      }
+    ],
+    "is_available_strings": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_woodwind": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_brass": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_available_percussion": "AVAILABILITY_DIVISION_UNAVAILABLE",
+    "is_available_practice": "AVAILABILITY_DIVISION_AVAILABLE",
+    "is_equipped_music_stand": "EQUIPMENT_DIVISION_UNKNOWN",
+    "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
+    "website_url": "https://www.toshima-mirai.or.jp/center/e_otsuka/",
+    "layout_image_url": "",
+    "lottery_period": "3ヶ月前20日-2ヶ月前1日抽選（優先団体のみ）、一般団体は1ヶ月前1日10:00から先着",
+    "note": "エレキ楽器・ドラム不可。ピアノはアップライト。追加料金で08:30-09:00, 12:00-13:00も予約可能"
   },
   {
     "id": "006613e6-c010-55e1-44e2-c12f36a3116d",
