@@ -86,7 +86,8 @@ runs:
         chmod +x "${RUNNER_TEMP}/cloudflared"
 
         # 失敗はここで落とす。Playwright まで持ち越すと ERR_CONNECTION_RESET になり、原因を判別できない
-        CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
+        # -f なしなので再試行は 000 と一部の 5xx だけ。403 / 530 はすぐ判定に進む
+        CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 --retry 2 --retry-all-errors \
           -H "CF-Access-Client-Id: ${TUNNEL_SERVICE_TOKEN_ID}" \
           -H "CF-Access-Client-Secret: ${TUNNEL_SERVICE_TOKEN_SECRET}" \
           "https://${JP_PROXY_HOSTNAME}/" || true)
