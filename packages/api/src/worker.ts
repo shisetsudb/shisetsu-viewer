@@ -3,6 +3,7 @@ import {
   getPrimaryReservationSystem,
   getReservationSystem,
   ID_PATTERN,
+  MAX_NOTIFICATION_RULES,
   MAX_RESERVATION_ROWS,
   type UpsertReservationsRequest,
 } from "@shisetsu-viewer/shared";
@@ -11,6 +12,11 @@ import { createLocalJWKSet, type JWTVerifyGetKey } from "jose";
 
 import { authorizeAdmin } from "./auth/adminAuth.ts";
 import {
+  deleteNotificationRules,
+  getNotificationRules,
+  putNotificationRules,
+} from "./db/notificationRules.ts";
+import {
   exportReservations,
   getBuildingDetail,
   getInstitutionDetail,
@@ -18,6 +24,7 @@ import {
   listBuildings,
   listHolidays,
   listInstitutions,
+  listNewVacancies,
   listScrapeRuns,
   loadHolidays,
   searchReservations,
@@ -34,7 +41,9 @@ import {
   BUILDING_ROW,
   HOLIDAY_ROW,
   INSTITUTION_ROW,
+  NOTIFICATION_RULE,
   RESERVATION_ROW,
+  normalizeNotificationRule,
   parseRows,
 } from "./validation.ts";
 
@@ -47,6 +56,7 @@ export interface Env {
   ADMIN_API_KEY?: string;
   // テスト環境では未定義になりうる
   RATE_LIMITER?: RateLimit;
+  NOTIFICATION_WRITE_LIMITER?: RateLimit;
   // テスト専用（本番 wrangler.jsonc には無い）
   TEST_JWKS_JSON?: string;
   TEST_GITHUB_JWKS_JSON?: string;
@@ -241,6 +251,78 @@ async function handleSearch(
   return json(page, { headers: { "Cache-Control": PRIVATE_CACHE } });
 }
 
+function authorizedSub(request: Request, principal: Principal | null): Response | string {
+  const denied = authorizeUser(request, principal);
+  if (denied) return denied;
+  return principal?.sub ?? error(403, "subject required");
+}
+
+function todayInTokyo(): string {
+  return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+async function handleGetNotificationRules(
+  request: Request,
+  principal: Principal | null,
+  env: Env
+): Promise<Response> {
+  const sub = authorizedSub(request, principal);
+  if (typeof sub !== "string") return sub;
+  const items = await getNotificationRules(env.DB, sub);
+  return json({ items }, { headers: { "Cache-Control": PRIVATE_CACHE } });
+}
+
+// 1 人が保存を連打すると D1 の日次書き込み枠を食うので、読み取りより厳しく数える。
+async function handlePutNotificationRules(
+  request: Request,
+  principal: Principal | null,
+  env: Env
+): Promise<Response> {
+  const sub = authorizedSub(request, principal);
+  if (typeof sub !== "string") return sub;
+  if (env.NOTIFICATION_WRITE_LIMITER) {
+    const { success } = await env.NOTIFICATION_WRITE_LIMITER.limit({ key: sub });
+    if (!success) {
+      return json(
+        { error: "rate limit exceeded" },
+        { status: 429, headers: { "Retry-After": "60" } }
+      );
+    }
+  }
+  const body = (await request.json().catch(() => null)) as { items?: unknown } | null;
+  if (!body || !Array.isArray(body.items)) return error(400, "invalid body");
+  if (body.items.length > MAX_NOTIFICATION_RULES) return error(400, "too many rules");
+  const parsed = parseRows(body.items, NOTIFICATION_RULE);
+  if ("error" in parsed) return error(400, parsed.error);
+  const items = parsed.rows.map(normalizeNotificationRule);
+  await putNotificationRules(env.DB, sub, items);
+  return json({ items }, { headers: { "Cache-Control": PRIVATE_CACHE } });
+}
+
+async function handleDeleteNotificationRules(
+  request: Request,
+  principal: Principal | null,
+  env: Env
+): Promise<Response> {
+  const sub = authorizedSub(request, principal);
+  if (typeof sub !== "string") return sub;
+  await deleteNotificationRules(env.DB, sub);
+  return new Response(null, { status: 204 });
+}
+
+async function handleNewVacancies(
+  request: Request,
+  principal: Principal | null,
+  env: Env
+): Promise<Response> {
+  const sub = authorizedSub(request, principal);
+  if (typeof sub !== "string") return sub;
+  const rules = await getNotificationRules(env.DB, sub);
+  const holidays = rules.length > 0 ? await loadHolidays(env.DB) : [];
+  const items = await listNewVacancies(env.DB, rules, todayInTokyo(), holidays);
+  return json({ items }, { headers: { "Cache-Control": PRIVATE_CACHE } });
+}
+
 async function handleScrapeRuns(env: Env): Promise<Response> {
   const items = await listScrapeRuns(env.DB);
   return json({ items }, { headers: { "Cache-Control": PUBLIC_CACHE } });
@@ -376,6 +458,10 @@ async function handle(request: Request, env: Env, ctx: ExecutionContext): Promis
         return await withEdgeCache(url, ctx, () => handleHolidays(url, env));
       if (pathname === "/v1/reservations/search")
         return await handleSearch(request, principal, url, env);
+      if (pathname === "/v1/me/notification-rules")
+        return await handleGetNotificationRules(request, principal, env);
+      if (pathname === "/v1/me/new-vacancies")
+        return await handleNewVacancies(request, principal, env);
       if (pathname === "/v1/admin/reservations/export")
         return await handleAdminExport(request, url, env);
       const resv = pathname.match(RE_INSTITUTION_RESERVATIONS);
@@ -397,6 +483,11 @@ async function handle(request: Request, env: Env, ctx: ExecutionContext): Promis
       if (pathname === "/v1/admin/buildings") return await handleAdminBuildings(request, env);
       if (pathname === "/v1/admin/institutions") return await handleAdminInstitutions(request, env);
       if (pathname === "/v1/admin/holidays") return await handleAdminHolidays(request, env);
+      if (pathname === "/v1/me/notification-rules")
+        return await handlePutNotificationRules(request, principal, env);
+    }
+    if (request.method === "DELETE" && pathname === "/v1/me/notification-rules") {
+      return await handleDeleteNotificationRules(request, principal, env);
     }
     return error(404, "not found");
   } catch (e) {

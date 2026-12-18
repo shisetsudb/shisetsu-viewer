@@ -61,7 +61,14 @@ export { readClaims } from "./auth.ts";
 
 export type { ClaimsInfo, Role, TrialStatus } from "./auth.ts";
 
-export { DATE_RE, ID_PATTERN, ID_RE, MAX_RESERVATION_ROWS } from "./apiTypes.ts";
+export {
+  DATE_RE,
+  ID_PATTERN,
+  ID_RE,
+  MAX_NOTIFICATION_RULES,
+  MAX_RESERVATION_ROWS,
+  NOTIFICATION_DIVISIONS,
+} from "./apiTypes.ts";
 
 export type {
   PageInfo,
@@ -80,4 +87,7 @@ export type {
   UpsertResponse,
   InstitutionsQueryParams,
   ReservationSearchQueryParams,
+  NotificationDivision,
+  NotificationRule,
+  NotificationRules,
 } from "./apiTypes.ts";
