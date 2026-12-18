@@ -27,11 +27,21 @@ export function parseFailureRecord(value: unknown): FailureRecordLite | null {
   return { municipality, facility, classification: classification as RecordClassification };
 }
 
-export function parseSkipRecord(value: unknown): SkipRecordLite | null {
+// scrape アクションの artifact 名 skips-<phase>-<municipality>-<shardIndex>-<shardTotal>
+const SKIP_ARTIFACT_RE = /^skips-(scrape|retry)-\S+-(\d+)-(\d+)$/;
+
+export function parseSkipRecord(value: unknown, artifactName: string): SkipRecordLite | null {
+  const a = SKIP_ARTIFACT_RE.exec(artifactName);
+  if (a === null) return null;
   if (typeof value !== "object" || value === null) return null;
   const { municipality, facility } = value as Record<string, unknown>;
   if (typeof municipality !== "string" || typeof facility !== "string") return null;
-  return { municipality, facility };
+  return {
+    municipality,
+    facility,
+    phase: a[1] === "retry" ? "retry" : "scrape",
+    shard: `${a[2]}/${a[3]}`,
+  };
 }
 
 function statusFromRecords(records: readonly FailureRecordLite[]): MunicipalityStatus {
@@ -69,11 +79,16 @@ export function buildRunSummary(
     failed.add(municipality);
   }
 
+  // retry はシャードを丸ごと取り直すので、retry で成功したシャードの scrape 時のスキップはもう古い
+  const liveSkips = skips.filter(
+    (r) => r.phase === "retry" || retryConclusion.get(`${r.municipality}#${r.shard}`) !== "success"
+  );
+
   const summaries = [...municipalities].sort().map((municipality): MunicipalitySummary => {
     if (!failed.has(municipality)) {
       // 窓に当たったシャードもジョブは成功するので、ok と区別しないとデータが古いまま気づけない
       const skipped = [
-        ...new Set(skips.filter((r) => r.municipality === municipality).map((r) => r.facility)),
+        ...new Set(liveSkips.filter((r) => r.municipality === municipality).map((r) => r.facility)),
       ].sort();
       if (skipped.length > 0) {
         return { municipality, status: "maintenance", failedFacilities: skipped };

@@ -233,12 +233,13 @@ jobs:
         with:
           pattern: truncations-*
           path: truncations
+      # artifact 名のフェーズとシャードで retry 済みかを判定するうえ、ファイル名は施設の slug だけで
+      # 自治体をまたいで衝突しうるので、merge せず artifact ごとのディレクトリに置く
       - name: Download skip artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: skips-*
           path: skips
-          merge-multiple: true
       # software factory の reconcile が読む自治体別の結果。run 全体の結論は見ない
       - name: Build run summary
         env:

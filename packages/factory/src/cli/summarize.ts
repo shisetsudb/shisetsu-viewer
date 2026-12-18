@@ -5,7 +5,7 @@ import { parseArgs } from "node:util";
 
 import { gh, ghJson } from "../gh.ts";
 import { buildRunSummary, parseFailureRecord, parseSkipRecord } from "../runSummary.ts";
-import type { JobInfo } from "../types.ts";
+import type { JobInfo, SkipRecordLite } from "../types.ts";
 
 const { values } = parseArgs({
   options: {
@@ -46,6 +46,19 @@ function readRecords<R>(dir: string, parse: (value: unknown) => R | null): R[] {
   });
 }
 
+// 記録のファイル名は施設の slug だけなので、artifact ごとのディレクトリに展開したものを読む
+function readSkipRecords(dir: string): SkipRecordLite[] {
+  let entries: fs.Dirent[];
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+  return entries
+    .filter((e) => e.isDirectory())
+    .flatMap((e) => readRecords(path.join(dir, e.name), (value) => parseSkipRecord(value, e.name)));
+}
+
 const run = ghJson<{ html_url: string; created_at: string }>([
   "api",
   `repos/{owner}/{repo}/actions/runs/${runId}`,
@@ -65,7 +78,7 @@ const summary = buildRunSummary(
   { runId: Number(runId), runUrl: run.html_url, createdAt: run.created_at },
   jobs,
   readRecords(failuresDir, parseFailureRecord),
-  skipsDir ? readRecords(skipsDir, parseSkipRecord) : []
+  skipsDir ? readSkipRecords(skipsDir) : []
 );
 fs.writeFileSync(out, `${JSON.stringify(summary, null, 2)}\n`);
 

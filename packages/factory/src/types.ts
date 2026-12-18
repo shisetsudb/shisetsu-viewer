@@ -36,6 +36,8 @@ export interface FailureRecordLite {
 export interface SkipRecordLite {
   readonly municipality: string;
   readonly facility: string;
+  readonly phase: "scrape" | "retry";
+  readonly shard: string; // "1/3"
 }
 
 export interface ItemState {
