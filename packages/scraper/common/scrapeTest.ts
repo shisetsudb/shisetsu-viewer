@@ -1,7 +1,8 @@
-import type { Page } from "@playwright/test";
+import { type Page, test } from "@playwright/test";
 import { getReservationSystem } from "@shisetsu-viewer/shared";
 
 import type { ScraperDefinition } from "./defineScraper.ts";
+import { MaintenanceWindowError } from "./errors.ts";
 import { pagesForHorizon } from "./horizon.ts";
 import { runScrapeTest } from "./runScrapeTest.ts";
 import { writeTestResult } from "./testUtils.ts";
@@ -40,26 +41,34 @@ export async function runScrapeTarget<T, E extends { length: number }>(
   const expectedRooms = def.expectedRooms?.(target);
   const maintenanceWindowJst = getReservationSystem(def.municipality)?.maintenanceWindowJst;
 
-  await runScrapeTest({
-    municipality: def.municipality,
-    facility,
-    context: def.context?.(target) ?? {},
-    sourceRef: `${def.municipality}/index.ts`,
-    page,
-    label: title,
-    prepare: () => def.prepare(page, target),
-    extract: (searchPage) => def.extract(searchPage, target, pageCount),
-    transform: async (extracted) => def.transform(extracted, target),
-    persist: async (data) => {
-      const files = def.outputs?.(data, target) ?? [
-        { fileName: facility, facilityName: facility, data },
-      ];
-      for (const file of files) {
-        await writeTestResult(def.municipality, file.fileName, file.facilityName, file.data);
-      }
-    },
-    ...(expectedRooms !== undefined && { expectedRooms }),
-    maxPages: pageCount,
-    ...(maintenanceWindowJst !== undefined && { maintenanceWindowJst }),
-  });
+  try {
+    await runScrapeTest({
+      municipality: def.municipality,
+      facility,
+      context: def.context?.(target) ?? {},
+      sourceRef: `${def.municipality}/index.ts`,
+      page,
+      label: title,
+      prepare: () => def.prepare(page, target),
+      extract: (searchPage) => def.extract(searchPage, target, pageCount),
+      transform: async (extracted) => def.transform(extracted, target),
+      persist: async (data) => {
+        const files = def.outputs?.(data, target) ?? [
+          { fileName: facility, facilityName: facility, data },
+        ];
+        for (const file of files) {
+          await writeTestResult(def.municipality, file.fileName, file.facilityName, file.data);
+        }
+      },
+      ...(expectedRooms !== undefined && { expectedRooms }),
+      maxPages: pageCount,
+      ...(maintenanceWindowJst !== undefined && { maintenanceWindowJst }),
+    });
+  } catch (e) {
+    // 窓の中では retry しても同じ結果になる。失敗にすると Run Scraper が赤になり、retry_scrape まで走る
+    if (e instanceof MaintenanceWindowError) {
+      test.skip(true, `メンテ窓のためスキップ: ${e.message}`);
+    }
+    throw e;
+  }
 }

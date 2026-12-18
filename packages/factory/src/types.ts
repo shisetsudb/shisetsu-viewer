@@ -1,5 +1,11 @@
 // "municipality" は自治体キーではなくスクレイパーのディレクトリ名（例 tokyo-kita-cocokita）
-export type MunicipalityStatus = "ok" | "transient" | "structural" | "unknown" | "infra";
+export type MunicipalityStatus =
+  | "ok"
+  | "maintenance"
+  | "transient"
+  | "structural"
+  | "unknown"
+  | "infra";
 
 export interface MunicipalitySummary {
   readonly municipality: string;
@@ -25,6 +31,11 @@ export interface FailureRecordLite {
   readonly municipality: string;
   readonly facility: string;
   readonly classification: RecordClassification;
+}
+
+export interface SkipRecordLite {
+  readonly municipality: string;
+  readonly facility: string;
 }
 
 export interface ItemState {

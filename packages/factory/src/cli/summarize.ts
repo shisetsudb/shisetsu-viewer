@@ -4,25 +4,29 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { gh, ghJson } from "../gh.ts";
-import { buildRunSummary, parseFailureRecord } from "../runSummary.ts";
-import type { FailureRecordLite, JobInfo } from "../types.ts";
+import { buildRunSummary, parseFailureRecord, parseSkipRecord } from "../runSummary.ts";
+import type { JobInfo } from "../types.ts";
 
 const { values } = parseArgs({
   options: {
     "run-id": { type: "string" },
     "failures-dir": { type: "string" },
+    "skips-dir": { type: "string" },
     out: { type: "string" },
   },
 });
 const runId = values["run-id"];
 const failuresDir = values["failures-dir"];
+const skipsDir = values["skips-dir"];
 const out = values.out;
 if (!runId || !failuresDir || !out) {
-  console.error("usage: summarize.ts --run-id <id> --failures-dir <dir> --out <file>");
+  console.error(
+    "usage: summarize.ts --run-id <id> --failures-dir <dir> [--skips-dir <dir>] --out <file>"
+  );
   process.exit(2);
 }
 
-function readRecords(dir: string): FailureRecordLite[] {
+function readRecords<R>(dir: string, parse: (value: unknown) => R | null): R[] {
   let entries: fs.Dirent[];
   try {
     entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -31,10 +35,10 @@ function readRecords(dir: string): FailureRecordLite[] {
   }
   return entries.flatMap((entry) => {
     const p = path.join(dir, entry.name);
-    if (entry.isDirectory()) return readRecords(p);
+    if (entry.isDirectory()) return readRecords(p, parse);
     if (!entry.name.endsWith(".json")) return [];
     try {
-      const record = parseFailureRecord(JSON.parse(fs.readFileSync(p, "utf8")));
+      const record = parse(JSON.parse(fs.readFileSync(p, "utf8")));
       return record === null ? [] : [record];
     } catch {
       return [];
@@ -60,7 +64,8 @@ const jobs = gh([
 const summary = buildRunSummary(
   { runId: Number(runId), runUrl: run.html_url, createdAt: run.created_at },
   jobs,
-  readRecords(failuresDir)
+  readRecords(failuresDir, parseFailureRecord),
+  skipsDir ? readRecords(skipsDir, parseSkipRecord) : []
 );
 fs.writeFileSync(out, `${JSON.stringify(summary, null, 2)}\n`);
 
@@ -71,9 +76,14 @@ if (stepSummary) {
   );
   fs.appendFileSync(
     stepSummary,
-    ["## 自治体別の結果", "", "| 自治体 | 状態 | 失敗施設 |", "|---|---|---|", ...rows, ""].join(
-      "\n"
-    )
+    [
+      "## 自治体別の結果",
+      "",
+      "| 自治体 | 状態 | 失敗・スキップ施設 |",
+      "|---|---|---|",
+      ...rows,
+      "",
+    ].join("\n")
   );
 }
 console.log(JSON.stringify(summary));

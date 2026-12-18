@@ -32,6 +32,7 @@ flowchart TD
   rec --> judge{"スクレイパーごとの判定"}
   judge -- "structural / unknown が 2 回連続" --> repair["[factory] スクレイパー修復<br/>factory:queued"]
   judge -- "infra が 2 回連続" --> infra["[factory] 国内 proxy の経路断<br/>factory:needs-human"]
+  judge -- "メンテ窓のスキップが 2 回連続" --> mskip["[factory] メンテ窓のスキップが続いている<br/>factory:needs-human"]
   judge -- "最新で ok" --> close["既存の項目をクローズ"]
   judge -- "1 回だけ、transient、サマリに無い" --> noop["何もしない"]
   rec -- "master CI が赤" --> red["[factory] master の CI が赤い<br/>factory:queued"]
@@ -42,6 +43,7 @@ flowchart TD
   wd2 -- "止まっている" --> stale
 
   infra --> human(["人間：GitHub 通知で受け取る"])
+  mskip --> human
   deph --> human
   stale --> human
 
@@ -68,7 +70,7 @@ flowchart TD
 ある回の起動を取りこぼしても、次の回が同じ判断を出し直す。
 
 三つめは、人間に届く通知を `factory:needs-human` に絞ることである。
-エージェントで直せない経路断（Mac のスリープなど）、人間の判断が要る依存更新、定期実行そのものの停止だけが、所有者への assign として届く。
+エージェントで直せない経路断（Mac のスリープなど）、メンテ窓に当たり続けてデータが古くなっている状態、人間の判断が要る依存更新、定期実行そのものの停止だけが、所有者への assign として届く。
 
 ## 作業項目の状態
 
@@ -78,7 +80,7 @@ flowchart TD
 ```mermaid
 stateDiagram-v2
   [*] --> queued: 2 回連続の失敗、master CI が赤
-  [*] --> needs_human: infra、定期実行の停止
+  [*] --> needs_human: infra、メンテ窓のスキップ、定期実行の停止
   queued --> running: ステーション起動（フェーズ 3〜）
   running --> pr_open: 修正 PR を出す
   running --> needs_human: 2 回試行して失敗

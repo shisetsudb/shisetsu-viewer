@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { buildRunSummary, parseFailureRecord } from "./runSummary.ts";
+import { buildRunSummary, parseFailureRecord, parseSkipRecord } from "./runSummary.ts";
 import type { FailureRecordLite, JobInfo } from "./types.ts";
 
 const META = {
@@ -26,6 +26,54 @@ test("全シャード成功なら ok", () => {
   assert.deepEqual(s.municipalities, [
     { municipality: "tokyo-kita", status: "ok", failedFacilities: [] },
   ]);
+});
+
+test("成功したシャードにメンテ窓のスキップがあれば maintenance とし、スキップした施設を並べる", () => {
+  const s = buildRunSummary(
+    META,
+    [
+      job("Scrape tokyo-katsushika (1/2)", "success"),
+      job("Scrape tokyo-katsushika (2/2)", "success"),
+      job("Scrape tokyo-kita (1/1)", "success"),
+    ],
+    [],
+    [
+      { municipality: "tokyo-katsushika", facility: "高砂地区センター" },
+      { municipality: "tokyo-katsushika", facility: "青戸地区センター" },
+      { municipality: "tokyo-katsushika", facility: "高砂地区センター" },
+    ]
+  );
+  assert.deepEqual(s.municipalities, [
+    {
+      municipality: "tokyo-katsushika",
+      status: "maintenance",
+      failedFacilities: ["青戸地区センター", "高砂地区センター"],
+    },
+    { municipality: "tokyo-kita", status: "ok", failedFacilities: [] },
+  ]);
+});
+
+test("失敗したシャードがあればメンテ窓のスキップより失敗の分類を優先する", () => {
+  const s = buildRunSummary(
+    META,
+    [
+      job("Scrape tokyo-ota (1/2)", "success"),
+      job("Scrape tokyo-ota (2/2)", "failure"),
+      job("Retry Scrape tokyo-ota (2/2)", "failure"),
+    ],
+    [rec("tokyo-ota", "大田区民ホール", "structural")],
+    [{ municipality: "tokyo-ota", facility: "池上文化センター" }]
+  );
+  assert.equal(s.municipalities[0]?.status, "structural");
+});
+
+test("parseSkipRecord は municipality と facility が文字列でなければ null", () => {
+  assert.deepEqual(parseSkipRecord({ municipality: "a", facility: "b", reason: "r" }), {
+    municipality: "a",
+    facility: "b",
+  });
+  assert.equal(parseSkipRecord({ municipality: "a" }), null);
+  assert.equal(parseSkipRecord(null), null);
 });
 
 test("scrape で落ちても retry で成功したシャードは ok", () => {
