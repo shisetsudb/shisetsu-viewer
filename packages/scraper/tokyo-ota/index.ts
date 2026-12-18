@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { addDays, format, parseISO } from "date-fns";
 
 import { toISODateString } from "../common/dateUtils.ts";
 import { defineScraper } from "../common/defineScraper.ts";
@@ -251,6 +252,30 @@ async function extractWeek(page: Page): Promise<OtaDay[]> {
   }));
 }
 
+async function recoverWeekAfter(page: Page, lastWeek: OtaDay[]): Promise<void> {
+  const calendar = page.locator("table.box_calendar").first();
+  const body = (await page.locator("body").innerText()).replace(/\s+/g, " ").trim();
+  const broken = `calendar missing in response: "${body.slice(0, 80)}"`;
+  console.warn(`${broken}, reloading.`);
+
+  await page.reload({ waitUntil: "networkidle" });
+  if ((await calendar.count()) === 0) throw new Error(`${broken}, still missing after reload`);
+
+  // 週の位置はサーバーのセッションが持ち、再読込でも進む。そのまま読むと 1 週飛ぶので日付で指定し直す
+  const firstDate = toISODateString(lastWeek[0]?.date ?? "");
+  const lastDate = toISODateString(lastWeek.at(-1)?.date ?? "");
+  const nextDate = format(addDays(parseISO(lastDate), 1), "yyyy-MM-dd");
+  await page.locator("#startDate").fill(nextDate);
+  await page.getByRole("button", { name: "選択した条件で表示" }).click();
+  await page.waitForLoadState("networkidle");
+
+  // 公開期間の外を指定すると最後の週に丸められる。そのときは extractPage の終端検知に任せる
+  const shown = toISODateString((await extractWeek(page))[0]?.date ?? "");
+  if (shown !== nextDate && shown !== firstDate) {
+    throw new Error(`${broken}, expected week of ${nextDate} but got ${shown}`);
+  }
+}
+
 export const scraper = defineScraper({
   municipality: "tokyo-ota",
   targets,
@@ -306,15 +331,15 @@ export const scraper = defineScraper({
 
   async extract(page, target, pageCount) {
     // 「次の7日分」が末尾で同じ週を再表示するため、先頭日付の重複で終端を検知する
-    let lastFirstDate = "";
+    let lastWeek: OtaDay[] = [];
     return collectPaginated({
       maxPages: pageCount,
       label: `${target.facilityName} ${target.roomName}`,
       extractPage: async () => {
         const days = await extractWeek(page);
         const firstDate = days[0]?.date ?? "";
-        if (firstDate !== "" && firstDate === lastFirstDate) return null;
-        lastFirstDate = firstDate;
+        if (firstDate !== "" && firstDate === lastWeek[0]?.date) return null;
+        lastWeek = days;
         return days;
       },
       isDone: (collected) => collected.length >= pageCount,
@@ -324,6 +349,9 @@ export const scraper = defineScraper({
         if ((await nextLink.count()) === 0) return false;
         await nextLink.click();
         await page.waitForLoadState("networkidle");
+        if ((await page.locator("table.box_calendar").count()) === 0) {
+          await recoverWeekAfter(page, lastWeek);
+        }
         return true;
       },
     });
