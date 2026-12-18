@@ -174,6 +174,18 @@ describe("upsertReservations の *_vacated_at", () => {
     await upsertReservations(env.DB, [afternoonRow(VACANT, FILLED)]);
     expect((await readVacatedAt())?.a).not.toBeNull();
   });
+
+  it("分割枠の片方が空いたまま、もう片方が空いたときにも付ける", async () => {
+    await upsertReservations(env.DB, [afternoonRow(VACANT, FILLED)]);
+    await upsertReservations(env.DB, [afternoonRow(VACANT, VACANT)]);
+    expect((await readVacatedAt())?.a).not.toBeNull();
+  });
+
+  it("分割枠で空いているコマが入れ替わったときにも付ける", async () => {
+    await upsertReservations(env.DB, [afternoonRow(VACANT, FILLED)]);
+    await upsertReservations(env.DB, [afternoonRow(FILLED, VACANT)]);
+    expect((await readVacatedAt())?.a).not.toBeNull();
+  });
 });
 
 const BUILDING_ID = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";

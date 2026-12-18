@@ -6,8 +6,15 @@ export interface UpsertResult {
 
 const NOW = `strftime('%Y-%m-%dT%H:%M:%fZ', 'now')`;
 
-const VACATED = (division: "morning" | "afternoon" | "evening") =>
-  `(excluded.has_${division}_vacancy AND NOT reservations.has_${division}_vacancy)`;
+// has_*_vacancy の 0→1 で比べないのは、片方のコマが空いたままもう片方が空いた変化を取りこぼすため。
+const VACATED = (division: "MORNING" | "AFTERNOON" | "EVENING") =>
+  `(${["", "_ONE", "_TWO"]
+    .map((slot) => {
+      const path = `'$.RESERVATION_DIVISION_${division}${slot}'`;
+      return `(excluded.reservation ->> ${path} = 'RESERVATION_STATUS_VACANT'
+        AND reservations.reservation ->> ${path} IS NOT 'RESERVATION_STATUS_VACANT')`;
+    })
+    .join(" OR ")})`;
 
 function rowsWritten(result: D1Response): number {
   return result.meta.rows_written ?? result.meta.changes ?? 0;
@@ -35,9 +42,9 @@ export async function upsertReservations(
        ON CONFLICT (institution_id, date) DO UPDATE SET
          reservation = excluded.reservation,
          updated_at  = ${NOW},
-         morning_vacated_at   = IIF(${VACATED("morning")}, ${NOW}, reservations.morning_vacated_at),
-         afternoon_vacated_at = IIF(${VACATED("afternoon")}, ${NOW}, reservations.afternoon_vacated_at),
-         evening_vacated_at   = IIF(${VACATED("evening")}, ${NOW}, reservations.evening_vacated_at)
+         morning_vacated_at   = IIF(${VACATED("MORNING")}, ${NOW}, reservations.morning_vacated_at),
+         afternoon_vacated_at = IIF(${VACATED("AFTERNOON")}, ${NOW}, reservations.afternoon_vacated_at),
+         evening_vacated_at   = IIF(${VACATED("EVENING")}, ${NOW}, reservations.evening_vacated_at)
        WHERE reservations.reservation IS NOT excluded.reservation`
     )
     .bind(payload)
