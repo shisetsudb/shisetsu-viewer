@@ -1,4 +1,5 @@
 import { defineScraper } from "../common/defineScraper.ts";
+import { pagesForHorizon } from "../common/horizon.ts";
 import type { Division, Status } from "../common/types.ts";
 import { aservHooks, type AservTarget, VACANT_ID } from "../engines/aserv.ts";
 
@@ -42,13 +43,21 @@ export const STATUS_MAP: Record<string, Status> = {
 
 const START_OFFSET_DAYS = 1;
 
+interface SymphonyHillsTarget extends AservTarget {
+  monthsAhead?: number;
+}
+
+// 上限はアイリス・リリオホールの受付（12 ヶ月先の月末）。6 ヶ月先までの練習室は engine が打ち切る
+const DEFAULT_MONTHS_AHEAD = 12;
+
 // 演奏不可（施設別利用目的の表で演劇・ダンス用）のレクレーションルームは取らない
-const targets: AservTarget[] = [
+const targets: SymphonyHillsTarget[] = [
   {
     facilityName: "かつしかシンフォニーヒルズ",
     kanCode: "1",
     skubunCode: "5",
     roomNames: ["ホール（全席）", "ホール（１階のみ）"],
+    monthsAhead: 18,
   },
   {
     facilityName: "かつしかシンフォニーヒルズ",
@@ -85,8 +94,12 @@ const targets: AservTarget[] = [
 export const scraper = defineScraper({
   municipality: "tokyo-katsushika-symphony-hills",
   targets,
-  // 上限はアイリス・リリオホールの受付（12 ヶ月先の月末）に合わせる。6 ヶ月先までの練習室は engine が打ち切る
-  horizon: { startOffsetDays: START_OFFSET_DAYS, monthsAhead: 12, unit: "day" },
+  horizon: (t) =>
+    pagesForHorizon({
+      startOffsetDays: START_OFFSET_DAYS,
+      monthsAhead: t.monthsAhead ?? DEFAULT_MONTHS_AHEAD,
+      unit: "day",
+    }),
   facility: (t) => t.facilityName,
   title: (t) => `${t.facilityName} ${t.roomNames.join("・")}`,
   context: (t) => ({ roomName: t.roomNames.join("・"), skubunCode: t.skubunCode }),

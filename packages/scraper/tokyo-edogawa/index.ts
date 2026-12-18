@@ -1,6 +1,7 @@
 import type { Page } from "@playwright/test";
 
 import { defineScraper } from "../common/defineScraper.ts";
+import { pagesForHorizon } from "../common/horizon.ts";
 import { collectPaginated } from "../common/paginate.ts";
 import { type RawSlot, rawSlotsToOutput } from "../common/reservation.ts";
 import type { Division, Status } from "../common/types.ts";
@@ -26,7 +27,11 @@ export const STATUS_MAP: Record<string, Status> = {
 interface EdogawaTarget {
   facilityName: string;
   category: string;
+  monthsAhead?: number;
 }
+
+// ホールは抽選月まで Web に空きが出る。同じ館のほかの部屋は 3 か月先から「申込期間外」になる
+const DEFAULT_MONTHS_AHEAD = 5;
 
 const targets: EdogawaTarget[] = [
   { facilityName: "松江コミュニティ会館", category: "地域施設・図書館" },
@@ -37,7 +42,7 @@ const targets: EdogawaTarget[] = [
   { facilityName: "グリーンパレス", category: "地域施設・図書館" },
   { facilityName: "文化スポーツプラザ", category: "地域施設・図書館" },
   { facilityName: "小松川区民館", category: "地域施設・図書館" },
-  { facilityName: "小松川さくらホール", category: "地域施設・図書館" },
+  { facilityName: "小松川さくらホール", category: "地域施設・図書館", monthsAhead: 11 },
   { facilityName: "平井コミュニティ会館", category: "地域施設・図書館" },
   { facilityName: "中平井コミュニティ会館", category: "地域施設・図書館" },
   { facilityName: "葛西区民館", category: "地域施設・図書館" },
@@ -52,13 +57,13 @@ const targets: EdogawaTarget[] = [
   { facilityName: "長島桑川コミュニティ会館", category: "地域施設・図書館" },
   { facilityName: "新川さくら館", category: "地域施設・図書館" },
   { facilityName: "小岩区民館", category: "地域施設・図書館" },
-  { facilityName: "小岩アーバンプラザ", category: "地域施設・図書館" },
+  { facilityName: "小岩アーバンプラザ", category: "地域施設・図書館", monthsAhead: 11 },
   { facilityName: "西小岩コミュニティ会館", category: "地域施設・図書館" },
   { facilityName: "北小岩コミュニティ会館", category: "地域施設・図書館" },
   { facilityName: "南小岩コミュニティ会館", category: "地域施設・図書館" },
   { facilityName: "上一色コミュニティセンター", category: "地域施設・図書館" },
   { facilityName: "東部区民館", category: "地域施設・図書館" },
-  { facilityName: "東部フレンドホール", category: "地域施設・図書館" },
+  { facilityName: "東部フレンドホール", category: "地域施設・図書館", monthsAhead: 11 },
   { facilityName: "瑞江コミュニティ会館", category: "地域施設・図書館" },
   { facilityName: "江戸川コミュニティ会館", category: "地域施設・図書館" },
   { facilityName: "鹿骨区民館", category: "地域施設・図書館" },
@@ -68,7 +73,7 @@ const targets: EdogawaTarget[] = [
   { facilityName: "西葛西図書館", category: "地域施設・図書館" },
   { facilityName: "小岩図書館", category: "地域施設・図書館" },
   { facilityName: "総合文化センター", category: "大型文化施設" },
-  { facilityName: "タワーホール船堀", category: "大型文化施設" },
+  { facilityName: "タワーホール船堀", category: "大型文化施設", monthsAhead: 12 },
 ];
 
 const TIME_PERIOD_LABELS = ["午前", "午後", "夜間"];
@@ -146,7 +151,12 @@ async function waitForLoaded(page: Page): Promise<void> {
 export const scraper = defineScraper({
   municipality: "tokyo-edogawa",
   targets,
-  horizon: { startOffsetDays: 1, monthsAhead: 5, unit: "day" },
+  horizon: (t) =>
+    pagesForHorizon({
+      startOffsetDays: 1,
+      monthsAhead: t.monthsAhead ?? DEFAULT_MONTHS_AHEAD,
+      unit: "day",
+    }),
   facility: (t) => t.facilityName,
   context: (t) => ({ category: t.category }),
   outputs: (data, t) => {

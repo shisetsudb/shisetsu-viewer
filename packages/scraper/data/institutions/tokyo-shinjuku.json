@@ -1415,7 +1415,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.regasu-shinjuku.or.jp/bunka-center/facilities/main-hall/",
     "layout_image_url": "",
-    "lottery_period": "",
+    "lottery_period": "13ヶ月前に抽選（公演利用）、7ヶ月前に抽選（式典・講演会など）、4ヶ月前に抽選（練習利用）",
     "note": "建物の構造上、複数の和太鼓の使用はできない場合がある（施設ページ）。料金は練習利用（公演日以外）",
     "hall": {
       "seats": 1601,
@@ -1532,7 +1532,7 @@
     "is_equipped_piano": "EQUIPMENT_DIVISION_EQUIPPED",
     "website_url": "https://www.regasu-shinjuku.or.jp/bunka-center/facilities/2nd-hall/",
     "layout_image_url": "",
-    "lottery_period": "",
+    "lottery_period": "7ヶ月前に抽選（公演・講演会など）、4ヶ月前に抽選（練習利用）",
     "note": "振動が伝わりやすいため、金管楽器・打楽器を使用する催し物には利用できない（施設ページ）。料金は練習利用（公演日以外）",
     "hall": {
       "seats": 210,
