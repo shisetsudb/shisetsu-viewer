@@ -31,6 +31,7 @@ export {
   getPrimaryReservationSystem,
   getReservationLabels,
   getRoomKind,
+  resolveInstitutionRule,
   resolveRoomKindRule,
 } from "./registry.ts";
 

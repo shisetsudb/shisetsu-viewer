@@ -890,12 +890,16 @@ export interface RoomKindRules<T> {
   readonly default: T;
   // null はその種別を調べていない印。既定値に落とすと別の日程を正しいかのように見せてしまう。
   readonly byRoomKind?: Partial<Record<RoomKind, T | null>>;
+  // 同じ種別でも建物や部屋で規則が違うので、部屋の id で種別より優先して上書きする。
+  readonly byInstitution?: Readonly<Record<string, T | null>>;
 }
 
 export interface CycleDate {
   readonly monthsBefore: number;
   readonly day: number | "last";
   readonly time?: string; // HH:MM
+  // month は計算した日付の暦の月。年末年始だけ日がずれる規則に使う。
+  readonly exceptions?: readonly { readonly month: number; readonly day: number | "last" }[];
 }
 
 export interface ReservationCycle extends SourcedRule {
@@ -938,6 +942,28 @@ export function resolveRoomKindRule<T>(
   return rules.default;
 }
 
+export function resolveInstitutionRule<T>(
+  rules: RoomKindRules<T> | undefined,
+  institution: { id: string; hall?: unknown }
+): T | undefined {
+  if (rules?.byInstitution && Object.hasOwn(rules.byInstitution, institution.id)) {
+    return rules.byInstitution[institution.id] ?? undefined;
+  }
+  return resolveRoomKindRule(rules, getRoomKind(institution));
+}
+
+const MEGURO_COMMUNITY_ROOM_CYCLE = {
+  lottery: {
+    start: { monthsBefore: 4, day: 1 },
+    end: { monthsBefore: 4, day: "last" },
+    result: { monthsBefore: 3, day: 2 },
+  },
+  firstComeStart: { monthsBefore: 3, day: 5 },
+  note: "コミュニティルームの日程。先着は登録団体（区民団体）から始まり、一般団体は2か月前の1日から、すべての団体は1か月前の1日から",
+  sourceUrl: "https://www.city.meguro.tokyo.jp/toubu/kusei/onlineservice/communityroom.html",
+  checkedAt: "2026-12-18",
+} as const satisfies ReservationCycle;
+
 export const RESERVATION_SYSTEMS = {
   "tokyo-koutou": {
     key: "tokyo-koutou",
@@ -958,15 +984,32 @@ export const RESERVATION_SYSTEMS = {
       default: {
         lottery: {
           start: { monthsBefore: 3, day: 20 },
-          end: { monthsBefore: 3, day: "last" },
-          result: { monthsBefore: 2, day: 1, time: "09:00" },
+          end: { monthsBefore: 3, day: "last", exceptions: [{ month: 12, day: 28 }] },
+          result: { monthsBefore: 2, day: 1, time: "09:00", exceptions: [{ month: 1, day: 4 }] },
         },
         firstComeStart: { monthsBefore: 2, day: 8, time: "09:00" },
-        note: "区民センターの日程。12月の抽選申込は28日まで、1月の抽選は4日",
+        note: "区民センターの日程",
         sourceUrl: "https://www.city.bunkyo.lg.jp/shisetsu/kumin/shukai/kumincenter.html",
         checkedAt: "2026-12-18",
       },
       byRoomKind: { hall: null },
+      byInstitution: {
+        "e3832387-8fc0-4b64-886f-5fc361ca344d": null,
+        "39558a3c-6df6-4f08-8139-dab9bff422c0": null,
+        "a7b76f6d-7489-4bcd-9525-9b6195179cd5": null,
+        "87743200-2d23-4ed8-b857-6528aaeb0a9d": null,
+        "5e9ddcd9-414b-4804-8579-57244787172e": null,
+        "312bafe6-2451-4e66-ba6a-5791db287582": null,
+        "efdf9f12-5b36-42d1-94b5-05d2b1d94ea5": null,
+        "c64c6cd1-048e-42e5-9437-aa6056681f26": null,
+        "ca453826-ea31-40b1-8614-ae5ee0e82745": null,
+        "e042b76f-84d2-43ec-962a-bc19cef55393": null,
+        "3d9568fe-e3f5-4d60-8455-913a4ec57403": null,
+        "f270e13d-be4e-430b-b6d8-451247c4dd39": null,
+        "e07754db-d586-4cf4-be43-2381d64988c5": null,
+        "020e4cc8-8a12-496e-8963-e93369ddf18a": null,
+        "f48c4b7e-afa5-4868-9e4f-c6a924b11e59": null,
+      },
     },
   },
   "tokyo-kita": {
@@ -1040,16 +1083,38 @@ export const RESERVATION_SYSTEMS = {
       default: {
         lottery: {
           start: { monthsBefore: 4, day: 16, time: "08:30" },
-          end: { monthsBefore: 4, day: "last" },
-          result: { monthsBefore: 3, day: 2, time: "08:30" },
+          end: { monthsBefore: 4, day: "last", exceptions: [{ month: 12, day: 28 }] },
+          result: {
+            monthsBefore: 3,
+            day: 2,
+            time: "08:30",
+            exceptions: [{ month: 1, day: 4 }],
+          },
         },
         firstComeStart: { monthsBefore: 3, day: 9, time: "08:30" },
-        note: "集会施設の日程（文化センターと一部の集会施設を除く）。12月の抽選申込は28日まで",
+        note: "集会施設の日程",
         sourceUrl:
           "https://www.city.ota.tokyo.jp/shisetsu/uguisunet_annai/music_studio.files/syuukaisiseturiyounonagare.pdf",
         checkedAt: "2026-12-18",
       },
       byRoomKind: { hall: null },
+      byInstitution: {
+        "c9631780-1ef7-4851-91a1-96323db6fcfb": null,
+        "a894a208-197f-41f9-bc86-01506b25392f": null,
+        "b7dc8861-de30-4471-a244-894d21f3773e": null,
+        "81f1fb54-054e-48ae-b833-6f5d5d30f8a8": null,
+        "f7655848-1ff3-4a27-919c-2c2ba60b0114": null,
+        "8f4102a6-8c0c-4b81-ae2e-7147857f27af": null,
+        "a0fc7581-2b9e-4a40-94c9-ccc4839579f2": null,
+        "c8c2e05d-e094-447c-a39c-ab0669e7996f": null,
+        "2261cc92-d02d-49ed-8b4b-5c2d1ebce819": null,
+        "ff12409b-4497-4afd-bba1-80495e0268ce": null,
+        "de182661-ee8f-4297-9a83-4e647079ab02": null,
+        "fb1963d5-a363-454a-b1e6-e2a8bdf8222f": null,
+        "33749ca1-dff9-49ce-a0a4-6a7a87887fcd": null,
+        "3f07c79f-b664-4488-8882-593c0c389ed4": null,
+        "34811088-ccd0-41bc-991c-5787960cf7d0": null,
+      },
     },
   },
   "tokyo-suginami": {
@@ -1091,7 +1156,12 @@ export const RESERVATION_SYSTEMS = {
           end: { monthsBefore: 2, day: 10, time: "21:00" },
           result: { monthsBefore: 2, day: 12, time: "13:00" },
         },
-        firstComeStart: { monthsBefore: 1, day: 2, time: "13:00" },
+        firstComeStart: {
+          monthsBefore: 1,
+          day: 2,
+          time: "13:00",
+          exceptions: [{ month: 1, day: 5 }],
+        },
         note: "社会教育会館の集会施設の日程。抽選は社会教育関係登録団体のみ",
         sourceUrl: "https://chuo-shakyo.jp/guide/pre-order-lottery",
         checkedAt: "2026-12-18",
@@ -1099,15 +1169,24 @@ export const RESERVATION_SYSTEMS = {
       byRoomKind: {
         hall: {
           lottery: {
-            start: { monthsBefore: 6, day: 1 },
-            end: { monthsBefore: 6, day: 1 },
-            result: { monthsBefore: 6, day: 1 },
+            start: { monthsBefore: 6, day: 1, exceptions: [{ month: 1, day: 4 }] },
+            end: { monthsBefore: 6, day: 1, exceptions: [{ month: 1, day: 4 }] },
+            result: { monthsBefore: 6, day: 1, exceptions: [{ month: 1, day: 4 }] },
           },
-          firstComeStart: { monthsBefore: 6, day: 2, time: "13:00" },
-          note: "ホール全体利用の日程。抽選は各会館に集まって行う抽選会（1月は4日）",
+          firstComeStart: {
+            monthsBefore: 6,
+            day: 2,
+            time: "13:00",
+            exceptions: [{ month: 1, day: 5 }],
+          },
+          note: "ホール全体利用の日程。抽選は各会館に集まって行う抽選会",
           sourceUrl: "https://chuo-shakyo.jp/guide/pre-order-lottery",
           checkedAt: "2026-12-18",
         },
+      },
+      byInstitution: {
+        "5c73ce5e-d414-42ef-b58a-597ca5820001": null,
+        "150750fa-0f55-405f-8a2b-fbfb61078d8b": null,
       },
     },
   },
@@ -1143,18 +1222,21 @@ export const RESERVATION_SYSTEMS = {
     url: "https://resv.city.meguro.tokyo.jp/Web/Home/WgR_ModeSelect",
     scraped: true,
     reservationCycle: {
-      default: {
-        lottery: {
-          start: { monthsBefore: 4, day: 1 },
-          end: { monthsBefore: 4, day: "last" },
-          result: { monthsBefore: 3, day: 2 },
-        },
-        firstComeStart: { monthsBefore: 3, day: 5 },
-        note: "コミュニティルームの日程。先着は登録団体（区民団体）から始まり、一般団体は2か月前の1日から、すべての団体は1か月前の1日から",
-        sourceUrl: "https://www.city.meguro.tokyo.jp/toubu/kusei/onlineservice/communityroom.html",
-        checkedAt: "2026-12-18",
-      },
+      default: MEGURO_COMMUNITY_ROOM_CYCLE,
       byRoomKind: { hall: null },
+      byInstitution: {
+        "e5fe651b-f705-4b6b-8f3c-bad40ff6a2c2": null,
+        "234b27d8-5738-47b0-911a-66a398a3f89e": null,
+        "8b8cf630-1f25-442d-b87a-78ca14651b4e": null,
+        "23740827-300c-4a8c-993a-6a14c4533cc9": null,
+        "e07d0beb-80c6-4104-807f-cd5ff410cc9b": null,
+        "9893cc29-5607-46ad-a323-9085de7f509d": {
+          ...MEGURO_COMMUNITY_ROOM_CYCLE,
+          note: "中小企業センターの日程。先着は登録団体（区民団体）から始まり、一般団体は2か月前の1日から、すべての団体は1か月前の1日から",
+          sourceUrl:
+            "https://www.city.meguro.tokyo.jp/sangyoukeizai/kusei/onlineservice/chushokigyo.html",
+        },
+      },
     },
   },
   "tokyo-setagaya": {
@@ -1258,6 +1340,19 @@ export const RESERVATION_SYSTEMS = {
         checkedAt: "2026-12-18",
       },
       byRoomKind: { hall: null },
+      byInstitution: {
+        "9b0b3477-ca32-4ad1-999f-58895af4f861": null,
+        "93d9923d-7d14-47cf-94d7-053721abcc03": null,
+        "9e004269-c29b-43e5-a627-163abf8ea84d": null,
+        "10cd355e-dc6b-489b-998f-483ee1114fcd": null,
+        "9ba71326-649e-4b64-b2ed-01ccb078f4ca": null,
+        "6234be01-1948-4e90-b925-cf435ada3ed4": null,
+        "41d7836d-29bd-4584-a3d8-e6758448aea8": null,
+        "552463fd-d3ce-4113-806e-06cdecbfd84e": null,
+        "50e98efb-8841-47bb-b5b3-44cf4753239f": null,
+        "e6c383c3-8171-48c3-8c27-95230fc258b6": null,
+        "3f671dfd-6511-4653-adfd-c548772a7dcb": null,
+      },
     },
   },
   "kanagawa-kawasaki-jichi": {

@@ -1,8 +1,7 @@
 import {
   getReservationSystem,
-  getRoomKind,
   getUpcomingSchedules,
-  resolveRoomKindRule,
+  resolveInstitutionRule,
   type CycleMoment,
   type InstitutionDetail,
 } from "@shisetsu-viewer/shared";
@@ -31,13 +30,13 @@ const HEADERS = ["利用月", "状況", "抽選申込", "抽選結果", "先着�
 export const ReservationCycle = ({
   institution,
 }: {
-  institution: Pick<InstitutionDetail, "reservation_system" | "hall">;
+  institution: Pick<InstitutionDetail, "id" | "reservation_system" | "hall">;
 }) => {
   const today = useToday();
   const system = institution.reservation_system
     ? getReservationSystem(institution.reservation_system)
     : undefined;
-  const cycle = resolveRoomKindRule(system?.reservationCycle, getRoomKind(institution));
+  const cycle = resolveInstitutionRule(system?.reservationCycle, institution);
   if (!cycle) return null;
 
   const schedules = getUpcomingSchedules(

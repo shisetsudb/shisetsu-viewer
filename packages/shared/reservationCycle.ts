@@ -28,7 +28,8 @@ export function resolveCycleDate(year: number, month: number, cycleDate: CycleDa
   const y = Math.floor(index / 12);
   const m = (index % 12) + 1;
   const last = daysInMonth(y, m);
-  const d = cycleDate.day === "last" ? last : Math.min(cycleDate.day, last);
+  const day = cycleDate.exceptions?.find((e) => e.month === m)?.day ?? cycleDate.day;
+  const d = day === "last" ? last : Math.min(day, last);
   const date = `${y}-${pad(m)}-${pad(d)}`;
   return cycleDate.time ? { date, time: cycleDate.time } : { date };
 }

@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import {
   RESERVATION_SYSTEMS,
   getRoomKind,
+  resolveInstitutionRule,
   resolveRoomKindRule,
   type ReservationCycle,
   type ReservationSystemConfig,
@@ -44,6 +45,22 @@ describe("resolveCycleDate", () => {
 });
 
 const phaseOn = (today: string) => getUpcomingSchedules(OTA_LIKE, today, 1)[0]?.phase;
+
+describe("resolveCycleDate の月別の例外", () => {
+  const withYearEnd = {
+    monthsBefore: 4,
+    day: "last",
+    exceptions: [{ month: 12, day: 28 }],
+  } as const;
+
+  it("計算した日付の月が例外の月なら、その日に置き換える", () => {
+    assert.deepEqual(resolveCycleDate(2027, 4, withYearEnd), { date: "2026-12-28" });
+  });
+
+  it("例外の月でなければ規則どおり", () => {
+    assert.deepEqual(resolveCycleDate(2027, 5, withYearEnd), { date: "2027-01-31" });
+  });
+});
 
 describe("getUpcomingSchedules", () => {
   it("先着がまだ始まっていない利用月を近い順に返す", () => {
@@ -106,12 +123,34 @@ describe("resolveRoomKindRule", () => {
   });
 });
 
+describe("resolveInstitutionRule", () => {
+  const rules: RoomKindRules<string> = {
+    default: "room",
+    byRoomKind: { hall: null },
+    byInstitution: { excluded: null, verifiedHall: "hall" },
+  };
+
+  it("部屋の上書きを種別より優先する", () => {
+    assert.equal(resolveInstitutionRule(rules, { id: "verifiedHall", hall: {} }), "hall");
+  });
+
+  it("上書きで null にした部屋は既定値に落とさない", () => {
+    assert.equal(resolveInstitutionRule(rules, { id: "excluded", hall: null }), undefined);
+  });
+
+  it("上書きのない部屋は種別、既定値の順に引く", () => {
+    assert.equal(resolveInstitutionRule(rules, { id: "other", hall: {} }), undefined);
+    assert.equal(resolveInstitutionRule(rules, { id: "other", hall: null }), "room");
+  });
+});
+
 describe("registry の予約サイクル", () => {
   const cycles = Object.values<ReservationSystemConfig>(RESERVATION_SYSTEMS).flatMap((system) =>
     system.reservationCycle
       ? [
           system.reservationCycle.default,
           ...Object.values(system.reservationCycle.byRoomKind ?? {}),
+          ...Object.values(system.reservationCycle.byInstitution ?? {}),
         ]
           .filter((cycle): cycle is ReservationCycle => cycle != null)
           .map((cycle) => ({ key: system.key, cycle }))
@@ -127,13 +166,36 @@ describe("registry の予約サイクル", () => {
 
   it("抽選申込の開始・締切・結果・先着開始が時系列に並ぶ", () => {
     for (const { key, cycle } of cycles) {
-      const [s] = getUpcomingSchedules(cycle, "2026-12-18", 1);
-      assert.ok(s, key);
-      if (s.lottery) {
-        assert.ok(s.lottery.start.date <= s.lottery.end.date, key);
-        assert.ok(s.lottery.end.date <= s.lottery.result.date, key);
-        assert.ok(s.lottery.result.date <= s.firstComeStart.date, key);
+      for (const s of getUpcomingSchedules(cycle, "2026-12-18", 12)) {
+        const label = `${key} ${s.usageMonth}`;
+        if (s.lottery) {
+          assert.ok(s.lottery.start.date <= s.lottery.end.date, label);
+          assert.ok(s.lottery.end.date <= s.lottery.result.date, label);
+          assert.ok(s.lottery.result.date <= s.firstComeStart.date, label);
+        }
       }
     }
+  });
+
+  it("大田区の 12 月の抽選申込は 28 日に締め切り、結果は 1 月 4 日から", () => {
+    const [april] = getUpcomingSchedules(
+      RESERVATION_SYSTEMS["tokyo-ota"].reservationCycle.default,
+      "2026-12-29",
+      1
+    );
+    assert.equal(april?.usageMonth, "2027-04");
+    assert.deepEqual(april?.lottery?.end, { date: "2026-12-28" });
+    assert.deepEqual(april?.lottery?.result, { date: "2027-01-04", time: "08:30" });
+    assert.equal(april?.phase, "結果待ち");
+  });
+
+  it("文京区の 1 月の抽選は 4 日", () => {
+    const [march] = getUpcomingSchedules(
+      RESERVATION_SYSTEMS["tokyo-bunkyo"].reservationCycle.default,
+      "2026-12-19",
+      1
+    );
+    assert.equal(march?.usageMonth, "2027-03");
+    assert.deepEqual(march?.lottery?.result, { date: "2027-01-04", time: "09:00" });
   });
 });
