@@ -5,6 +5,23 @@ import { renderWithProviders, screen } from "../../test/utils/test-utils";
 import { getNewlyVacantDivisions } from "../../utils/reservation";
 import { ReservationStatusList } from "./ReservationStatusList";
 
+const newSlots = (
+  institution: { municipality: string; reservation_system: string },
+  reservation: Record<string, string>
+) => (
+  <ReservationStatusList
+    institution={institution}
+    newlyVacantDivisions={getNewlyVacantDivisions(institution, {
+      reservation,
+      is_morning_newly_vacant: true,
+      is_afternoon_newly_vacant: false,
+      is_evening_newly_vacant: false,
+    })}
+    reservation={reservation}
+  />
+);
+const texts = () => [...document.querySelectorAll("li")].map((li) => li.textContent);
+
 describe("ReservationStatusList", () => {
   it("区分を午前・午後・夜間の順に、区分名とステータスの組で並べる", async () => {
     await renderWithProviders(
@@ -72,24 +89,30 @@ describe("ReservationStatusList", () => {
     expect([...items].map((li) => li.textContent)).toEqual(["9:00-11:45○"]);
   });
 
-  it("新しく空いた区分に NEW を付ける。午前①②のような分割区分にも付く", async () => {
+  it("新しく空いた時間帯の、空いている区分にだけ NEW を付ける", async () => {
     await renderWithProviders(
-      <ReservationStatusList
-        institution={{ municipality: "MUNICIPALITY_KOUTOU", reservation_system: "tokyo-koutou" }}
-        newlyVacantDivisions={getNewlyVacantDivisions({
-          is_morning_newly_vacant: true,
-          is_afternoon_newly_vacant: false,
-          is_evening_newly_vacant: false,
-        })}
-        reservation={{
+      newSlots(
+        { municipality: "MUNICIPALITY_KOUTOU", reservation_system: "tokyo-koutou" },
+        {
           [ReservationDivision.MORNING_ONE]: ReservationStatus.VACANT,
-          [ReservationDivision.MORNING_TWO]: ReservationStatus.VACANT,
+          [ReservationDivision.MORNING_TWO]: ReservationStatus.STATUS_1,
           [ReservationDivision.EVENING]: ReservationStatus.VACANT,
-        }}
-      />
+        }
+      )
     );
+    expect(texts()).toEqual(["①空きNEW", "②予約あり", "夜間空き"]);
+  });
 
-    const items = document.querySelectorAll("li");
-    expect([...items].map((li) => li.textContent)).toEqual(["①空きNEW", "②空きNEW", "夜間空き"]);
+  it("1 時間ごとの区分は、予約システムの時刻で午前と判定して NEW を付ける", async () => {
+    await renderWithProviders(
+      newSlots(
+        { municipality: "MUNICIPALITY_KATSUSHIKA", reservation_system: "tokyo-katsushika" },
+        {
+          [ReservationDivision.DIVISION_4]: ReservationStatus.VACANT,
+          [ReservationDivision.DIVISION_5]: ReservationStatus.VACANT,
+        }
+      )
+    );
+    expect(texts()).toEqual(["11:00-12:00空きNEW", "12:00-13:00空き"]);
   });
 });

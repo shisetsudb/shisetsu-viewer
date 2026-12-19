@@ -99,7 +99,10 @@ const RESERVATION_STATUS_COLUMNS: Columns<ReservationSearchRow> = [
     renderCell: (params) => (
       <ReservationStatusList
         institution={params.row.institution}
-        newlyVacantDivisions={getNewlyVacantDivisions(params.row.reservation)}
+        newlyVacantDivisions={getNewlyVacantDivisions(
+          params.row.institution,
+          params.row.reservation
+        )}
         reservation={params.row.reservation.reservation}
       />
     ),

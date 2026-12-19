@@ -15,6 +15,32 @@ import {
 } from "./registry.ts";
 
 describe("registry", () => {
+  describe("divisionBands", () => {
+    const systems = Object.values<ReservationSystemConfig>(RESERVATION_SYSTEMS);
+
+    it("ラベルのある DIVISION_n を、どれかの時間帯にすべて割り当てている", () => {
+      for (const { key, reservationDivision, divisionBands } of systems) {
+        const labelled = Object.keys(reservationDivision).filter((d) => /DIVISION_\d+$/.test(d));
+        const assigned = new Set<string>(Object.values(divisionBands ?? {}).flat());
+        assert.deepEqual([...assigned].sort(), labelled.sort(), key);
+      }
+    });
+
+    it("時刻のラベルは、開始が 12 時より前なら午前、17 時より前なら午後、以降は夜間", () => {
+      for (const { key, reservationDivision, divisionBands } of systems) {
+        for (const [band, divisions] of Object.entries(divisionBands ?? {})) {
+          for (const division of divisions) {
+            const hour = /^(\d{1,2})[:時]/.exec(reservationDivision[division] ?? "")?.[1];
+            if (!hour) continue;
+            const expected =
+              Number(hour) < 12 ? "morning" : Number(hour) < 17 ? "afternoon" : "evening";
+            assert.equal(band, expected, `${key} ${division}`);
+          }
+        }
+      }
+    });
+  });
+
   describe("getMunicipalityBySlug", () => {
     it("returns the config for a known slug", () => {
       const result = getMunicipalityBySlug("arakawa");

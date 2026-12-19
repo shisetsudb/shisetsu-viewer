@@ -1,4 +1,11 @@
-import { canonicalizeReservation, type Building, type Institution } from "@shisetsu-viewer/shared";
+import {
+  canonicalizeReservation,
+  getBandDivisions,
+  type Building,
+  type Institution,
+  type NotificationDivision,
+  type ReservationLabels,
+} from "@shisetsu-viewer/shared";
 
 export interface UpsertResult {
   rowsWritten: number;
@@ -6,13 +13,12 @@ export interface UpsertResult {
 
 const NOW = `strftime('%Y-%m-%dT%H:%M:%fZ', 'now')`;
 
-const slotPaths = (division: string) =>
-  ["", "_ONE", "_TWO"].map((slot) => `'$.RESERVATION_DIVISION_${division}${slot}'`);
-
-// コマの構成が同じ行だけコマごとに比べる。has_*_vacancy の 0→1 だけでは空きのコマの入れ替わりを取りこぼし、
+// コマの構成が同じ行だけコマごとに比べる。時間帯全体の空きの 0→1 だけでは空きのコマの入れ替わりを取りこぼし、
 // コマごとだけでは午後 → 午後1/2 の切り替えで、無かったコマが「空いた」扱いになり既存の空きに一斉に付く。
-const VACATED = (division: "morning" | "afternoon" | "evening") => {
-  const paths = slotPaths(division.toUpperCase());
+const VACATED = (band: NotificationDivision, labels: ReservationLabels | undefined) => {
+  const paths = getBandDivisions(labels, band).map((division) => `'$.${division}'`);
+  const anyVacant = (table: string) =>
+    paths.map((p) => `${table}.reservation ->> ${p} IS 'RESERVATION_STATUS_VACANT'`).join(" OR ");
   const sameSlots = paths
     .map(
       (p) => `(excluded.reservation ->> ${p} IS NULL) = (reservations.reservation ->> ${p} IS NULL)`
@@ -25,7 +31,7 @@ const VACATED = (division: "morning" | "afternoon" | "evening") => {
     )
     .join(" OR ");
   return `(CASE WHEN ${sameSlots} THEN (${slotVacated})
-    ELSE (excluded.has_${division}_vacancy AND NOT reservations.has_${division}_vacancy) END)`;
+    ELSE ((${anyVacant("excluded")}) AND NOT (${anyVacant("reservations")})) END)`;
 };
 
 function rowsWritten(result: D1Response): number {
@@ -35,7 +41,8 @@ function rowsWritten(result: D1Response): number {
 // reservation を canonicalize するのは、キー順の揺れで無変更行を UPDATE して D1 の書き込み枠を浪費しないため
 export async function upsertReservations(
   db: D1Database,
-  rows: { institution_id: string; date: string; reservation: Record<string, string> }[]
+  rows: { institution_id: string; date: string; reservation: Record<string, string> }[],
+  labels?: ReservationLabels
 ): Promise<UpsertResult> {
   if (rows.length === 0) return { rowsWritten: 0 };
   const payload = JSON.stringify(
@@ -54,9 +61,9 @@ export async function upsertReservations(
        ON CONFLICT (institution_id, date) DO UPDATE SET
          reservation = excluded.reservation,
          updated_at  = ${NOW},
-         morning_vacated_at   = IIF(${VACATED("morning")}, ${NOW}, reservations.morning_vacated_at),
-         afternoon_vacated_at = IIF(${VACATED("afternoon")}, ${NOW}, reservations.afternoon_vacated_at),
-         evening_vacated_at   = IIF(${VACATED("evening")}, ${NOW}, reservations.evening_vacated_at)
+         morning_vacated_at   = IIF(${VACATED("morning", labels)}, ${NOW}, reservations.morning_vacated_at),
+         afternoon_vacated_at = IIF(${VACATED("afternoon", labels)}, ${NOW}, reservations.afternoon_vacated_at),
+         evening_vacated_at   = IIF(${VACATED("evening", labels)}, ${NOW}, reservations.evening_vacated_at)
        WHERE reservations.reservation IS NOT excluded.reservation`
     )
     .bind(payload)

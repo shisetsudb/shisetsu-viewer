@@ -1,12 +1,15 @@
-import type {
-  ReservationDto,
-  ReservationSearchHit,
-  ReservationSearchQueryParams,
-  ScrapeRun,
+import {
+  getBandDivisions,
+  getReservationLabels,
+  NOTIFICATION_DIVISIONS,
+  type ReservationDto,
+  type ReservationSearchHit,
+  type ReservationSearchQueryParams,
+  type ScrapeRun,
 } from "@shisetsu-viewer/shared";
 import { addMonths, format, isAfter, isBefore, isSameDay } from "date-fns";
 
-import { ReservationDivision } from "../constants/enums";
+import { ReservationDivision, ReservationStatus } from "../constants/enums";
 import {
   getMunicipalitiesFromUrlParam,
   getReservationDivisionLabel,
@@ -78,34 +81,22 @@ export const sortByReservationDivision = (obj: Record<string, string>): [string,
 };
 
 export const getNewlyVacantDivisions = (
+  institution: LabelSource,
   reservation: Pick<
     ReservationDto,
-    "is_morning_newly_vacant" | "is_afternoon_newly_vacant" | "is_evening_newly_vacant"
+    | "reservation"
+    | "is_morning_newly_vacant"
+    | "is_afternoon_newly_vacant"
+    | "is_evening_newly_vacant"
   >
 ): Set<string> => {
-  const divisions: string[] = [];
-  if (reservation.is_morning_newly_vacant) {
-    divisions.push(
-      ReservationDivision.MORNING,
-      ReservationDivision.MORNING_ONE,
-      ReservationDivision.MORNING_TWO
-    );
-  }
-  if (reservation.is_afternoon_newly_vacant) {
-    divisions.push(
-      ReservationDivision.AFTERNOON,
-      ReservationDivision.AFTERNOON_ONE,
-      ReservationDivision.AFTERNOON_TWO
-    );
-  }
-  if (reservation.is_evening_newly_vacant) {
-    divisions.push(
-      ReservationDivision.EVENING,
-      ReservationDivision.EVENING_ONE,
-      ReservationDivision.EVENING_TWO
-    );
-  }
-  return new Set(divisions);
+  const labels = getReservationLabels(institution.reservation_system, institution.municipality);
+  const bands = NOTIFICATION_DIVISIONS.filter((band) => reservation[`is_${band}_newly_vacant`]);
+  return new Set(
+    bands
+      .flatMap((band) => getBandDivisions(labels, band))
+      .filter((division) => reservation.reservation[division] === ReservationStatus.VACANT)
+  );
 };
 
 export const findFetchedAt = (

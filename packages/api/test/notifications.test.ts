@@ -119,6 +119,16 @@ async function newVacancies(token: string): Promise<{ id: string; date: string }
   return items.map((h) => ({ id: h.institution.id, date: h.reservation.date }));
 }
 
+async function newFlags(token: string): Promise<[string, string, boolean[]][]> {
+  const res = await call("GET", "/v1/me/new-vacancies", token);
+  const { items } = (await res.json()) as { items: ReservationSearchHit[] };
+  return items.map(({ institution, reservation: r }) => [
+    institution.id,
+    r.date,
+    [r.is_morning_newly_vacant, r.is_afternoon_newly_vacant, r.is_evening_newly_vacant],
+  ]);
+}
+
 async function rowCount(sub: string): Promise<number | undefined> {
   const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM notification_rules WHERE sub = ?`)
     .bind(sub)
@@ -190,6 +200,9 @@ describe("通知条件", () => {
   });
 });
 
+const katsushika = (divisions: string[]) =>
+  rule({ municipality: "MUNICIPALITY_KATSUSHIKA", divisions });
+
 describe("GET /v1/me/new-vacancies", () => {
   it("条件が無ければ空", async () => {
     expect(await newVacancies(await tokenFor("auth0|no-rules"))).toEqual([]);
@@ -245,5 +258,98 @@ describe("GET /v1/me/new-vacancies", () => {
       items: [rule({ municipality: "MUNICIPALITY_TOSHIMA", divisions: ["afternoon"] })],
     });
     expect(await newVacancies(token)).toEqual([{ id: TOSHIMA_ROOM, date: daysFromToday(8) }]);
+  });
+
+  describe("1 時間ごとのコマで予約を持つ区", () => {
+    const ROOM = "33333333-3333-4333-8333-333333333333";
+    const BUILDING = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+    const date = daysFromToday(3);
+
+    beforeAll(async () => {
+      await env.DB.batch([
+        env.DB.prepare(
+          `INSERT INTO buildings
+             (id, prefecture, municipality, name, kana, system_name, address, reservation_system)
+           VALUES (?, 'PREFECTURE_TOKYO', 'MUNICIPALITY_KATSUSHIKA', '会館', 'かいかん', 'k', '', 'tokyo-katsushika')`
+        ).bind(BUILDING),
+        env.DB.prepare(
+          `INSERT INTO institutions (id, building_id, institution, institution_kana, institution_system_name)
+           VALUES (?, ?, '音楽室', 'おんがくしつ', 'o')`
+        ).bind(ROOM, BUILDING),
+        env.DB.prepare(
+          `INSERT INTO reservations
+             (institution_id, date, reservation, morning_vacated_at, evening_vacated_at)
+           VALUES (?1, ?2, ?3, ?4, ?4)`
+        ).bind(
+          ROOM,
+          date,
+          canonicalizeReservation({
+            RESERVATION_DIVISION_DIVISION_4: VACANT,
+            RESERVATION_DIVISION_DIVISION_5: BOOKED,
+            RESERVATION_DIVISION_DIVISION_11: VACANT,
+          }),
+          recently()
+        ),
+      ]);
+    });
+
+    it("コマの時刻に合う時間帯の条件で返し、印は条件の時間帯にだけ付ける", async () => {
+      const token = await tokenFor("auth0|hourly");
+      const save = (items: unknown[]) => call("PUT", "/v1/me/notification-rules", token, { items });
+
+      await save([katsushika(["evening"])]);
+      expect(await newFlags(token)).toEqual([[ROOM, date, [false, false, true]]]);
+      await save([katsushika(["afternoon"])]);
+      expect(await newFlags(token)).toEqual([]);
+      await save([katsushika(["evening"]), katsushika(["morning"])]);
+      expect(await newFlags(token)).toEqual([[ROOM, date, [true, false, true]]]);
+    });
+
+    it("予約検索と施設詳細でも、コマの時刻で午前・午後・夜間の空きを判定する", async () => {
+      const token = await tokenFor("auth0|hourly-search");
+      const search = async (flag: string) => {
+        const res = await call(
+          "GET",
+          `/v1/reservations/search?startDate=${date}&endDate=${date}&municipality=MUNICIPALITY_KATSUSHIKA&${flag}=true`,
+          token
+        );
+        expect(res.status).toBe(200);
+        return ((await res.json()) as { items: unknown[] }).items.length;
+      };
+      expect(await search("isMorningVacant")).toBe(1);
+      expect(await search("isAfternoonVacant")).toBe(0);
+      expect(await search("isEveningVacant")).toBe(1);
+
+      const detail = await call("GET", `/v1/institutions/${ROOM}/reservations`, token);
+      const { items } = (await detail.json()) as { items: Record<string, unknown>[] };
+      expect(items[0]).toMatchObject({
+        is_morning_vacant: true,
+        is_afternoon_vacant: false,
+        is_evening_vacant: true,
+      });
+    });
+  });
+
+  it("上限を超えたら、日付の近い枠を残す", async () => {
+    const statements = Array.from({ length: 101 }, (_, i) =>
+      env.DB.prepare(
+        `INSERT INTO reservations (institution_id, date, reservation, morning_vacated_at)
+         VALUES (?, ?, ?, ?)`
+      ).bind(
+        i === 100 ? TOSHIMA_ROOM : KOUTOU_ROOM,
+        daysFromToday(i === 100 ? 20 : 100 + i),
+        canonicalizeReservation({ RESERVATION_DIVISION_MORNING: VACANT }),
+        recently()
+      )
+    );
+    await env.DB.batch(statements);
+    const token = await tokenFor("auth0|overflow");
+    await call("PUT", "/v1/me/notification-rules", token, {
+      items: [rule(), rule({ municipality: "MUNICIPALITY_TOSHIMA" })],
+    });
+    const items = await newVacancies(token);
+    expect(items).toHaveLength(100);
+    expect(items).toContainEqual({ id: TOSHIMA_ROOM, date: daysFromToday(20) });
+    expect(items).toEqual(items.toSorted((a, b) => a.date.localeCompare(b.date)));
   });
 });

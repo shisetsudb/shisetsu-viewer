@@ -1,4 +1,9 @@
-import type { Building, Hall, Institution } from "@shisetsu-viewer/shared";
+import {
+  getReservationSystem,
+  type Building,
+  type Hall,
+  type Institution,
+} from "@shisetsu-viewer/shared";
 import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
 
@@ -140,6 +145,12 @@ const afternoonRow = (one: string, two: string) => ({
   },
 });
 
+const hourly = (status: string) => ({
+  institution_id: INST_ID,
+  date: "2026-08-01",
+  reservation: { RESERVATION_DIVISION_DIVISION_4: status },
+});
+
 describe("upsertReservations の *_vacated_at", () => {
   it("初めて取得した空き枠には付けない", async () => {
     await upsertReservations(env.DB, [vacancyRow(VACANT, VACANT)]);
@@ -208,6 +219,17 @@ describe("upsertReservations の *_vacated_at", () => {
     await upsertReservations(env.DB, [afternoonRow(VACANT, FILLED)]);
     await upsertReservations(env.DB, [afternoonRow(FILLED, VACANT)]);
     expect((await readVacatedAt())?.a).not.toBeNull();
+  });
+
+  it.each([
+    ["tokyo-adachi", "a"],
+    ["tokyo-katsushika", "m"],
+  ])("1 時間ごとのコマは予約システムの時刻で時間帯を決める（%s）", async (key, band) => {
+    const system = getReservationSystem(key);
+    await upsertReservations(env.DB, [hourly(FILLED)], system);
+    await upsertReservations(env.DB, [hourly(VACANT)], system);
+    const got = await readVacatedAt();
+    expect(Object.entries(got ?? {}).flatMap(([k, at]) => (at ? [k] : []))).toEqual([band]);
   });
 });
 
