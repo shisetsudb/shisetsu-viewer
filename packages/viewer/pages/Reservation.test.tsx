@@ -450,6 +450,20 @@ describe("Reservation Page", () => {
       await expect.poll(() => captured.params?.get("isHoliday")).toBe("true");
       await expect.element(screen.getByRole("checkbox", { name: "土日祝のみ" })).toBeChecked();
     });
+
+    it("新着のみを選ぶと isNewlyVacant 付きで検索する", async () => {
+      const captured = captureSearchParams();
+
+      const { user } = await renderWithProviders(<ReservationPage />, {
+        initialEntries: ["/reservation?m=koutou"],
+      });
+
+      await user.click(screen.getByRole("button", { name: "絞り込み" }));
+      await user.click(screen.getByRole("checkbox", { name: "新着のみ" }));
+
+      await expect.poll(() => captured.params?.get("isNewlyVacant")).toBe("true");
+      await expect.element(screen.getByRole("checkbox", { name: "新着のみ" })).toBeChecked();
+    });
   });
 
   describe("ページネーション (fetchMore)", () => {

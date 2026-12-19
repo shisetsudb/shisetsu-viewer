@@ -10,7 +10,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   getInstitutionDetail,
   listInstitutionReservations,
-  listNewVacancies,
+  searchReservations,
 } from "../src/db/queries.ts";
 import {
   recordScrapeRun,
@@ -75,7 +75,7 @@ describe("upsertReservations（差分 upsert）", () => {
             ...r,
             reservation: {
               ...r.reservation,
-              RESERVATION_DIVISION_MORNING: "RESERVATION_STATUS_VACANT",
+              RESERVATION_DIVISION_MORNING: "RESERVATION_STATUS_STATUS_2",
             },
           }
         : r
@@ -86,10 +86,11 @@ describe("upsertReservations（差分 upsert）", () => {
     expect(res.rowsWritten).toBe(1);
 
     const after = await env.DB.prepare(
-      `SELECT date, updated_at, is_morning_vacant AS m FROM reservations ORDER BY date`
-    ).all<{ date: string; updated_at: string; m: number }>();
-    const changedRow = after.results.find((r) => r.date === "2026-08-06")!;
-    expect(changedRow.m).toBe(1);
+      `SELECT date, updated_at FROM reservations ORDER BY date`
+    ).all<{ date: string; updated_at: string }>();
+    const updatedAt = ({ results }: typeof after) =>
+      results.find((r) => r.date === "2026-08-06")!.updated_at;
+    expect(updatedAt(after) > updatedAt(before)).toBe(true);
     const unchangedBefore = before.results.find((r) => r.date === "2026-08-01")!;
     const unchangedAfter = after.results.find((r) => r.date === "2026-08-01")!;
     expect(unchangedAfter.updated_at).toBe(unchangedBefore.updated_at);
@@ -186,6 +187,14 @@ describe("upsertReservations の *_vacated_at", () => {
     await new Promise((resolve) => setTimeout(resolve, 5));
     await upsertReservations(env.DB, [vacancyRow(VACANT, "RESERVATION_STATUS_STATUS_2")]);
     expect(await readVacatedAt()).toEqual(first);
+  });
+
+  it("空きに変わった行の書き込みは索引を含めて 2 行で、予算モデルの 1 行あたりの上限を超えない", async () => {
+    await upsertReservations(env.DB, [vacancyRow(FILLED)]);
+    expect((await upsertReservations(env.DB, [vacancyRow(VACANT)])).rowsWritten).toBe(2);
+    await upsertReservations(env.DB, [vacancyRow(FILLED)]);
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect((await upsertReservations(env.DB, [vacancyRow(VACANT)])).rowsWritten).toBe(2);
   });
 
   it("分割枠は片方が空きに変わった時点で付ける", async () => {
@@ -502,14 +511,17 @@ describe("holidays / scrape_runs / 予算台帳", () => {
 });
 
 const morningHits = async () => {
-  const rule = { municipality: "MUNICIPALITY_KATSUSHIKA", institution_id: null, weekdays: [] };
-  const hits = await listNewVacancies(
+  const { items } = await searchReservations(
     env.DB,
-    [{ ...rule, divisions: ["morning"] }],
-    "2026-08-01",
+    {
+      startDate: "2026-08-01",
+      endDate: "2026-08-01",
+      isMorningVacant: true,
+      isNewlyVacant: true,
+    },
     []
   );
-  return hits.length;
+  return items.length;
 };
 const detail = async () => (await listInstitutionReservations(env.DB, INST_ID, {}, [])).items[0]!;
 const newSlots = async () =>
@@ -613,10 +625,13 @@ describe("同じ時間帯にコマが複数あるときの新着の空き", () =
     expect(await newSlots()).toEqual([4]);
   });
 
-  it("空きの増減があっても、書き込みは 1 行で済む", async () => {
+  it("空きが増えても減っても入れ替わっても、書き込みは索引を含めて 2 行以内で、変化が無ければ 0 行", async () => {
     await save(2);
-    expect((await save(2, 4)).rowsWritten).toBe(1);
-    expect((await save(2)).rowsWritten).toBe(1);
-    expect((await save(2)).rowsWritten).toBe(0);
+    const written = [];
+    for (const vacant of [[2, 4], [2, 3, 4], [2, 3], [2, 4], [], [1]]) {
+      written.push((await save(...vacant)).rowsWritten);
+    }
+    expect(Math.max(...written)).toBe(2);
+    expect((await save(1)).rowsWritten).toBe(0);
   });
 });

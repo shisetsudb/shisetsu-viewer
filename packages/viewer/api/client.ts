@@ -47,20 +47,3 @@ export async function apiGet<T>(url: string, params: QueryParams): Promise<T> {
   }
   return (await res.json()) as T;
 }
-
-export async function apiSend<T>(
-  url: string,
-  method: "PUT" | "DELETE",
-  body?: unknown
-): Promise<T | null> {
-  const res = await fetch(url, {
-    method,
-    headers: { Accept: "application/json", "Content-Type": "application/json" },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
-  if (!res.ok) {
-    const text = await res.text().catch(() => "");
-    throw new ApiError(res.status, text);
-  }
-  return res.status === 204 ? null : ((await res.json()) as T);
-}

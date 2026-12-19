@@ -49,27 +49,6 @@ describe("Header Component", () => {
       .toHaveAttribute("href", "/reservation");
   });
 
-  it("利用者には新着の空きへのリンクを表示する", async () => {
-    mockUseIsMobile.mockReturnValue(false);
-    await renderWithProviders(<Header />, {
-      authConfig: { userInfo: { anonymous: false, trial: "none" } },
-    });
-
-    await expect
-      .element(screen.getByRole("link", { name: "新着の空き" }))
-      .toHaveAttribute("href", "/notifications");
-  });
-
-  it("anonymous ユーザーには新着の空きを表示しない", async () => {
-    mockUseIsMobile.mockReturnValue(false);
-    await renderWithProviders(<Header />, {
-      authConfig: { userInfo: { anonymous: true, trial: "none" } },
-    });
-
-    await expect.element(screen.getByText("施設検索")).toBeInTheDocument();
-    await expect.element(screen.getByText("新着の空き")).not.toBeInTheDocument();
-  });
-
   it("anonymousユーザーの場合、予約検索はリンクではなくspanとして表示される", async () => {
     mockUseIsMobile.mockReturnValue(false);
     await renderWithProviders(<Header />, {

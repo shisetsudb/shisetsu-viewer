@@ -1,7 +1,7 @@
 import {
   canonicalizeReservation,
   getBandDivisions,
-  NOTIFICATION_DIVISIONS,
+  VACANCY_BANDS,
   type Building,
   type Institution,
   type ReservationLabels,
@@ -19,7 +19,7 @@ const OLD = "reservations.reservation";
 // 前の行に無いコマをすべて「空いた」とは扱わない。午後 → 午後1/2 の切り替えで、既存の空きに一斉に新着が付く。
 // 時間帯に空きがあったなら時間帯の時刻を引き継ぐ。slot_vacated_at がまだ無い行のコマも同じ。
 const VACATED_AT = (labels: ReservationLabels | undefined) => {
-  const bands = NOTIFICATION_DIVISIONS.map((band) => {
+  const bands = VACANCY_BANDS.map((band) => {
     const divisions = getBandDivisions(labels, band);
     return {
       inBand: `slot IN (${divisions.map((d) => `'${d}'`).join(", ")})`,
@@ -27,9 +27,7 @@ const VACATED_AT = (labels: ReservationLabels | undefined) => {
       vacatedAt: `reservations.${band}_vacated_at`,
     };
   });
-  const slots = [
-    ...new Set(NOTIFICATION_DIVISIONS.flatMap((band) => getBandDivisions(labels, band))),
-  ];
+  const slots = [...new Set(VACANCY_BANDS.flatMap((band) => getBandDivisions(labels, band)))];
   // コマの一覧を json_each(excluded.reservation) で得ると、コマの数だけ rows read が増える。
   return `SELECT json_group_object(slot, at) FILTER (WHERE at IS NOT NULL),
            ${bands.map(({ inBand }) => `MAX(at) FILTER (WHERE ${inBand})`).join(",\n           ")}

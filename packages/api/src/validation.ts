@@ -6,7 +6,6 @@ import {
   ID_RE,
   InstitutionSize,
   MUNICIPALITY_KEYS,
-  NOTIFICATION_DIVISIONS,
   RESERVATION_SYSTEMS,
   ReservationDivision,
   ReservationStatus,
@@ -14,7 +13,6 @@ import {
   type Hall,
   type Holiday,
   type Institution,
-  type NotificationRule,
   type UpsertReservationsRequest,
   type UsageFeeEntry,
 } from "@shisetsu-viewer/shared";
@@ -134,23 +132,4 @@ export function parseRows<T>(
     if (field !== undefined) return { error: `invalid row ${index}: ${field}` };
   }
   return { rows: rows as T[] };
-}
-
-const weekday: Check = (value) =>
-  Number.isInteger(value) && (value as number) >= 0 && (value as number) <= 6;
-
-export const NOTIFICATION_RULE: Schema<NotificationRule> = {
-  municipality: oneOf(MUNICIPALITY_KEYS),
-  institution_id: nullable(id),
-  weekdays: arrayOf(weekday),
-  divisions: arrayOf(oneOf(NOTIFICATION_DIVISIONS)),
-};
-
-export function normalizeNotificationRule(rule: NotificationRule): NotificationRule {
-  return {
-    municipality: rule.municipality,
-    institution_id: rule.institution_id ?? null,
-    weekdays: [...new Set(rule.weekdays)].sort(),
-    divisions: NOTIFICATION_DIVISIONS.filter((d) => rule.divisions.includes(d)),
-  };
 }
