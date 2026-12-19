@@ -9,7 +9,7 @@ const TEST_SESSION_KEY = randomBytes(32).toString("base64url");
 export default defineConfig({
   plugins: [
     cloudflareTest({
-      wrangler: { configPath: "./wrangler.jsonc" },
+      config: true,
       miniflare: {
         bindings: {
           AUTH0_CLIENT_ID: "test-client-id",
