@@ -55,23 +55,17 @@ type InstitutionSearchParams = {
   municipalities: ReturnType<typeof getMunicipalitiesFromUrlParam>;
   availableInstruments: ReturnType<typeof getAvailableInstrumentFromUrlParam>;
   institutionSizes: ReturnType<typeof getInstitutionSizeFromUrlParam>;
-  minCapacity?: number | undefined;
-  minSeats?: number | undefined;
 };
 
 export const toInstitutionSearchParams = (
   m: (string | null)[] | null | undefined,
   a: (string | null)[] | null | undefined,
-  i: (string | null)[] | null | undefined,
-  c?: number | null,
-  s?: number | null
+  i: (string | null)[] | null | undefined
 ): InstitutionSearchParams => {
   return {
     municipalities: getMunicipalitiesFromUrlParam(m, SupportedMunicipalities),
     availableInstruments: getAvailableInstrumentFromUrlParam(a),
     institutionSizes: getInstitutionSizeFromUrlParam(i),
-    minCapacity: c ?? undefined,
-    minSeats: s ?? undefined,
   };
 };
 
@@ -79,8 +73,6 @@ export const toInstitutionQueryParams = ({
   municipalities,
   availableInstruments,
   institutionSizes,
-  minCapacity,
-  minSeats,
 }: InstitutionSearchParams): InstitutionsQueryParams => {
   return {
     limit: 100,
@@ -90,7 +82,5 @@ export const toInstitutionQueryParams = ({
     isAvailableBrass: availableInstruments.includes(BRASS) ? true : undefined,
     isAvailablePercussion: availableInstruments.includes(PERCUSSION) ? true : undefined,
     institutionSizes: toInstitutionSizeParam(institutionSizes),
-    minCapacity,
-    minSeats,
   };
 };

@@ -193,8 +193,6 @@ type ReservationSearchParams = {
   filter: ReturnType<typeof getReservationSearchFilterFromUrlParam>;
   availableInstruments: ReturnType<typeof getAvailableInstrumentFromUrlParam>;
   institutionSizes: ReturnType<typeof getInstitutionSizeFromUrlParam>;
-  minCapacity?: number | undefined;
-  minSeats?: number | undefined;
 };
 
 export const toReservationSearchParams = (
@@ -205,9 +203,7 @@ export const toReservationSearchParams = (
   a: (string | null)[] | null | undefined,
   i: (string | null)[] | null | undefined,
   minDate: Date,
-  maxDate: Date,
-  c?: number | null,
-  s?: number | null
+  maxDate: Date
 ): ReservationSearchParams => {
   return {
     municipalities: getMunicipalitiesFromUrlParam(m, RESERVATION_MUNICIPALITIES),
@@ -226,8 +222,6 @@ export const toReservationSearchParams = (
     filter: getReservationSearchFilterFromUrlParam(f),
     availableInstruments: getAvailableInstrumentFromUrlParam(a),
     institutionSizes: getInstitutionSizeFromUrlParam(i),
-    minCapacity: c ?? undefined,
-    minSeats: s ?? undefined,
   };
 };
 
@@ -238,8 +232,6 @@ export const toReservationSearchQueryParams = ({
   filter,
   availableInstruments,
   institutionSizes,
-  minCapacity,
-  minSeats,
 }: ReservationSearchParams): ReservationSearchQueryParams => {
   return {
     limit: 100,
@@ -251,8 +243,6 @@ export const toReservationSearchQueryParams = ({
     isAvailableBrass: availableInstruments.includes(BRASS) ? true : undefined,
     isAvailablePercussion: availableInstruments.includes(PERCUSSION) ? true : undefined,
     institutionSizes: toInstitutionSizeParam(institutionSizes),
-    minCapacity,
-    minSeats,
     startDate: format(startDate, "yyyy-MM-dd"),
     endDate: format(endDate, "yyyy-MM-dd"),
     isHoliday: filter.includes(IS_ONLY_HOLIDAY) ? true : undefined,
