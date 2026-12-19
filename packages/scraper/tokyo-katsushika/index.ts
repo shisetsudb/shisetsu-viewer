@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { addDays, differenceInCalendarDays, format, parseISO } from "date-fns";
 
 import { toISODateString } from "../common/dateUtils.ts";
 import { defineScraper } from "../common/defineScraper.ts";
@@ -164,10 +165,10 @@ async function reduceRequests(page: Page): Promise<void> {
   });
 }
 
-// 日付はサーバ側のセッションが持ち、フォームで直接指定できないので「次の日」で 1 日ずつ送る
-async function goNextDay(page: Page): Promise<void> {
+// 日付はサーバ側のセッションが持ち、フォームで直接指定できないのでリンクで送る
+async function goNext(page: Page, link: "次の日" | "次の週"): Promise<void> {
   const before = await page.locator("table.akitablelist th").first().textContent();
-  await page.getByRole("link", { name: "次の日" }).click();
+  await page.getByRole("link", { name: link }).click();
   await page.waitForFunction(
     (previous) => document.querySelector("table.akitablelist th")?.textContent !== previous,
     before
@@ -185,7 +186,7 @@ async function search(page: Page, facilityName: string): Promise<void> {
   await page.getByRole("link", { name: "検索を開始する" }).click();
   await page.locator("table.akitablelist").waitFor();
   // 検索結果は今日から始まる
-  await goNextDay(page);
+  await goNext(page, "次の日");
 }
 
 async function isErrorPage(page: Page): Promise<boolean> {
@@ -194,13 +195,16 @@ async function isErrorPage(page: Page): Promise<boolean> {
   return errorText.isVisible();
 }
 
-// lastDate は YYYY-MM-DD
-async function skipPast(page: Page, lastDate: string): Promise<void> {
+// date は YYYY-MM-DD。エラーページは画面を送るたびに出うるので、1 日ずつ送らず遷移の数を減らす
+async function skipTo(page: Page, date: string): Promise<void> {
   for (;;) {
     if (await isErrorPage(page)) throw new Error(ERROR_PAGE_TEXT);
     const header = await page.locator("table.akitablelist th").first().textContent();
-    if (toISODateString((header ?? "").replace(/\s+/g, "")) > lastDate) return;
-    await goNextDay(page);
+    const shown = toISODateString((header ?? "").replace(/\s+/g, ""));
+    const days = differenceInCalendarDays(parseISO(date), parseISO(shown));
+    if (days === 0) return;
+    if (days < 0) throw new Error(`${date} を飛ばして ${shown} が出た`);
+    await goNext(page, days >= 7 ? "次の週" : "次の日");
   }
 }
 
@@ -236,16 +240,15 @@ export const scraper = defineScraper({
             );
           }
           recoveries++;
-          console.warn(
-            `[${target.facilityName}] ${ERROR_PAGE_TEXT}。${lastDate} の次の日まで送り直す`
-          );
+          const nextDate = format(addDays(parseISO(lastDate), 1), "yyyy-MM-dd");
+          console.warn(`[${target.facilityName}] ${ERROR_PAGE_TEXT}。${nextDate} まで送り直す`);
           // 送り直しの途中でもエラーページが出るので、その失敗も 1 回として数えて続ける
           // エラーページを出したタブでは、cookie を捨てて間を空けても入り直した先がまたエラーになる
           await page.context().clearCookies();
           page = await page.context().newPage();
           await reduceRequests(page);
           failed = await search(page, target.facilityName)
-            .then(() => skipPast(page, lastDate ?? ""))
+            .then(() => skipTo(page, nextDate))
             .then(() => false)
             .catch((e: unknown) => {
               console.warn(`[${target.facilityName}] 送り直しに失敗: ${String(e).split("\n")[0]}`);
@@ -266,7 +269,7 @@ export const scraper = defineScraper({
         return [{ date: day.date, cells }];
       },
       goNext: async () => {
-        await goNextDay(page);
+        await goNext(page, "次の日");
         return true;
       },
     });
