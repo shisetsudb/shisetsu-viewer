@@ -3,11 +3,7 @@ import type { InstitutionSummary } from "@shisetsu-viewer/shared";
 import { AvailabilityDivisionMap, EquipmentDivisionMap, InstitutionSizeMap } from "../utils/enums";
 import { formatDate, formatShortDatetime } from "../utils/format";
 import { formatInstitutionName } from "../utils/institution";
-import {
-  formatReservationMap,
-  getNewlyVacantDivisions,
-  type ReservationSearchRow,
-} from "../utils/reservation";
+import { formatReservationMap, type ReservationSearchRow } from "../utils/reservation";
 import type { Columns } from "./DataTable";
 import { ReservationStatusList } from "./ReservationStatusList";
 
@@ -99,7 +95,7 @@ const RESERVATION_STATUS_COLUMNS: Columns<ReservationSearchRow> = [
     renderCell: (params) => (
       <ReservationStatusList
         institution={params.row.institution}
-        newlyVacantDivisions={getNewlyVacantDivisions(params.row.reservation)}
+        newlyVacantDivisions={new Set(params.row.reservation.newly_vacant_divisions)}
         reservation={params.row.reservation.reservation}
       />
     ),

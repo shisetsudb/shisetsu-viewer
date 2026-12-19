@@ -1,6 +1,8 @@
 import {
+  getBandDivisions,
   getReservationSystem,
   NOTIFICATION_DIVISIONS,
+  RESERVATION_SYSTEMS,
   type BuildingDetail,
   type BuildingDto,
   type BuildingsQueryParams,
@@ -14,7 +16,9 @@ import {
   type ReservationSearchQueryParams,
   type Hall,
   type Holiday,
+  type NotificationDivision,
   type NotificationRule,
+  type ReservationSystemConfig,
   type ScrapeRun,
   type UsageFeeEntry,
 } from "@shisetsu-viewer/shared";
@@ -28,6 +32,7 @@ const MAX_LIMIT = 100;
 const MAX_EXPORT_LIMIT = 1000;
 const AVAILABLE = "AVAILABILITY_DIVISION_AVAILABLE";
 const UNAVAILABLE = "AVAILABILITY_DIVISION_UNAVAILABLE";
+const VACANT = "RESERVATION_STATUS_VACANT";
 const NEWLY_VACANT_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 function newlyVacantSince(): string {
@@ -413,34 +418,58 @@ interface ReservationRow {
   date: string;
   reservation: string;
   is_holiday: number;
-  is_morning_vacant: number;
-  is_afternoon_vacant: number;
-  is_evening_vacant: number;
   morning_vacated_at: string | null;
   afternoon_vacated_at: string | null;
   evening_vacated_at: string | null;
+  slot_vacated_at: string | null;
   updated_at: string;
+  i_reservation_system: string | null;
 }
 
-const isNewlyVacant = (vacant: number, vacatedAt: string | null, since: string) =>
-  toBool(vacant) && vacatedAt !== null && vacatedAt >= since;
+const isNewlyVacant = (vacant: boolean, vacatedAt: string | null, since: string) =>
+  vacant && vacatedAt !== null && vacatedAt >= since;
+
+function newlyVacantDivisions(
+  row: ReservationRow,
+  reservation: Record<string, string>,
+  system: ReservationSystemConfig | undefined,
+  since: string
+): string[] {
+  const slots = row.slot_vacated_at === null ? null : parseJsonObject(row.slot_vacated_at);
+  const divisions = NOTIFICATION_DIVISIONS.flatMap((band) =>
+    getBandDivisions(system, band).filter((division) =>
+      isNewlyVacant(
+        reservation[division] === VACANT,
+        slots ? (slots[division] ?? null) : row[`${band}_vacated_at`],
+        since
+      )
+    )
+  );
+  return [...new Set(divisions)];
+}
 
 function toReservationDto(row: ReservationRow, since: string): ReservationDto {
+  const reservation = parseReservation(row.reservation);
+  const system = getReservationSystem(row.i_reservation_system ?? "");
+  const isVacant = (band: NotificationDivision) =>
+    getBandDivisions(system, band).some((division) => reservation[division] === VACANT);
+  const [morning, afternoon, evening] = [
+    isVacant("morning"),
+    isVacant("afternoon"),
+    isVacant("evening"),
+  ];
   return {
     institution_id: row.institution_id,
     date: row.date,
-    reservation: parseReservation(row.reservation),
+    reservation,
     is_holiday: toBool(row.is_holiday),
-    is_morning_vacant: toBool(row.is_morning_vacant),
-    is_afternoon_vacant: toBool(row.is_afternoon_vacant),
-    is_evening_vacant: toBool(row.is_evening_vacant),
-    is_morning_newly_vacant: isNewlyVacant(row.is_morning_vacant, row.morning_vacated_at, since),
-    is_afternoon_newly_vacant: isNewlyVacant(
-      row.is_afternoon_vacant,
-      row.afternoon_vacated_at,
-      since
-    ),
-    is_evening_newly_vacant: isNewlyVacant(row.is_evening_vacant, row.evening_vacated_at, since),
+    is_morning_vacant: morning,
+    is_afternoon_vacant: afternoon,
+    is_evening_vacant: evening,
+    is_morning_newly_vacant: isNewlyVacant(morning, row.morning_vacated_at, since),
+    is_afternoon_newly_vacant: isNewlyVacant(afternoon, row.afternoon_vacated_at, since),
+    is_evening_newly_vacant: isNewlyVacant(evening, row.evening_vacated_at, since),
+    newly_vacant_divisions: newlyVacantDivisions(row, reservation, system, since),
     updated_at: row.updated_at,
   };
 }
@@ -488,7 +517,7 @@ export async function listInstitutionReservations(
   const limit = clampLimit(params.limit);
   const since = newlyVacantSince();
   const conditions: string[] = [`institution_id = ?`];
-  const args: unknown[] = [JSON.stringify(holidays), id];
+  const args: unknown[] = [id, JSON.stringify(holidays), id];
   if (params.startDate) {
     conditions.push(`date >= ?`);
     args.push(params.startDate);
@@ -505,10 +534,10 @@ export async function listInstitutionReservations(
     }
   }
   const sql = `
-    SELECT institution_id, date, reservation,
-           has_morning_vacancy AS is_morning_vacant, has_afternoon_vacancy AS is_afternoon_vacant,
-           has_evening_vacancy AS is_evening_vacant, updated_at,
-           morning_vacated_at, afternoon_vacated_at, evening_vacated_at,
+    SELECT institution_id, date, reservation, updated_at,
+           (SELECT b.reservation_system FROM institutions i JOIN buildings b ON b.id = i.building_id
+            WHERE i.id = ?) AS i_reservation_system,
+           morning_vacated_at, afternoon_vacated_at, evening_vacated_at, slot_vacated_at,
            ${IS_HOLIDAY_EXPR("date")} AS is_holiday
     FROM reservations
     WHERE ${conditions.join(" AND ")}
@@ -532,8 +561,18 @@ interface SearchRow extends ReservationRow {
   i_institution: string;
   i_institution_size: string;
   i_division_labels: string;
-  i_reservation_system: string | null;
 }
+
+// 生成列の has_*_vacancy は同じ行しか見られず、予約システムごとに時刻が違う DIVISION_n を含められない。
+const HAS_VACANCY = (band: NotificationDivision) => {
+  const cases = Object.values<ReservationSystemConfig>(RESERVATION_SYSTEMS).flatMap((system) => {
+    const divisions = system.divisionBands?.[band] ?? [];
+    if (divisions.length === 0) return [];
+    const statuses = divisions.map((division) => `r.reservation ->> '$.${division}'`);
+    return [`WHEN '${system.key}' THEN COALESCE('${VACANT}' IN (${statuses.join(", ")}), 0)`];
+  });
+  return `(r.has_${band}_vacancy = 1 OR CASE b.reservation_system ${cases.join(" ")} ELSE 0 END)`;
+};
 
 export async function searchReservations(
   db: D1Database,
@@ -557,13 +596,13 @@ export async function searchReservations(
     args.push(JSON.stringify(holidays));
   }
   const vacancyFilters: [boolean | undefined, string][] = [
-    [params.isMorningVacant, "r.has_morning_vacancy"],
-    [params.isAfternoonVacant, "r.has_afternoon_vacancy"],
-    [params.isEveningVacant, "r.has_evening_vacancy"],
+    [params.isMorningVacant, HAS_VACANCY("morning")],
+    [params.isAfternoonVacant, HAS_VACANCY("afternoon")],
+    [params.isEveningVacant, HAS_VACANCY("evening")],
   ];
-  for (const [flag, column] of vacancyFilters) {
+  for (const [flag, condition] of vacancyFilters) {
     if (flag === true) {
-      conditions.push(`${column} = 1`);
+      conditions.push(condition);
     }
   }
   const availabilityFilters: [boolean | undefined, string][] = [
@@ -606,9 +645,7 @@ export async function searchReservations(
 // 先頭の ? は IS_HOLIDAY_EXPR が使う祝日配列
 const SEARCH_SELECT = `
     SELECT r.institution_id, r.date, r.reservation, r.updated_at,
-           r.has_morning_vacancy AS is_morning_vacant, r.has_afternoon_vacancy AS is_afternoon_vacant,
-           r.has_evening_vacancy AS is_evening_vacant,
-           r.morning_vacated_at, r.afternoon_vacated_at, r.evening_vacated_at,
+           r.morning_vacated_at, r.afternoon_vacated_at, r.evening_vacated_at, r.slot_vacated_at,
            ${IS_HOLIDAY_EXPR("r.date")} AS is_holiday,
            i.id AS i_id, i.building_id AS i_building_id, b.municipality AS i_municipality,
            b.name AS i_building, i.institution AS i_institution,
@@ -652,7 +689,7 @@ export async function listNewVacancies(
          SELECT i2.id FROM institutions i2 JOIN buildings b2 ON b2.id = i2.building_id
          WHERE b2.municipality = ?${rule.institution_id ? " AND i2.id = ?" : ""})`,
       `r.date >= ?`,
-      `(${divisions.map((d) => `(r.has_${d}_vacancy = 1 AND r.${d}_vacated_at >= ?)`).join(" OR ")})`,
+      `(${divisions.map((d) => `(r.${d}_vacated_at >= ? AND ${HAS_VACANCY(d)})`).join(" OR ")})`,
     ];
     const args: unknown[] = [JSON.stringify(holidays), rule.municipality];
     if (rule.institution_id) args.push(rule.institution_id);
@@ -664,14 +701,30 @@ export async function listNewVacancies(
       args.push(...rule.weekdays);
     }
     return db
-      .prepare(`${SEARCH_SELECT} WHERE ${conditions.join(" AND ")} LIMIT ?`)
+      .prepare(
+        `${SEARCH_SELECT} WHERE ${conditions.join(" AND ")} ORDER BY r.date, r.institution_id LIMIT ?`
+      )
       .bind(...args, MAX_NEW_VACANCIES);
   });
   const results = await db.batch<SearchRow>(statements);
   const hits = new Map<string, ReservationSearchHit>();
-  for (const row of results.flatMap((r) => r.results)) {
-    hits.set(`${row.institution_id}/${row.date}`, toSearchHit(row, since));
-  }
+  rules.forEach(({ divisions }, index) => {
+    const wants = (band: NotificationDivision) =>
+      divisions.length === 0 || divisions.includes(band);
+    for (const row of results[index]?.results ?? []) {
+      const key = `${row.institution_id}/${row.date}`;
+      const hit = toSearchHit(row, since);
+      const r = hit.reservation;
+      const found = hits.get(key)?.reservation;
+      r.is_morning_newly_vacant =
+        found?.is_morning_newly_vacant || (wants("morning") && r.is_morning_newly_vacant);
+      r.is_afternoon_newly_vacant =
+        found?.is_afternoon_newly_vacant || (wants("afternoon") && r.is_afternoon_newly_vacant);
+      r.is_evening_newly_vacant =
+        found?.is_evening_newly_vacant || (wants("evening") && r.is_evening_newly_vacant);
+      hits.set(key, hit);
+    }
+  });
   return [...hits.values()]
     .sort(
       (a, b) =>

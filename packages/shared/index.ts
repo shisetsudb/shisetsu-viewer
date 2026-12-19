@@ -29,6 +29,7 @@ export {
   RESERVATION_SYSTEMS,
   getReservationSystem,
   getPrimaryReservationSystem,
+  getBandDivisions,
   getReservationLabels,
   getRoomKind,
   resolveInstitutionRule,

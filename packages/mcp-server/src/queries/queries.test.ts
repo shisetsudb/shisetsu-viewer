@@ -22,6 +22,7 @@ const reservation: ReservationDto = {
   is_morning_newly_vacant: false,
   is_afternoon_newly_vacant: false,
   is_evening_newly_vacant: false,
+  newly_vacant_divisions: [],
   updated_at: "2026-10-01T00:00:00Z",
 };
 

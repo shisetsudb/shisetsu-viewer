@@ -353,7 +353,7 @@ async function handleAdminReservations(request: Request, env: Env): Promise<Resp
     return json({ received: body.rows.length, rowsWritten: 0, deferred: true }, { status: 202 });
   }
 
-  const { rowsWritten } = await upsertReservations(env.DB, parsed.rows);
+  const { rowsWritten } = await upsertReservations(env.DB, parsed.rows, reservationSystem);
   await recordScrapeRun(env.DB, reservationSystem.key, body.runId, rowsWritten);
   return json({ received: body.rows.length, rowsWritten, deferred: false });
 }

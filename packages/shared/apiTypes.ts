@@ -66,6 +66,7 @@ export interface ReservationDto {
   is_morning_newly_vacant: boolean;
   is_afternoon_newly_vacant: boolean;
   is_evening_newly_vacant: boolean;
+  newly_vacant_divisions: string[]; // RESERVATION_DIVISION_*
   updated_at: string;
 }
 

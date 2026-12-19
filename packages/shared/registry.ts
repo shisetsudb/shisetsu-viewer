@@ -1,3 +1,4 @@
+import type { NotificationDivision } from "./apiTypes.ts";
 import { FeeDivision, ReservationDivision, ReservationStatus } from "./types.ts";
 
 export interface MunicipalityConfig {
@@ -167,6 +168,8 @@ export interface ReservationLabels {
   readonly reservationStatus: Readonly<Record<string, string>>;
   readonly reservationDivision: Readonly<Record<string, string>>;
   readonly feeDivision: Readonly<Record<string, string>>;
+  // DIVISION_n の時刻は予約システムごとに違い、名前からは午前・午後・夜間が決まらない。
+  readonly divisionBands?: Readonly<Record<NotificationDivision, readonly ReservationDivision[]>>;
 }
 
 const KOUTOU_LABELS = {
@@ -234,6 +237,11 @@ const BUNKYO_LABELS = {
     [FeeDivision.DIVISION_4]: "４コマ",
     [FeeDivision.DIVISION_5]: "５コマ",
   },
+  divisionBands: {
+    morning: [ReservationDivision.DIVISION_1, ReservationDivision.DIVISION_2],
+    afternoon: [ReservationDivision.DIVISION_3, ReservationDivision.DIVISION_4],
+    evening: [ReservationDivision.DIVISION_5],
+  },
 } as const satisfies ReservationLabels;
 
 const KITA_LABELS = {
@@ -275,6 +283,11 @@ const KITA_LABELS = {
     [FeeDivision.DIVISION_4]: "④",
     [FeeDivision.DIVISION_5]: "⑤",
   },
+  divisionBands: {
+    morning: [ReservationDivision.DIVISION_1],
+    afternoon: [ReservationDivision.DIVISION_2, ReservationDivision.DIVISION_3],
+    evening: [ReservationDivision.DIVISION_4, ReservationDivision.DIVISION_5],
+  },
 } as const satisfies ReservationLabels;
 
 const KITA_COCOKITA_LABELS = {
@@ -315,6 +328,28 @@ const KITA_COCOKITA_LABELS = {
     [FeeDivision.DIVISION_8]: "13:00-14:45",
     [FeeDivision.DIVISION_9]: "15:00-16:45",
     [FeeDivision.DIVISION_10]: "17:00-18:45",
+  },
+  divisionBands: {
+    morning: [
+      ReservationDivision.DIVISION_6,
+      ReservationDivision.DIVISION_7,
+      ReservationDivision.DIVISION_11,
+      ReservationDivision.DIVISION_12,
+      ReservationDivision.DIVISION_13,
+    ],
+    afternoon: [
+      ReservationDivision.DIVISION_8,
+      ReservationDivision.DIVISION_9,
+      ReservationDivision.DIVISION_14,
+      ReservationDivision.DIVISION_15,
+      ReservationDivision.DIVISION_16,
+      ReservationDivision.DIVISION_17,
+    ],
+    evening: [
+      ReservationDivision.DIVISION_10,
+      ReservationDivision.DIVISION_18,
+      ReservationDivision.DIVISION_19,
+    ],
   },
 } as const satisfies ReservationLabels;
 
@@ -490,6 +525,26 @@ const SUGINAMI_LABELS = {
     [FeeDivision.EVENING]: "夜間",
     [FeeDivision.ONE_HOUR]: "1時間",
   },
+  divisionBands: {
+    morning: [
+      ReservationDivision.DIVISION_1,
+      ReservationDivision.DIVISION_2,
+      ReservationDivision.DIVISION_3,
+    ],
+    afternoon: [
+      ReservationDivision.DIVISION_4,
+      ReservationDivision.DIVISION_5,
+      ReservationDivision.DIVISION_6,
+      ReservationDivision.DIVISION_7,
+      ReservationDivision.DIVISION_8,
+    ],
+    evening: [
+      ReservationDivision.DIVISION_9,
+      ReservationDivision.DIVISION_10,
+      ReservationDivision.DIVISION_11,
+      ReservationDivision.DIVISION_12,
+    ],
+  },
 } as const satisfies ReservationLabels;
 
 const SUGINAMI_KOUKAIDOU_LABELS = {
@@ -526,6 +581,27 @@ const SUGINAMI_KOUKAIDOU_LABELS = {
     [FeeDivision.AFTERNOON]: "午後",
     [FeeDivision.EVENING]: "夜間",
     [FeeDivision.ONE_HOUR]: "1時間",
+  },
+  divisionBands: {
+    morning: [
+      ReservationDivision.DIVISION_1,
+      ReservationDivision.DIVISION_2,
+      ReservationDivision.DIVISION_3,
+    ],
+    afternoon: [
+      ReservationDivision.DIVISION_4,
+      ReservationDivision.DIVISION_5,
+      ReservationDivision.DIVISION_6,
+      ReservationDivision.DIVISION_7,
+      ReservationDivision.DIVISION_8,
+    ],
+    evening: [
+      ReservationDivision.DIVISION_9,
+      ReservationDivision.DIVISION_10,
+      ReservationDivision.DIVISION_11,
+      ReservationDivision.DIVISION_12,
+      ReservationDivision.DIVISION_13,
+    ],
   },
 } as const satisfies ReservationLabels;
 
@@ -697,6 +773,11 @@ const TAITO_LABELS = {
     [FeeDivision.EVENING_TWO]: "夜間1・2",
     [FeeDivision.DIVISION_1]: "全日",
   },
+  divisionBands: {
+    morning: [ReservationDivision.DIVISION_1],
+    afternoon: [ReservationDivision.DIVISION_1],
+    evening: [ReservationDivision.DIVISION_1],
+  },
 } as const satisfies ReservationLabels;
 
 const SHINAGAWA_LABELS = {
@@ -809,6 +890,27 @@ const ADACHI_LABELS = {
     [FeeDivision.EVENING_TWO]: "夜間2",
     [FeeDivision.ONE_HOUR]: "1時間",
   },
+  divisionBands: {
+    morning: [
+      ReservationDivision.DIVISION_1,
+      ReservationDivision.DIVISION_2,
+      ReservationDivision.DIVISION_3,
+    ],
+    afternoon: [
+      ReservationDivision.DIVISION_4,
+      ReservationDivision.DIVISION_5,
+      ReservationDivision.DIVISION_6,
+      ReservationDivision.DIVISION_7,
+      ReservationDivision.DIVISION_8,
+    ],
+    evening: [
+      ReservationDivision.DIVISION_9,
+      ReservationDivision.DIVISION_10,
+      ReservationDivision.DIVISION_11,
+      ReservationDivision.DIVISION_12,
+      ReservationDivision.DIVISION_13,
+    ],
+  },
 } as const satisfies ReservationLabels;
 
 const KATSUSHIKA_LABELS = {
@@ -851,6 +953,29 @@ const KATSUSHIKA_LABELS = {
     [FeeDivision.AFTERNOON_TWO]: "午後2",
     [FeeDivision.EVENING]: "夜間",
     [FeeDivision.ONE_HOUR]: "1時間",
+  },
+  divisionBands: {
+    morning: [
+      ReservationDivision.DIVISION_1,
+      ReservationDivision.DIVISION_2,
+      ReservationDivision.DIVISION_3,
+      ReservationDivision.DIVISION_4,
+    ],
+    afternoon: [
+      ReservationDivision.DIVISION_5,
+      ReservationDivision.DIVISION_6,
+      ReservationDivision.DIVISION_7,
+      ReservationDivision.DIVISION_8,
+      ReservationDivision.DIVISION_9,
+    ],
+    evening: [
+      ReservationDivision.DIVISION_10,
+      ReservationDivision.DIVISION_11,
+      ReservationDivision.DIVISION_12,
+      ReservationDivision.DIVISION_13,
+      ReservationDivision.DIVISION_14,
+      ReservationDivision.DIVISION_15,
+    ],
   },
 } as const satisfies ReservationLabels;
 
@@ -1596,6 +1721,14 @@ export function getReservationLabels(
     (reservationSystem ? getReservationSystem(reservationSystem) : undefined) ??
     getPrimaryReservationSystem(municipality)
   );
+}
+
+export function getBandDivisions(
+  labels: ReservationLabels | undefined,
+  band: NotificationDivision
+): string[] {
+  const name = `RESERVATION_DIVISION_${band.toUpperCase()}`;
+  return [name, `${name}_ONE`, `${name}_TWO`, ...(labels?.divisionBands?.[band] ?? [])];
 }
 
 export function getMunicipalityKeyByScraperTarget(target: string): MunicipalityKey | undefined {

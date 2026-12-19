@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { ReservationDivision, ReservationStatus } from "../../constants/enums";
 import { renderWithProviders, screen } from "../../test/utils/test-utils";
-import { getNewlyVacantDivisions } from "../../utils/reservation";
 import { ReservationStatusList } from "./ReservationStatusList";
 
 describe("ReservationStatusList", () => {
@@ -72,24 +71,25 @@ describe("ReservationStatusList", () => {
     expect([...items].map((li) => li.textContent)).toEqual(["9:00-11:45○"]);
   });
 
-  it("新しく空いた区分に NEW を付ける。午前①②のような分割区分にも付く", async () => {
+  it("新しく空いた区分にだけ NEW を付け、前から空いている区分には付けない", async () => {
     await renderWithProviders(
       <ReservationStatusList
-        institution={{ municipality: "MUNICIPALITY_KOUTOU", reservation_system: "tokyo-koutou" }}
-        newlyVacantDivisions={getNewlyVacantDivisions({
-          is_morning_newly_vacant: true,
-          is_afternoon_newly_vacant: false,
-          is_evening_newly_vacant: false,
-        })}
+        institution={{
+          municipality: "MUNICIPALITY_KATSUSHIKA",
+          reservation_system: "tokyo-katsushika",
+        }}
+        newlyVacantDivisions={new Set([ReservationDivision.DIVISION_4])}
         reservation={{
-          [ReservationDivision.MORNING_ONE]: ReservationStatus.VACANT,
-          [ReservationDivision.MORNING_TWO]: ReservationStatus.VACANT,
-          [ReservationDivision.EVENING]: ReservationStatus.VACANT,
+          [ReservationDivision.DIVISION_2]: ReservationStatus.VACANT,
+          [ReservationDivision.DIVISION_4]: ReservationStatus.VACANT,
         }}
       />
     );
 
     const items = document.querySelectorAll("li");
-    expect([...items].map((li) => li.textContent)).toEqual(["①空きNEW", "②空きNEW", "夜間空き"]);
+    expect([...items].map((li) => li.textContent)).toEqual([
+      "9:00-10:00空き",
+      "11:00-12:00空きNEW",
+    ]);
   });
 });

@@ -1,4 +1,11 @@
-import { canonicalizeReservation, type Building, type Institution } from "@shisetsu-viewer/shared";
+import {
+  canonicalizeReservation,
+  getBandDivisions,
+  NOTIFICATION_DIVISIONS,
+  type Building,
+  type Institution,
+  type ReservationLabels,
+} from "@shisetsu-viewer/shared";
 
 export interface UpsertResult {
   rowsWritten: number;
@@ -6,26 +13,38 @@ export interface UpsertResult {
 
 const NOW = `strftime('%Y-%m-%dT%H:%M:%fZ', 'now')`;
 
-const slotPaths = (division: string) =>
-  ["", "_ONE", "_TWO"].map((slot) => `'$.RESERVATION_DIVISION_${division}${slot}'`);
+const VACANT = "RESERVATION_STATUS_VACANT";
+const OLD = "reservations.reservation";
 
-// コマの構成が同じ行だけコマごとに比べる。has_*_vacancy の 0→1 だけでは空きのコマの入れ替わりを取りこぼし、
-// コマごとだけでは午後 → 午後1/2 の切り替えで、無かったコマが「空いた」扱いになり既存の空きに一斉に付く。
-const VACATED = (division: "morning" | "afternoon" | "evening") => {
-  const paths = slotPaths(division.toUpperCase());
-  const sameSlots = paths
-    .map(
-      (p) => `(excluded.reservation ->> ${p} IS NULL) = (reservations.reservation ->> ${p} IS NULL)`
-    )
-    .join(" AND ");
-  const slotVacated = paths
-    .map(
-      (p) => `(excluded.reservation ->> ${p} = 'RESERVATION_STATUS_VACANT'
-        AND reservations.reservation ->> ${p} IS NOT 'RESERVATION_STATUS_VACANT')`
-    )
-    .join(" OR ");
-  return `(CASE WHEN ${sameSlots} THEN (${slotVacated})
-    ELSE (excluded.has_${division}_vacancy AND NOT reservations.has_${division}_vacancy) END)`;
+// 前の行に無いコマをすべて「空いた」とは扱わない。午後 → 午後1/2 の切り替えで、既存の空きに一斉に新着が付く。
+// 時間帯に空きがあったなら時間帯の時刻を引き継ぐ。slot_vacated_at がまだ無い行のコマも同じ。
+const VACATED_AT = (labels: ReservationLabels | undefined) => {
+  const bands = NOTIFICATION_DIVISIONS.map((band) => {
+    const divisions = getBandDivisions(labels, band);
+    return {
+      inBand: `slot IN (${divisions.map((d) => `'${d}'`).join(", ")})`,
+      wasVacant: `'${VACANT}' IN (${divisions.map((d) => `${OLD} ->> '$.${d}'`).join(", ")})`,
+      vacatedAt: `reservations.${band}_vacated_at`,
+    };
+  });
+  const slots = [
+    ...new Set(NOTIFICATION_DIVISIONS.flatMap((band) => getBandDivisions(labels, band))),
+  ];
+  // コマの一覧を json_each(excluded.reservation) で得ると、コマの数だけ rows read が増える。
+  return `SELECT json_group_object(slot, at) FILTER (WHERE at IS NOT NULL),
+           ${bands.map(({ inBand }) => `MAX(at) FILTER (WHERE ${inBand})`).join(",\n           ")}
+         FROM (
+           SELECT slot, CASE
+             WHEN ${OLD} ->> slot <> '${VACANT}' THEN ${NOW}
+             WHEN ${OLD} ->> slot = '${VACANT}' AND reservations.slot_vacated_at IS NOT NULL
+               THEN reservations.slot_vacated_at ->> slot
+             ${bands
+               .map((b) => `WHEN ${b.inBand} THEN IIF(${b.wasVacant}, ${b.vacatedAt}, ${NOW})`)
+               .join("\n             ")}
+           END AS at
+           FROM (SELECT column1 AS slot FROM (VALUES ${slots.map((d) => `('${d}')`).join(", ")}))
+           WHERE excluded.reservation ->> slot = '${VACANT}'
+         )`;
 };
 
 function rowsWritten(result: D1Response): number {
@@ -35,7 +54,8 @@ function rowsWritten(result: D1Response): number {
 // reservation を canonicalize するのは、キー順の揺れで無変更行を UPDATE して D1 の書き込み枠を浪費しないため
 export async function upsertReservations(
   db: D1Database,
-  rows: { institution_id: string; date: string; reservation: Record<string, string> }[]
+  rows: { institution_id: string; date: string; reservation: Record<string, string> }[],
+  labels?: ReservationLabels
 ): Promise<UpsertResult> {
   if (rows.length === 0) return { rowsWritten: 0 };
   const payload = JSON.stringify(
@@ -54,9 +74,8 @@ export async function upsertReservations(
        ON CONFLICT (institution_id, date) DO UPDATE SET
          reservation = excluded.reservation,
          updated_at  = ${NOW},
-         morning_vacated_at   = IIF(${VACATED("morning")}, ${NOW}, reservations.morning_vacated_at),
-         afternoon_vacated_at = IIF(${VACATED("afternoon")}, ${NOW}, reservations.afternoon_vacated_at),
-         evening_vacated_at   = IIF(${VACATED("evening")}, ${NOW}, reservations.evening_vacated_at)
+         (slot_vacated_at, morning_vacated_at, afternoon_vacated_at, evening_vacated_at) =
+           (${VACATED_AT(labels)})
        WHERE reservations.reservation IS NOT excluded.reservation`
     )
     .bind(payload)

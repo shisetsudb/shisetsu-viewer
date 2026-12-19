@@ -1,8 +1,17 @@
-import type { Building, Hall, Institution } from "@shisetsu-viewer/shared";
+import {
+  getReservationSystem,
+  type Building,
+  type Hall,
+  type Institution,
+} from "@shisetsu-viewer/shared";
 import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { getInstitutionDetail } from "../src/db/queries.ts";
+import {
+  getInstitutionDetail,
+  listInstitutionReservations,
+  listNewVacancies,
+} from "../src/db/queries.ts";
 import {
   recordScrapeRun,
   todayRowsWritten,
@@ -140,6 +149,12 @@ const afternoonRow = (one: string, two: string) => ({
   },
 });
 
+const hourly = (status: string) => ({
+  institution_id: INST_ID,
+  date: "2026-08-01",
+  reservation: { RESERVATION_DIVISION_DIVISION_4: status },
+});
+
 describe("upsertReservations の *_vacated_at", () => {
   it("初めて取得した空き枠には付けない", async () => {
     await upsertReservations(env.DB, [vacancyRow(VACANT, VACANT)]);
@@ -154,15 +169,14 @@ describe("upsertReservations の *_vacated_at", () => {
     expect(got?.e).toBeNull();
   });
 
-  it("埋まっても消さず、別の区分が空いたときは元の区分の時刻を保つ", async () => {
+  it("空きが無くなった時間帯の時刻は消し、別の時間帯の時刻は保つ", async () => {
     await upsertReservations(env.DB, [vacancyRow(FILLED)]);
-    await upsertReservations(env.DB, [vacancyRow(VACANT)]);
+    await upsertReservations(env.DB, [vacancyRow(VACANT, VACANT)]);
     const first = await readVacatedAt();
     await new Promise((resolve) => setTimeout(resolve, 5));
     await upsertReservations(env.DB, [vacancyRow(FILLED, VACANT)]);
-    const second = await readVacatedAt();
-    expect(second?.m).toBe(first?.m);
-    expect(second?.e).not.toBeNull();
+    expect(await readVacatedAt()).toEqual({ m: null, a: null, e: first?.e });
+    expect(first?.e).not.toBeNull();
   });
 
   it("空きのまま他の区分だけ変わっても付け直さない", async () => {
@@ -208,6 +222,17 @@ describe("upsertReservations の *_vacated_at", () => {
     await upsertReservations(env.DB, [afternoonRow(VACANT, FILLED)]);
     await upsertReservations(env.DB, [afternoonRow(FILLED, VACANT)]);
     expect((await readVacatedAt())?.a).not.toBeNull();
+  });
+
+  it.each([
+    ["tokyo-adachi", "a"],
+    ["tokyo-katsushika", "m"],
+  ])("1 時間ごとのコマは予約システムの時刻で時間帯を決める（%s）", async (key, band) => {
+    const system = getReservationSystem(key);
+    await upsertReservations(env.DB, [hourly(FILLED)], system);
+    await upsertReservations(env.DB, [hourly(VACANT)], system);
+    const got = await readVacatedAt();
+    expect(Object.entries(got ?? {}).flatMap(([k, at]) => (at ? [k] : []))).toEqual([band]);
   });
 });
 
@@ -473,5 +498,125 @@ describe("holidays / scrape_runs / 予算台帳", () => {
       run_id: string;
     }>();
     expect(results.map((r) => r.run_id)).toEqual(["recent-run", "run-1"]);
+  });
+});
+
+const morningHits = async () => {
+  const rule = { municipality: "MUNICIPALITY_KATSUSHIKA", institution_id: null, weekdays: [] };
+  const hits = await listNewVacancies(
+    env.DB,
+    [{ ...rule, divisions: ["morning"] }],
+    "2026-08-01",
+    []
+  );
+  return hits.length;
+};
+const detail = async () => (await listInstitutionReservations(env.DB, INST_ID, {}, [])).items[0]!;
+const newSlots = async () =>
+  (await detail()).newly_vacant_divisions.map((d) => Number(d.split("_").at(-1)));
+const setLegacy = (hoursAgo: number) =>
+  env.DB.prepare(`UPDATE reservations SET slot_vacated_at = NULL, morning_vacated_at = ?`)
+    .bind(new Date(Date.now() - hoursAgo * 3_600_000).toISOString())
+    .run();
+
+describe("同じ時間帯にコマが複数あるときの新着の空き", () => {
+  const system = getReservationSystem("tokyo-katsushika");
+  const save = async (...vacant: number[]) => {
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    const slots = [1, 2, 3, 4, 5].map((n) => [
+      `RESERVATION_DIVISION_DIVISION_${n}`,
+      vacant.includes(n) ? VACANT : FILLED,
+    ]);
+    const row = { institution_id: INST_ID, date: "2026-08-01" };
+    return upsertReservations(
+      env.DB,
+      [{ ...row, reservation: Object.fromEntries(slots) as Record<string, string> }],
+      system
+    );
+  };
+
+  beforeEach(async () => {
+    await upsertBuildings(env.DB, [
+      {
+        ...building,
+        municipality: "MUNICIPALITY_KATSUSHIKA",
+        reservation_system: "tokyo-katsushika",
+      },
+    ]);
+    await upsertInstitutions(env.DB, [base]);
+  });
+
+  it("新しく空いたコマが埋まったら、前から空いているコマがあっても新着から外れる", async () => {
+    await save(2);
+    await save(2, 4);
+    expect((await detail()).is_morning_newly_vacant).toBe(true);
+    expect(await morningHits()).toBe(1);
+
+    await save(2);
+    expect((await detail()).is_morning_vacant).toBe(true);
+    expect((await detail()).is_morning_newly_vacant).toBe(false);
+    expect(await morningHits()).toBe(0);
+  });
+
+  it("2 コマが新しく空いて片方だけ埋まっても、もう片方は新着のまま残る", async () => {
+    await save();
+    await save(2, 4);
+    expect(await newSlots()).toEqual([2, 4]);
+    await save(2);
+    expect(await newSlots()).toEqual([2]);
+    expect(await morningHits()).toBe(1);
+  });
+
+  it("後から空いたコマが埋まったら、先に空いたコマの時刻に戻る", async () => {
+    await save();
+    await save(2);
+    const first = await readVacatedAt();
+    await save(2, 4);
+    expect((await readVacatedAt())?.m).not.toBe(first?.m);
+    await save(2);
+    expect(await readVacatedAt()).toEqual(first);
+  });
+
+  it("前から空いているだけのコマは、同じ時間帯の別のコマが空いても新着にならない", async () => {
+    await save(2);
+    expect(await newSlots()).toEqual([]);
+    await save(2, 4);
+    expect(await newSlots()).toEqual([4]);
+  });
+
+  it("埋まったコマがまた空いたら、新着に戻る", async () => {
+    await save(2, 4);
+    await save(2);
+    await save(2, 4);
+    expect(await newSlots()).toEqual([4]);
+  });
+
+  it("コマごとの時刻がない既存の行は、時間帯の時刻で新着を判定する", async () => {
+    await save(2, 4, 5);
+    await setLegacy(1);
+    expect(await newSlots()).toEqual([2, 4]);
+    await setLegacy(48);
+    expect(await newSlots()).toEqual([]);
+  });
+
+  it("コマごとの時刻がない既存の行を書き換えても、空いたままのコマは時間帯の時刻を引き継ぐ", async () => {
+    await save(2);
+    await setLegacy(1);
+    const before = await readVacatedAt();
+    await save(2, 5);
+    expect((await readVacatedAt())?.m).toBe(before?.m);
+    expect(await newSlots()).toEqual([2, 5]);
+
+    await save(2);
+    await setLegacy(48);
+    await save(2, 4);
+    expect(await newSlots()).toEqual([4]);
+  });
+
+  it("空きの増減があっても、書き込みは 1 行で済む", async () => {
+    await save(2);
+    expect((await save(2, 4)).rowsWritten).toBe(1);
+    expect((await save(2)).rowsWritten).toBe(1);
+    expect((await save(2)).rowsWritten).toBe(0);
   });
 });
