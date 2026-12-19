@@ -12,26 +12,26 @@
     "wouter": "3.13.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.72.1",
-    "@cloudflare/vitest-plugin": "1.10.3",
+    "@cloudflare/vite-plugin": "2.0.3",
+    "@cloudflare/vitest-plugin": "1.11.3",
     "@playwright/test": "1.66.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
+    "cf": "1.1.0",
     "msw": "3.0.10",
     "vite": "8.4.2",
     "vitest": "5.1.2",
-    "vitest-browser-react": "2.3.0",
-    "wrangler": "4.171.0"
+    "vitest-browser-react": "2.3.0"
   },
   "scripts": {
     "start": "vite --port 3000",
     "build": "npm run typecheck && vite build",
     "serve": "vite preview --port 3000",
-    "preview:ci": "case \"$WORKERS_CI_BRANCH\" in gh-readonly-queue/*) echo \"merge queue: skip preview\" ;; *) wrangler preview ;; esac",
-    "typecheck": "tsc && wrangler types && tsc -p worker",
+    "preview:ci": "case \"$WORKERS_CI_BRANCH\" in gh-readonly-queue/*) echo \"merge queue: skip preview\" ;; *) cf previews deploy ;; esac",
+    "typecheck": "tsc && cf workers types && tsc -p worker",
     "typecheck:tsrs": "tsrs && tsrs -p worker",
     "test": "TZ=Asia/Tokyo vitest",
     "test:ci": "TZ=Asia/Tokyo vitest --run",
@@ -45,9 +45,8 @@
     "test:all": "npm run test:ci && npm run test:e2e",
     "coverage": "TZ=Asia/Tokyo vitest run --coverage",
     "coverage:open": "TZ=Asia/Tokyo vitest run --coverage && open coverage/index.html",
-    "deploy": "wrangler deploy",
-    "deploy:versions": "wrangler versions upload",
-    "preview": "wrangler dev"
+    "deploy": "cf deploy --prebuilt --force",
+    "deploy:versions": "cf workers versions create --prebuilt"
   },
   "msw": {
     "workerDirectory": [
