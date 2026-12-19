@@ -288,6 +288,15 @@ async function searchRoom(page: Page, target: OtaTarget): Promise<void> {
   await page.locator("table.box_calendar").first().waitFor();
 }
 
+async function clickNextWeek(page: Page): Promise<boolean> {
+  // 分割区画（「第一集会室Ａ」など）のカレンダーにも同じ OffsetNext のリンクが付く
+  const nextLink = page.locator("a").filter({ hasText: "次の7日分" }).first();
+  if ((await nextLink.count()) === 0) return false;
+  await nextLink.click();
+  await page.waitForLoadState("networkidle");
+  return true;
+}
+
 const MAX_RECOVERIES = 3;
 
 async function recoverWeekAfter(page: Page, target: OtaTarget, lastWeek: OtaDay[]): Promise<void> {
@@ -302,11 +311,17 @@ async function recoverWeekAfter(page: Page, target: OtaTarget, lastWeek: OtaDay[
   await searchRoom(page, target).catch((e: unknown) => {
     throw new Error(`${broken}, search again failed: ${String(e)}`, { cause: e });
   });
-  await page.locator("#startDate").fill(nextDate);
+
+  // 続きの日付は直接指定しない。公開期間の外だと無視されて検索直後の最初の週が残り、終端と区別できない
+  await page.locator("#startDate").fill(firstDate);
   await page.getByRole("button", { name: "選択した条件で表示" }).click();
   await page.waitForLoadState("networkidle");
+  const restored = toISODateString((await extractWeek(page))[0]?.date ?? "");
+  if (restored !== firstDate) {
+    throw new Error(`${broken}, expected week of ${firstDate} but got ${restored}`);
+  }
 
-  // 公開期間の外を指定すると最後の週に丸められる。そのときは extractPage の終端検知に任せる
+  await clickNextWeek(page);
   const shown = toISODateString((await extractWeek(page))[0]?.date ?? "");
   if (shown !== nextDate && shown !== firstDate) {
     throw new Error(`${broken}, expected week of ${nextDate} but got ${shown}`);
@@ -350,11 +365,7 @@ export const scraper = defineScraper({
       },
       isDone: (collected) => collected.length >= pageCount,
       goNext: async () => {
-        // 分割区画（「第一集会室Ａ」など）のカレンダーにも同じ OffsetNext のリンクが付く
-        const nextLink = page.locator("a").filter({ hasText: "次の7日分" }).first();
-        if ((await nextLink.count()) === 0) return false;
-        await nextLink.click();
-        await page.waitForLoadState("networkidle");
+        if (!(await clickNextWeek(page))) return false;
         if ((await page.locator("table.box_calendar").count()) === 0) {
           if (recoveries >= MAX_RECOVERIES) {
             throw new Error(`calendar missing in response（${recoveries} 回検索し直した）`);
