@@ -1,15 +1,11 @@
 import {
-  getBandDivisions,
-  getReservationLabels,
-  NOTIFICATION_DIVISIONS,
-  type ReservationDto,
   type ReservationSearchHit,
   type ReservationSearchQueryParams,
   type ScrapeRun,
 } from "@shisetsu-viewer/shared";
 import { addMonths, format, isAfter, isBefore, isSameDay } from "date-fns";
 
-import { ReservationDivision, ReservationStatus } from "../constants/enums";
+import { ReservationDivision } from "../constants/enums";
 import {
   getMunicipalitiesFromUrlParam,
   getReservationDivisionLabel,
@@ -77,25 +73,6 @@ export const sortByReservationDivision = (obj: Record<string, string>): [string,
     ([a], [b]) =>
       RESERVATION_DIVISION_ORDER[a as ReservationDivisionKey] -
       RESERVATION_DIVISION_ORDER[b as ReservationDivisionKey]
-  );
-};
-
-export const getNewlyVacantDivisions = (
-  institution: LabelSource,
-  reservation: Pick<
-    ReservationDto,
-    | "reservation"
-    | "is_morning_newly_vacant"
-    | "is_afternoon_newly_vacant"
-    | "is_evening_newly_vacant"
-  >
-): Set<string> => {
-  const labels = getReservationLabels(institution.reservation_system, institution.municipality);
-  const bands = NOTIFICATION_DIVISIONS.filter((band) => reservation[`is_${band}_newly_vacant`]);
-  return new Set(
-    bands
-      .flatMap((band) => getBandDivisions(labels, band))
-      .filter((division) => reservation.reservation[division] === ReservationStatus.VACANT)
   );
 };
 

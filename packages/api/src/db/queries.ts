@@ -421,12 +421,32 @@ interface ReservationRow {
   morning_vacated_at: string | null;
   afternoon_vacated_at: string | null;
   evening_vacated_at: string | null;
+  slot_vacated_at: string | null;
   updated_at: string;
   i_reservation_system: string | null;
 }
 
 const isNewlyVacant = (vacant: boolean, vacatedAt: string | null, since: string) =>
   vacant && vacatedAt !== null && vacatedAt >= since;
+
+function newlyVacantDivisions(
+  row: ReservationRow,
+  reservation: Record<string, string>,
+  system: ReservationSystemConfig | undefined,
+  since: string
+): string[] {
+  const slots = row.slot_vacated_at === null ? null : parseJsonObject(row.slot_vacated_at);
+  const divisions = NOTIFICATION_DIVISIONS.flatMap((band) =>
+    getBandDivisions(system, band).filter((division) =>
+      isNewlyVacant(
+        reservation[division] === VACANT,
+        slots ? (slots[division] ?? null) : row[`${band}_vacated_at`],
+        since
+      )
+    )
+  );
+  return [...new Set(divisions)];
+}
 
 function toReservationDto(row: ReservationRow, since: string): ReservationDto {
   const reservation = parseReservation(row.reservation);
@@ -449,6 +469,7 @@ function toReservationDto(row: ReservationRow, since: string): ReservationDto {
     is_morning_newly_vacant: isNewlyVacant(morning, row.morning_vacated_at, since),
     is_afternoon_newly_vacant: isNewlyVacant(afternoon, row.afternoon_vacated_at, since),
     is_evening_newly_vacant: isNewlyVacant(evening, row.evening_vacated_at, since),
+    newly_vacant_divisions: newlyVacantDivisions(row, reservation, system, since),
     updated_at: row.updated_at,
   };
 }
@@ -516,7 +537,7 @@ export async function listInstitutionReservations(
     SELECT institution_id, date, reservation, updated_at,
            (SELECT b.reservation_system FROM institutions i JOIN buildings b ON b.id = i.building_id
             WHERE i.id = ?) AS i_reservation_system,
-           morning_vacated_at, afternoon_vacated_at, evening_vacated_at,
+           morning_vacated_at, afternoon_vacated_at, evening_vacated_at, slot_vacated_at,
            ${IS_HOLIDAY_EXPR("date")} AS is_holiday
     FROM reservations
     WHERE ${conditions.join(" AND ")}
@@ -624,7 +645,7 @@ export async function searchReservations(
 // 先頭の ? は IS_HOLIDAY_EXPR が使う祝日配列
 const SEARCH_SELECT = `
     SELECT r.institution_id, r.date, r.reservation, r.updated_at,
-           r.morning_vacated_at, r.afternoon_vacated_at, r.evening_vacated_at,
+           r.morning_vacated_at, r.afternoon_vacated_at, r.evening_vacated_at, r.slot_vacated_at,
            ${IS_HOLIDAY_EXPR("r.date")} AS is_holiday,
            i.id AS i_id, i.building_id AS i_building_id, b.municipality AS i_municipality,
            b.name AS i_building, i.institution AS i_institution,

@@ -112,6 +112,7 @@ export const createMockReservationDto = (overrides?: Partial<ReservationDto>): R
   is_morning_newly_vacant: false,
   is_afternoon_newly_vacant: false,
   is_evening_newly_vacant: false,
+  newly_vacant_divisions: [],
   updated_at: "2024-09-30T12:00:00",
   ...overrides,
 });
