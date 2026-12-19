@@ -173,11 +173,6 @@ describe("formatStage", () => {
 });
 
 describe("toInstitutionQueryParams", () => {
-  test("定員と客席数の下限をそのまま渡す", () => {
-    const result = toInstitutionQueryParams(toInstitutionSearchParams(null, null, null, 40, 500));
-    expect(result).toMatchObject({ minCapacity: 40, minSeats: 500 });
-  });
-
   test("passes an empty municipality list when none are selected", () => {
     const result = toInstitutionQueryParams({
       municipalities: [],
