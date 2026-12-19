@@ -20,14 +20,6 @@ const ReservationLink = () => {
   );
 };
 
-const NotificationsLink = () => {
-  const {
-    userInfo: { anonymous },
-  } = useAuth();
-  if (anonymous) return null;
-  return <Link to={ROUTES.notifications}>新着の空き</Link>;
-};
-
 export const Header = () => {
   const isMobile = useIsMobile();
 
@@ -55,9 +47,6 @@ export const Header = () => {
             <div className={styles["menu"]}>
               <Suspense fallback={<span>予約検索</span>}>
                 <ReservationLink />
-              </Suspense>
-              <Suspense fallback={null}>
-                <NotificationsLink />
               </Suspense>
               <Link to={ROUTES.institution}>施設検索</Link>
             </div>

@@ -4,8 +4,6 @@ import type {
   InstitutionDetail,
   InstitutionsQueryParams,
   InstitutionSummary,
-  NotificationRule,
-  NotificationRules,
   Page,
   ReservationDto,
   ReservationSearchHit,
@@ -13,7 +11,7 @@ import type {
   ScrapeRun,
 } from "@shisetsu-viewer/shared";
 
-import { apiGet, apiSend } from "./client";
+import { apiGet } from "./client";
 
 const BASE = "/api";
 
@@ -65,24 +63,4 @@ export function fetchHolidays(params: {
   endDate: string;
 }): Promise<{ items: Holiday[] }> {
   return apiGet(`${BASE}/v1/holidays`, params);
-}
-
-export function fetchNotificationRules(): Promise<NotificationRules> {
-  return apiGet(`${BASE}/v1/me/notification-rules`, {});
-}
-
-export async function saveNotificationRules(items: NotificationRule[]): Promise<NotificationRules> {
-  return (
-    (await apiSend<NotificationRules>(`${BASE}/v1/me/notification-rules`, "PUT", { items })) ?? {
-      items: [],
-    }
-  );
-}
-
-export async function deleteNotificationRules(): Promise<void> {
-  await apiSend(`${BASE}/v1/me/notification-rules`, "DELETE");
-}
-
-export function fetchNewVacancies(): Promise<{ items: ReservationSearchHit[] }> {
-  return apiGet(`${BASE}/v1/me/new-vacancies`, {});
 }

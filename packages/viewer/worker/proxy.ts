@@ -12,20 +12,10 @@ const ALLOWED_PATHS: RegExp[] = [
   /^\/v1\/reservations\/search$/,
   /^\/v1\/scrape-runs$/,
   /^\/v1\/holidays$/,
-  /^\/v1\/me\/notification-rules$/,
-  /^\/v1\/me\/new-vacancies$/,
 ];
-
-const WRITE_METHODS: Record<string, string[]> = {
-  "/v1/me/notification-rules": ["PUT", "DELETE"],
-};
 
 export function isAllowedApiPath(path: string): boolean {
   return ALLOWED_PATHS.some((pattern) => pattern.test(path));
-}
-
-export function allowedMethods(path: string): string[] {
-  return ["GET", ...(WRITE_METHODS[path] ?? [])];
 }
 
 // ヘッダを引き継がないのは Cookie と Origin を api へ渡さないため。
@@ -44,14 +34,9 @@ export async function proxyToApi(params: {
   const clientIp = params.request.headers.get("CF-Connecting-IP");
   if (clientIp) headers.set("CF-Connecting-IP", clientIp);
 
-  const method = params.request.method;
-  const hasBody = method === "PUT";
-  if (hasBody) headers.set("Content-Type", "application/json");
-
   const upstream = new Request(`${INTERNAL_ORIGIN}${params.apiPath}${search}`, {
-    method,
+    method: "GET",
     headers,
-    body: hasBody ? await params.request.text() : null,
   });
 
   return await params.api.fetch(upstream);

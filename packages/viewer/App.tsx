@@ -16,8 +16,6 @@ const Building = lazy(() => import("./pages/Building"));
 /* istanbul ignore next */
 const Detail = lazy(() => import("./pages/Detail"));
 /* istanbul ignore next */
-const Notifications = lazy(() => import("./pages/Notifications"));
-/* istanbul ignore next */
 const Reservation = lazy(() => import("./pages/Reservation"));
 /* istanbul ignore next */
 const Top = lazy(() => import("./pages/Top"));
@@ -29,9 +27,6 @@ const Routes = () => {
         <Switch>
           <Route path={ROUTES.reservation}>
             <AuthGuard Component={<Reservation />} />
-          </Route>
-          <Route path={ROUTES.notifications}>
-            <AuthGuard Component={<Notifications />} />
           </Route>
           <Route path={ROUTES.building}>
             <Building />

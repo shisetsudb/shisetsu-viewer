@@ -4,7 +4,7 @@ React 19 SPA + BFF（`worker/`）。ソースはパッケージ直下（`src/` �
 
 - Router は wouter、スタイルは CSS Modules + `theme.css`。MUI・React Router は使わない。
 - ブラウザはトークンを持たない。BFF が Cookie のセッションから Auth0 のアクセストークンを付けて api へ転送する。BFF はユーザー情報を D1 に書かない（個人情報は Auth0 に隔離する方針）。
-- BFF が転送するのは `worker/proxy.ts` に列挙した経路だけ。api に読み取り経路を足したらここにも足す。書き込みは `WRITE_METHODS` に列挙した経路とメソッドだけで、同一オリジンの `Origin` が要る。
+- BFF が転送するのは `worker/proxy.ts` に列挙した経路だけ。api に読み取り経路を足したらここにも足す。
 
 ## Testing の罠
 

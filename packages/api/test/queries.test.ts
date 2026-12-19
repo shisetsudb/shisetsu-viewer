@@ -1,4 +1,7 @@
-import { canonicalizeReservation } from "@shisetsu-viewer/shared";
+import {
+  canonicalizeReservation,
+  type ReservationSearchQueryParams,
+} from "@shisetsu-viewer/shared";
 import { env } from "cloudflare:test";
 import { beforeAll, describe, expect, it } from "vitest";
 
@@ -488,5 +491,129 @@ describe("listHolidays", () => {
 
   it("範囲外の祝日は返さない", async () => {
     expect(await listHolidays(env.DB, "2026-08-12", "2026-08-12")).toEqual([]);
+  });
+});
+
+const insertVacated = (
+  id: string,
+  date: string,
+  reservation: Record<string, string>,
+  vacated: { morning?: string; evening?: string }
+) =>
+  env.DB.prepare(
+    `INSERT INTO reservations
+         (institution_id, date, reservation, morning_vacated_at, evening_vacated_at)
+       VALUES (?, ?, ?, ?, ?)`
+  ).bind(
+    id,
+    date,
+    canonicalizeReservation(reservation),
+    vacated.morning ?? null,
+    vacated.evening ?? null
+  );
+const slots = (morning: string, evening: string) => ({
+  RESERVATION_DIVISION_MORNING: morning,
+  RESERVATION_DIVISION_EVENING: evening,
+});
+const searchNovember = async (params: Partial<ReservationSearchQueryParams> = {}) => {
+  const page = await searchReservations(
+    env.DB,
+    { startDate: "2026-11-01", endDate: "2026-11-30", ...params },
+    await loadHolidays(env.DB)
+  );
+  return page.items.map((h) => `${h.reservation.date} ${h.institution.id}`);
+};
+
+describe("searchReservations の isNewlyVacant", () => {
+  const [ROOM, HALL] = [INSTITUTIONS[0].id, INSTITUTIONS[1].id];
+  const HOURLY_BUILDING = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+  const HOURLY_ROOM = "33333333-3333-4333-8333-333333333333";
+  const [V, X] = ["RESERVATION_STATUS_VACANT", "RESERVATION_STATUS_STATUS_1"];
+
+  beforeAll(async () => {
+    const [recent, old] = [hoursAgo(1), hoursAgo(48)];
+    await env.DB.batch([
+      env.DB.prepare(
+        `INSERT INTO buildings
+           (id, prefecture, municipality, name, kana, system_name, address, reservation_system)
+         VALUES (?, 'PREFECTURE_TOKYO', 'MUNICIPALITY_KATSUSHIKA', '会館', 'かいかん', 'k', '', 'tokyo-katsushika')`
+      ).bind(HOURLY_BUILDING),
+      env.DB.prepare(
+        `INSERT INTO institutions (id, building_id, institution, institution_kana, institution_system_name)
+         VALUES (?, ?, '音楽室', 'おんがくしつ', 'o')`
+      ).bind(HOURLY_ROOM, HOURLY_BUILDING),
+      insertVacated(HALL, "2026-11-02", slots(V, X), { morning: recent }),
+      insertVacated(ROOM, "2026-11-03", slots(V, V), { morning: recent, evening: old }),
+      insertVacated(ROOM, "2026-11-04", slots(V, V), { morning: old }),
+      insertVacated(ROOM, "2026-11-05", slots(X, V), { morning: recent }),
+      insertVacated(
+        HOURLY_ROOM,
+        "2026-11-06",
+        {
+          RESERVATION_DIVISION_DIVISION_4: V,
+          RESERVATION_DIVISION_DIVISION_5: X,
+          RESERVATION_DIVISION_DIVISION_11: V,
+        },
+        { evening: recent }
+      ),
+      insertVacated(ROOM, "2026-12-01", slots(V, X), { morning: recent }),
+    ]);
+  });
+
+  it("24 時間以内に空き、今も空いている枠だけを、期間内で日付順に返す", async () => {
+    expect(await searchNovember({ isNewlyVacant: true })).toEqual([
+      `2026-11-02 ${HALL}`,
+      `2026-11-03 ${ROOM}`,
+      `2026-11-06 ${HOURLY_ROOM}`,
+    ]);
+  });
+
+  it("時間帯も選ぶと、その時間帯が新しく空いた枠だけを返す", async () => {
+    expect(await searchNovember({ isNewlyVacant: true, isEveningVacant: true })).toEqual([
+      `2026-11-06 ${HOURLY_ROOM}`,
+    ]);
+    expect(
+      await searchNovember({ isNewlyVacant: true, isMorningVacant: true, isEveningVacant: true })
+    ).toEqual([`2026-11-03 ${ROOM}`, `2026-11-06 ${HOURLY_ROOM}`]);
+  });
+
+  it("地区・楽器の絞り込みと併用できる", async () => {
+    const municipality = ["MUNICIPALITY_KOUTOU"];
+    expect(
+      await searchNovember({ isNewlyVacant: true, municipality, isAvailableBrass: true })
+    ).toEqual([`2026-11-03 ${ROOM}`]);
+  });
+
+  it("limit + cursor で重複・欠落なくページングする", async () => {
+    const params = {
+      startDate: "2026-11-01",
+      endDate: "2026-11-30",
+      isNewlyVacant: true,
+      limit: 2,
+    };
+    const first = await searchReservations(env.DB, params, []);
+    const second = await searchReservations(
+      env.DB,
+      { ...params, cursor: first.pageInfo.endCursor! },
+      []
+    );
+    expect(first.items.map((h) => h.reservation.date)).toEqual(["2026-11-02", "2026-11-03"]);
+    expect(second.items.map((h) => h.reservation.date)).toEqual(["2026-11-06"]);
+    expect(second.pageInfo.hasNextPage).toBe(false);
+  });
+
+  it("1 時間ごとのコマは、予約システムの時刻で午前・午後・夜間の空きを判定する", async () => {
+    const municipality = ["MUNICIPALITY_KATSUSHIKA"];
+    expect(await searchNovember({ municipality, isMorningVacant: true })).toHaveLength(1);
+    expect(await searchNovember({ municipality, isAfternoonVacant: true })).toHaveLength(0);
+    expect(await searchNovember({ municipality, isEveningVacant: true })).toHaveLength(1);
+
+    const { items } = await listInstitutionReservations(env.DB, HOURLY_ROOM, {}, []);
+    expect(items[0]).toMatchObject({
+      is_morning_vacant: true,
+      is_afternoon_vacant: false,
+      is_evening_vacant: true,
+      is_evening_newly_vacant: true,
+    });
   });
 });

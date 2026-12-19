@@ -1,7 +1,7 @@
 import {
   getBandDivisions,
   getReservationSystem,
-  NOTIFICATION_DIVISIONS,
+  VACANCY_BANDS,
   RESERVATION_SYSTEMS,
   type BuildingDetail,
   type BuildingDto,
@@ -16,8 +16,7 @@ import {
   type ReservationSearchQueryParams,
   type Hall,
   type Holiday,
-  type NotificationDivision,
-  type NotificationRule,
+  type VacancyBand,
   type ReservationSystemConfig,
   type ScrapeRun,
   type UsageFeeEntry,
@@ -436,7 +435,7 @@ function newlyVacantDivisions(
   since: string
 ): string[] {
   const slots = row.slot_vacated_at === null ? null : parseJsonObject(row.slot_vacated_at);
-  const divisions = NOTIFICATION_DIVISIONS.flatMap((band) =>
+  const divisions = VACANCY_BANDS.flatMap((band) =>
     getBandDivisions(system, band).filter((division) =>
       isNewlyVacant(
         reservation[division] === VACANT,
@@ -451,7 +450,7 @@ function newlyVacantDivisions(
 function toReservationDto(row: ReservationRow, since: string): ReservationDto {
   const reservation = parseReservation(row.reservation);
   const system = getReservationSystem(row.i_reservation_system ?? "");
-  const isVacant = (band: NotificationDivision) =>
+  const isVacant = (band: VacancyBand) =>
     getBandDivisions(system, band).some((division) => reservation[division] === VACANT);
   const [morning, afternoon, evening] = [
     isVacant("morning"),
@@ -564,7 +563,7 @@ interface SearchRow extends ReservationRow {
 }
 
 // 生成列の has_*_vacancy は同じ行しか見られず、予約システムごとに時刻が違う DIVISION_n を含められない。
-const HAS_VACANCY = (band: NotificationDivision) => {
+const HAS_VACANCY = (band: VacancyBand) => {
   const cases = Object.values<ReservationSystemConfig>(RESERVATION_SYSTEMS).flatMap((system) => {
     const divisions = system.divisionBands?.[band] ?? [];
     if (divisions.length === 0) return [];
@@ -573,6 +572,12 @@ const HAS_VACANCY = (band: NotificationDivision) => {
   });
   return `(r.has_${band}_vacancy = 1 OR CASE b.reservation_system ${cases.join(" ")} ELSE 0 END)`;
 };
+
+const BAND_PARAMS = {
+  morning: "isMorningVacant",
+  afternoon: "isAfternoonVacant",
+  evening: "isEveningVacant",
+} as const;
 
 export async function searchReservations(
   db: D1Database,
@@ -595,15 +600,15 @@ export async function searchReservations(
     conditions.push(IS_HOLIDAY_EXPR("r.date"));
     args.push(JSON.stringify(holidays));
   }
-  const vacancyFilters: [boolean | undefined, string][] = [
-    [params.isMorningVacant, HAS_VACANCY("morning")],
-    [params.isAfternoonVacant, HAS_VACANCY("afternoon")],
-    [params.isEveningVacant, HAS_VACANCY("evening")],
-  ];
-  for (const [flag, condition] of vacancyFilters) {
-    if (flag === true) {
-      conditions.push(condition);
-    }
+  const bands = VACANCY_BANDS.filter((band) => params[BAND_PARAMS[band]] === true);
+  conditions.push(...bands.map(HAS_VACANCY));
+  if (params.isNewlyVacant === true) {
+    const candidates = bands.length > 0 ? bands : VACANCY_BANDS;
+    conditions.push(
+      `r.last_vacated_at >= ?`,
+      `(${candidates.map((band) => `(r.${band}_vacated_at >= ? AND ${HAS_VACANCY(band)})`).join(" OR ")})`
+    );
+    args.push(since, ...candidates.map(() => since));
   }
   const availabilityFilters: [boolean | undefined, string][] = [
     [params.isAvailableStrings, "i.is_available_strings"],
@@ -628,7 +633,7 @@ export async function searchReservations(
   }
 
   const sql = `
-    ${SEARCH_SELECT}
+    ${params.isNewlyVacant === true ? NEWLY_VACANT_SELECT : SEARCH_SELECT}
     WHERE ${conditions.join(" AND ")}
     ORDER BY r.date, r.institution_id
     LIMIT ?`;
@@ -655,6 +660,13 @@ const SEARCH_SELECT = `
     JOIN institutions i ON i.id = r.institution_id
     JOIN buildings b ON b.id = i.building_id`;
 
+// 新しく空いた行は全体の 1% に満たないので、日付ではなく last_vacated_at の索引から入る。
+// CROSS JOIN は SQLite の結合順の固定。外すと区から入り、期間内の行をすべて読みうる。
+const NEWLY_VACANT_SELECT = SEARCH_SELECT.replace(
+  "FROM reservations r",
+  "FROM reservations r INDEXED BY idx_reservations_last_vacated"
+).replaceAll(" JOIN ", " CROSS JOIN ");
+
 function toSearchHit(row: SearchRow, since: string): ReservationSearchHit {
   return {
     reservation: toReservationDto(row, since),
@@ -669,69 +681,6 @@ function toSearchHit(row: SearchRow, since: string): ReservationSearchHit {
       reservation_system: row.i_reservation_system,
     },
   };
-}
-
-const MAX_NEW_VACANCIES = 100;
-
-// 予約の差分から出す。施設で先に絞るのは、日付インデックスから入ると全自治体の未来の行を読むため。
-export async function listNewVacancies(
-  db: D1Database,
-  rules: NotificationRule[],
-  today: string,
-  holidays: string[]
-): Promise<ReservationSearchHit[]> {
-  if (rules.length === 0) return [];
-  const since = newlyVacantSince();
-  const statements = rules.map((rule) => {
-    const divisions = rule.divisions.length > 0 ? rule.divisions : NOTIFICATION_DIVISIONS;
-    const conditions = [
-      `r.institution_id IN (
-         SELECT i2.id FROM institutions i2 JOIN buildings b2 ON b2.id = i2.building_id
-         WHERE b2.municipality = ?${rule.institution_id ? " AND i2.id = ?" : ""})`,
-      `r.date >= ?`,
-      `(${divisions.map((d) => `(r.${d}_vacated_at >= ? AND ${HAS_VACANCY(d)})`).join(" OR ")})`,
-    ];
-    const args: unknown[] = [JSON.stringify(holidays), rule.municipality];
-    if (rule.institution_id) args.push(rule.institution_id);
-    args.push(today, ...divisions.map(() => since));
-    if (rule.weekdays.length > 0) {
-      conditions.push(
-        `CAST(strftime('%w', r.date) AS INTEGER) IN (${placeholders(rule.weekdays.length)})`
-      );
-      args.push(...rule.weekdays);
-    }
-    return db
-      .prepare(
-        `${SEARCH_SELECT} WHERE ${conditions.join(" AND ")} ORDER BY r.date, r.institution_id LIMIT ?`
-      )
-      .bind(...args, MAX_NEW_VACANCIES);
-  });
-  const results = await db.batch<SearchRow>(statements);
-  const hits = new Map<string, ReservationSearchHit>();
-  rules.forEach(({ divisions }, index) => {
-    const wants = (band: NotificationDivision) =>
-      divisions.length === 0 || divisions.includes(band);
-    for (const row of results[index]?.results ?? []) {
-      const key = `${row.institution_id}/${row.date}`;
-      const hit = toSearchHit(row, since);
-      const r = hit.reservation;
-      const found = hits.get(key)?.reservation;
-      r.is_morning_newly_vacant =
-        found?.is_morning_newly_vacant || (wants("morning") && r.is_morning_newly_vacant);
-      r.is_afternoon_newly_vacant =
-        found?.is_afternoon_newly_vacant || (wants("afternoon") && r.is_afternoon_newly_vacant);
-      r.is_evening_newly_vacant =
-        found?.is_evening_newly_vacant || (wants("evening") && r.is_evening_newly_vacant);
-      hits.set(key, hit);
-    }
-  });
-  return [...hits.values()]
-    .sort(
-      (a, b) =>
-        a.reservation.date.localeCompare(b.reservation.date) ||
-        a.institution.id.localeCompare(b.institution.id)
-    )
-    .slice(0, MAX_NEW_VACANCIES);
 }
 
 /**

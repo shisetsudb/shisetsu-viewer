@@ -1,4 +1,4 @@
-import type { NotificationDivision } from "./apiTypes.ts";
+import type { VacancyBand } from "./apiTypes.ts";
 import { FeeDivision, ReservationDivision, ReservationStatus } from "./types.ts";
 
 export interface MunicipalityConfig {
@@ -169,7 +169,7 @@ export interface ReservationLabels {
   readonly reservationDivision: Readonly<Record<string, string>>;
   readonly feeDivision: Readonly<Record<string, string>>;
   // DIVISION_n の時刻は予約システムごとに違い、名前からは午前・午後・夜間が決まらない。
-  readonly divisionBands?: Readonly<Record<NotificationDivision, readonly ReservationDivision[]>>;
+  readonly divisionBands?: Readonly<Record<VacancyBand, readonly ReservationDivision[]>>;
 }
 
 const KOUTOU_LABELS = {
@@ -1725,7 +1725,7 @@ export function getReservationLabels(
 
 export function getBandDivisions(
   labels: ReservationLabels | undefined,
-  band: NotificationDivision
+  band: VacancyBand
 ): string[] {
   const name = `RESERVATION_DIVISION_${band.toUpperCase()}`;
   return [name, `${name}_ONE`, `${name}_TWO`, ...(labels?.divisionBands?.[band] ?? [])];

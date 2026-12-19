@@ -10,7 +10,7 @@ import {
   type FetchLike,
 } from "./auth0.ts";
 import { readCookie, serializeCookie } from "./cookies.ts";
-import { allowedMethods, isAllowedApiPath, proxyToApi } from "./proxy.ts";
+import { isAllowedApiPath, proxyToApi } from "./proxy.ts";
 import { keyLoader, seal, toBase64Url, unseal, type KeyLoader, type Session } from "./session.ts";
 
 export type Env = Cloudflare.Env;
@@ -236,27 +236,17 @@ async function handleApi(
   apiPath: string
 ): Promise<Response> {
   if (!isAllowedApiPath(apiPath)) return new Response("not found", { status: 404 });
-  const methods = allowedMethods(apiPath);
-  if (!methods.includes(request.method)) {
-    return new Response("method not allowed", {
-      status: 405,
-      headers: { Allow: methods.join(", ") },
-    });
-  }
-  const isRead = request.method === "GET";
-  // SameSite=Lax の Cookie は同一サイトの別オリジン（サブドメイン）からの PUT にも載るので、Origin で閉じる。
-  if (!isRead && request.headers.get("Origin") !== new URL(request.url).origin) {
-    return new Response("forbidden", { status: 403 });
+  // 素通しにすると POST が GET に変換されて 200 を返し、キャッシュにも載る。
+  if (request.method !== "GET") {
+    return new Response("method not allowed", { status: 405, headers: { Allow: "GET" } });
   }
 
   // 入るのは api が public と宣言したロール非依存の応答だけなので、ログイン中も読む。
   // 読まないとログインユーザーだけが毎回 D1 を引く（無料枠の制約は rows read）。
   const cache = caches.default;
   const cacheKey = new Request(request.url, { method: "GET" });
-  if (isRead) {
-    const hit = await cache.match(cacheKey);
-    if (hit) return new Response(hit.body, hit);
-  }
+  const hit = await cache.match(cacheKey);
+  if (hit) return new Response(hit.body, hit);
 
   const { session, cookies, unavailable } = await loadSession(request, env, keys, deps);
   if (unavailable) return new Response("auth temporarily unavailable", { status: 503 });
@@ -268,11 +258,7 @@ async function handleApi(
     token: session?.accessToken ?? null,
   });
 
-  if (
-    isRead &&
-    upstream.status === 200 &&
-    upstream.headers.get("Cache-Control")?.includes("public")
-  ) {
+  if (upstream.status === 200 && upstream.headers.get("Cache-Control")?.includes("public")) {
     ctx.waitUntil(cache.put(cacheKey, upstream.clone()));
   }
   if (cookies.length === 0) return upstream;

@@ -30,23 +30,6 @@ const ReservationItem = ({ onClick }: { onClick: () => void }) => {
   );
 };
 
-const NotificationsItem = ({ onClick }: { onClick: () => void }) => {
-  const {
-    userInfo: { anonymous },
-  } = useAuth();
-  if (anonymous) return null;
-  return (
-    <Link
-      className={styles["menuItemLink"]}
-      onClick={onClick}
-      role="menuitem"
-      to={ROUTES.notifications}
-    >
-      新着の空き
-    </Link>
-  );
-};
-
 export const HeaderMenuButton = () => {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -98,9 +81,6 @@ export const HeaderMenuButton = () => {
           <div className={styles["section"]}>
             <Suspense fallback={<DisabledReservationItem />}>
               <ReservationItem onClick={close} />
-            </Suspense>
-            <Suspense fallback={null}>
-              <NotificationsItem onClick={close} />
             </Suspense>
             <Link
               className={styles["menuItemLink"]}
