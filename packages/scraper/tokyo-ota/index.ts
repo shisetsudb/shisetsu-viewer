@@ -252,19 +252,56 @@ async function extractWeek(page: Page): Promise<OtaDay[]> {
   }));
 }
 
-async function recoverWeekAfter(page: Page, lastWeek: OtaDay[]): Promise<void> {
-  const calendar = page.locator("table.box_calendar").first();
+async function searchRoom(page: Page, target: OtaTarget): Promise<void> {
+  await page.goto(BASE_URL);
+  // 窓自体は runScrapeTest が fast-fail する。これは窓の縁で休止ページが返ったときの保険
+  if (await page.getByText("システム休止", { exact: false }).first().isVisible()) {
+    throw new MaintenanceWindowError("システム休止: site under maintenance");
+  }
+  await page.getByRole("link", { name: "ログインせずに空き状況を検索" }).click();
+  await page.getByText("カテゴリで検索").click();
+  await page.getByText(target.category, { exact: true }).click();
+  await page.getByRole("button", { name: "選択した条件で次へ" }).click();
+  await page.waitForLoadState("networkidle");
+
+  const siteRoomName = target.siteRoomName ?? target.roomName;
+  const rows = page.locator("tr");
+  const count = await rows.count();
+  let found = false;
+  for (let i = 0; i < count; i++) {
+    const text = await rows.nth(i).textContent();
+    if (text && text.includes(target.buildingName) && text.includes(siteRoomName)) {
+      await rows.nth(i).locator('input[type="checkbox"]').click();
+      found = true;
+      break;
+    }
+  }
+  if (!found) {
+    // 窓内は runScrapeTest の guard が先に落とすので、ここは構造変化とみなせる
+    throw new TargetNotFoundError(
+      `Room not found: ${target.buildingName} ${siteRoomName} in category ${target.category}`
+    );
+  }
+
+  await page.getByRole("button", { name: "選択した施設で検索" }).click();
+  await page.waitForLoadState("networkidle");
+  await page.locator("table.box_calendar").first().waitFor();
+}
+
+const MAX_RECOVERIES = 3;
+
+async function recoverWeekAfter(page: Page, target: OtaTarget, lastWeek: OtaDay[]): Promise<void> {
   const body = (await page.locator("body").innerText()).replace(/\s+/g, " ").trim();
   const broken = `calendar missing in response: "${body.slice(0, 80)}"`;
-  console.warn(`${broken}, reloading.`);
-
-  await page.reload({ waitUntil: "networkidle" });
-  if ((await calendar.count()) === 0) throw new Error(`${broken}, still missing after reload`);
-
-  // 週の位置はサーバーのセッションが持ち、再読込でも進む。そのまま読むと 1 週飛ぶので日付で指定し直す
   const firstDate = toISODateString(lastWeek[0]?.date ?? "");
   const lastDate = toISODateString(lastWeek.at(-1)?.date ?? "");
   const nextDate = format(addDays(parseISO(lastDate), 1), "yyyy-MM-dd");
+  console.warn(`${broken}, searching again from ${nextDate}.`);
+
+  // 再読込では戻らない。サーバーがセッションを失っていると、何度読んでも「セッションタイムアウト」が返る
+  await searchRoom(page, target).catch((e: unknown) => {
+    throw new Error(`${broken}, search again failed: ${String(e)}`, { cause: e });
+  });
   await page.locator("#startDate").fill(nextDate);
   await page.getByRole("button", { name: "選択した条件で表示" }).click();
   await page.waitForLoadState("networkidle");
@@ -293,45 +330,14 @@ export const scraper = defineScraper({
   ],
 
   async prepare(page, target) {
-    await page.goto(BASE_URL);
-    // 窓自体は runScrapeTest が fast-fail する。これは窓の縁で休止ページが返ったときの保険
-    if (await page.getByText("システム休止", { exact: false }).first().isVisible()) {
-      throw new MaintenanceWindowError("システム休止: site under maintenance");
-    }
-    await page.getByRole("link", { name: "ログインせずに空き状況を検索" }).click();
-    await page.getByText("カテゴリで検索").click();
-    await page.getByText(target.category, { exact: true }).click();
-    await page.getByRole("button", { name: "選択した条件で次へ" }).click();
-    await page.waitForLoadState("networkidle");
-
-    const siteRoomName = target.siteRoomName ?? target.roomName;
-    const rows = page.locator("tr");
-    const count = await rows.count();
-    let found = false;
-    for (let i = 0; i < count; i++) {
-      const text = await rows.nth(i).textContent();
-      if (text && text.includes(target.buildingName) && text.includes(siteRoomName)) {
-        await rows.nth(i).locator('input[type="checkbox"]').click();
-        found = true;
-        break;
-      }
-    }
-    if (!found) {
-      // 窓内は runScrapeTest の guard が先に落とすので、ここは構造変化とみなせる
-      throw new TargetNotFoundError(
-        `Room not found: ${target.buildingName} ${siteRoomName} in category ${target.category}`
-      );
-    }
-
-    await page.getByRole("button", { name: "選択した施設で検索" }).click();
-    await page.waitForLoadState("networkidle");
-    await page.locator("table.box_calendar").first().waitFor();
+    await searchRoom(page, target);
     return page;
   },
 
   async extract(page, target, pageCount) {
     // 「次の7日分」が末尾で同じ週を再表示するため、先頭日付の重複で終端を検知する
     let lastWeek: OtaDay[] = [];
+    let recoveries = 0;
     return collectPaginated({
       maxPages: pageCount,
       label: `${target.facilityName} ${target.roomName}`,
@@ -350,7 +356,11 @@ export const scraper = defineScraper({
         await nextLink.click();
         await page.waitForLoadState("networkidle");
         if ((await page.locator("table.box_calendar").count()) === 0) {
-          await recoverWeekAfter(page, lastWeek);
+          if (recoveries >= MAX_RECOVERIES) {
+            throw new Error(`calendar missing in response（${recoveries} 回検索し直した）`);
+          }
+          recoveries++;
+          await recoverWeekAfter(page, target, lastWeek);
         }
         return true;
       },
