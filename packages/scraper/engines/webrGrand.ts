@@ -180,6 +180,12 @@ async function goNextPeriod(page: Page): Promise<boolean> {
   return true;
 }
 
+async function searchInNewSession(page: Page, search: () => Promise<unknown>): Promise<void> {
+  // 同じセッションで入り直すと、施設の選択や応答待ちの要求が残っていることがある
+  await page.context().clearCookies();
+  await search();
+}
+
 const MAX_RECOVERIES = 3;
 
 function tableDates(tables: readonly WebrGrandTable[]): string[] {
@@ -191,7 +197,7 @@ function tableDates(tables: readonly WebrGrandTable[]): string[] {
 function periodNavigator(
   page: Page,
   division: string,
-  searchAgain: () => Promise<unknown>
+  search: () => Promise<unknown>
 ): (shown: readonly WebrGrandTable[]) => Promise<boolean> {
   let recoveries = 0;
   return async (shown) => {
@@ -206,9 +212,7 @@ function periodNavigator(
       console.warn(`次の期間が出ない（${page.url()}）。検索し直して ${expected} から表示する`);
       let actual: string | undefined;
       try {
-        // 同じセッションで入り直すと、施設の選択や応答待ちの要求が残っていることがある
-        await page.context().clearCookies();
-        await searchAgain();
+        await searchInNewSession(page, search);
         await showFrom(page, nextDate, division);
         actual = tableDates(await extractTables(page, division))[0];
       } catch (retryError) {
@@ -268,8 +272,12 @@ export function webrGrandHooks(config: WebrGrandConfig): {
 
     async extract(page, target, pageCount) {
       const output: WebrGrandTable[] = [];
+      let navigationFailed = false;
 
       for (const division of divisions) {
+        // ここの失敗は握りつぶさない。1 区分でも欠けると transform が全日付を落とすので、続けても保存できない
+        if (navigationFailed) await searchInNewSession(page, () => prepare(page, target));
+        navigationFailed = false;
         await showFrom(page, new Date(), division);
         const goNext = periodNavigator(page, division, () => prepare(page, target));
         let shown: WebrGrandTable[] = [];
@@ -277,7 +285,11 @@ export function webrGrandHooks(config: WebrGrandConfig): {
           maxPages: pageCount,
           label: `${target.facilityName} ${division}`,
           extractPage: async () => (shown = await extractTables(page, division)),
-          goNext: () => goNext(shown),
+          goNext: () =>
+            goNext(shown).catch((e: unknown) => {
+              navigationFailed = true;
+              throw e;
+            }),
         });
         output.push(...tables);
       }
