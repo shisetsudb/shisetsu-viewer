@@ -64,6 +64,8 @@ function statusFromRecords(records: readonly FailureRecordLite[]): MunicipalityS
   return "transient";
 }
 
+const phasesAfter = (phase: ScrapePhase) => PHASES.slice(PHASES.indexOf(phase) + 1);
+
 /** 途中で落ちても、やり直しのどれかで成功したシャードは成功とみなす */
 export function buildRunSummary(
   meta: { runId: number; runUrl: string; createdAt: string },
@@ -73,14 +75,14 @@ export function buildRunSummary(
 ): RunSummary {
   const shards = new Map<
     string,
-    { municipality: string; conclusions: Map<ScrapePhase, string | null> }
+    { municipality: string; shard: string; conclusions: Map<ScrapePhase, string | null> }
   >();
   for (const job of jobs) {
-    const [, name = "", municipality = "", shard] = JOB_RE.exec(job.name) ?? [];
+    const [, name = "", municipality = "", shard = ""] = JOB_RE.exec(job.name) ?? [];
     const phase = PHASE_BY_JOB[name];
     if (!phase) continue;
     const key = `${municipality}#${shard}`;
-    const entry = shards.get(key) ?? { municipality, conclusions: new Map() };
+    const entry = shards.get(key) ?? { municipality, shard, conclusions: new Map() };
     entry.conclusions.set(phase, job.conclusion);
     shards.set(key, entry);
   }
@@ -94,13 +96,28 @@ export function buildRunSummary(
     failed.add(municipality);
   }
 
-  const laterConclusions = (r: FailureRecordLite | SkipRecordLite): string[] => {
-    const conclusions = shards.get(`${r.municipality}#${r.shard}`)?.conclusions;
-    return PHASES.slice(PHASES.indexOf(r.phase) + 1).flatMap((p) => conclusions?.get(p) ?? []);
-  };
+  const conclusionsOf = (r: FailureRecordLite | SkipRecordLite) =>
+    shards.get(`${r.municipality}#${r.shard}`)?.conclusions;
   // やり直しはシャードを丸ごと取り直すので、あとの回で成功したシャードのスキップはもう古い
-  const liveSkips = skips.filter((r) => !laterConclusions(r).includes("success"));
-  const lastRecords = records.filter((r) => laterConclusions(r).length === 0);
+  const liveSkips = skips.filter(
+    (r) => !phasesAfter(r.phase).some((p) => conclusionsOf(r)?.get(p) === "success")
+  );
+  // conclusion の値では判定しない。終わった直後のジョブは null で返ることがある
+  const lastRecords = records.filter(
+    (r) => !phasesAfter(r.phase).some((p) => conclusionsOf(r)?.has(p))
+  );
+  // 2 回目のある自治体に限る。ほかの自治体まで数えると、記録の無いシャードが 1 つ混ざるだけで transient が unknown に変わる
+  for (const { municipality, shard, conclusions } of shards.values()) {
+    if (!conclusions.has("retry2") || [...conclusions.values()].includes("success")) continue;
+    if (lastRecords.some((r) => r.municipality === municipality && r.shard === shard)) continue;
+    lastRecords.push({
+      municipality,
+      facility: `(記録なし ${shard})`,
+      classification: "unknown",
+      phase: "retry2",
+      shard,
+    });
+  }
 
   const summaries = [...municipalities].sort().map((municipality): MunicipalitySummary => {
     if (!failed.has(municipality)) {
