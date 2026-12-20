@@ -29,7 +29,7 @@ beforeEach(async () => {
   await env.DB.exec("DELETE FROM institutions");
   await env.DB.exec("DELETE FROM buildings");
   await env.DB.exec("DELETE FROM holidays");
-  await env.DB.exec("DELETE FROM scrape_runs");
+  await env.DB.exec("DELETE FROM daily_writes");
 });
 
 function reservationRows(count: number, morning = "RESERVATION_STATUS_STATUS_1") {
@@ -471,7 +471,7 @@ describe("institutions の schema 制約", () => {
   });
 });
 
-describe("holidays / scrape_runs / 予算台帳", () => {
+describe("holidays / 予算台帳", () => {
   it("upsertHolidays と recordScrapeRun / todayRowsWritten", async () => {
     await upsertHolidays(env.DB, [{ date: "2026-08-11", name: "山の日" }]);
     const h = await env.DB.prepare(`SELECT name FROM holidays WHERE date = ?`)
@@ -479,36 +479,68 @@ describe("holidays / scrape_runs / 予算台帳", () => {
       .first<{ name: string }>();
     expect(h?.name).toBe("山の日");
 
-    await recordScrapeRun(env.DB, "tokyo-koutou", "run-1", 100);
-    await recordScrapeRun(env.DB, "tokyo-koutou", "run-1", 20);
-    await recordScrapeRun(env.DB, "tokyo-bunkyo", "run-1", 50);
+    await recordScrapeRun(env.DB, "tokyo-koutou", 100);
+    await recordScrapeRun(env.DB, "tokyo-koutou", 20);
+    await recordScrapeRun(env.DB, "tokyo-bunkyo", 50);
     expect(await todayRowsWritten(env.DB)).toBe(170);
   });
 
   it("recordScrapeRun は 35 日より古い台帳行を剪定し、新しい行は残す", async () => {
-    const insert = `INSERT INTO scrape_runs (reservation_system, run_id, run_date, fetched_at, rows_written)
-                    VALUES (?, ?, ?, ?, ?)`;
-    await env.DB.prepare(insert)
-      .bind("tokyo-koutou", "old-run", "2026-01-01", "2026-01-01T05:00:00.000Z", 10)
-      .run();
-    await env.DB.prepare(insert)
-      .bind(
-        "tokyo-koutou",
-        "recent-run",
-        new Date(Date.now() - 10 * 86400_000).toISOString().slice(0, 10),
-        "2026-07-05T05:00:00.000Z",
-        10
-      )
+    await env.DB.prepare(
+      `INSERT INTO daily_writes (run_date, reservation_system, fetched_at)
+       VALUES (date('now', '-36 days'), 'tokyo-koutou', ''), (date('now', '-35 days'), 'tokyo-koutou', '')`
+    ).run();
+
+    await recordScrapeRun(env.DB, "tokyo-koutou", 100);
+
+    const { results } = await env.DB.prepare(
+      `SELECT CAST(julianday('now', 'start of day') - julianday(run_date) AS INTEGER) AS days_ago
+       FROM daily_writes ORDER BY run_date`
+    ).all();
+    expect(results).toEqual([{ days_ago: 35 }, { days_ago: 0 }]);
+  });
+
+  it("当日の合計と剪定は、過去の台帳行を読まない", async () => {
+    const SYSTEMS = 26;
+    await env.DB.prepare(
+      `WITH RECURSIVE d(n) AS (SELECT 0 UNION ALL SELECT n + 1 FROM d WHERE n < 35),
+                      s(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM s WHERE n < ?1)
+       INSERT INTO daily_writes (run_date, reservation_system, fetched_at, rows_written)
+       SELECT date('now', '-' || d.n || ' days'), 'system-' || s.n, '', 1 FROM d, s`
+    )
+      .bind(SYSTEMS)
       .run();
 
-    await recordScrapeRun(env.DB, "tokyo-koutou", "run-1", 100);
+    const { db, rowsRead } = meteredDb();
+    expect(await todayRowsWritten(db)).toBe(SYSTEMS);
+    expect(rowsRead()).toBeLessThanOrEqual(SYSTEMS + 1);
 
-    const { results } = await env.DB.prepare(`SELECT run_id FROM scrape_runs ORDER BY run_id`).all<{
-      run_id: string;
-    }>();
-    expect(results.map((r) => r.run_id)).toEqual(["recent-run", "run-1"]);
+    const recording = meteredDb();
+    await recordScrapeRun(recording.db, "system-1", 1);
+    expect(recording.rowsRead()).toBeLessThanOrEqual(5);
   });
 });
+
+function meteredDb() {
+  let total = 0;
+  const db = {
+    prepare(sql: string) {
+      const stmt = env.DB.prepare(sql);
+      stmt.first = async () => {
+        const result = await stmt.run();
+        total += result.meta.rows_read;
+        return result.results[0] as never;
+      };
+      return stmt;
+    },
+    async batch(stmts: D1PreparedStatement[]) {
+      const results = await env.DB.batch(stmts);
+      for (const result of results) total += result.meta.rows_read;
+      return results;
+    },
+  } as D1Database;
+  return { db, rowsRead: () => total };
+}
 
 const morningHits = async () => {
   const { items } = await searchReservations(

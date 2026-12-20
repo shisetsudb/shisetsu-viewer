@@ -727,7 +727,7 @@ export async function exportReservations(
 export async function listScrapeRuns(db: D1Database): Promise<ScrapeRun[]> {
   const { results } = await db
     .prepare(
-      `SELECT reservation_system, MAX(fetched_at) AS fetched_at FROM scrape_runs GROUP BY reservation_system`
+      `SELECT reservation_system, MAX(fetched_at) AS fetched_at FROM daily_writes GROUP BY reservation_system`
     )
     .all<{ reservation_system: string; fetched_at: string }>();
   return results.flatMap((r) => {

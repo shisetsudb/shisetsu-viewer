@@ -59,7 +59,7 @@ const MAX_INSTITUTION_ROWS = 2_000;
 const MAX_BUILDING_ROWS = 1_000;
 const MAX_HOLIDAY_ROWS = 1_000;
 // 全行変化日への防御。超過分は 202 で受け流し次回 run に委ねる
-const DAILY_WRITE_BUDGET = 80_000;
+const DAILY_WRITE_BUDGET = 70_000;
 
 const RE_INSTITUTION = new RegExp(`^/v1/institutions/(${ID_PATTERN})$`, "i");
 const RE_BUILDING = new RegExp(`^/v1/buildings/(${ID_PATTERN})$`, "i");
@@ -273,7 +273,7 @@ async function handleAdminReservations(request: Request, env: Env): Promise<Resp
   }
 
   const { rowsWritten } = await upsertReservations(env.DB, parsed.rows, reservationSystem);
-  await recordScrapeRun(env.DB, reservationSystem.key, body.runId, rowsWritten);
+  await recordScrapeRun(env.DB, reservationSystem.key, rowsWritten);
   return json({ received: body.rows.length, rowsWritten, deferred: false });
 }
 

@@ -2,6 +2,8 @@ import { SELF, env } from "cloudflare:test";
 import { SignJWT, exportJWK, generateKeyPair } from "jose";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 
+import { todayRowsWritten } from "../src/db/upsert.ts";
+
 const BASE = "https://api.example.com";
 const ADMIN_KEY = "test-admin-key-0123456789";
 
@@ -20,7 +22,7 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   await env.DB.exec("DELETE FROM reservations");
-  await env.DB.exec("DELETE FROM scrape_runs");
+  await env.DB.exec("DELETE FROM daily_writes");
 });
 
 function adminHeaders(): HeadersInit {
@@ -50,9 +52,9 @@ function putReservations(
   });
 }
 
-async function scrapeRunSystems(): Promise<string[]> {
+async function recordedSystems(): Promise<string[]> {
   const { results } = await env.DB.prepare(
-    `SELECT reservation_system FROM scrape_runs ORDER BY reservation_system`
+    `SELECT reservation_system FROM daily_writes ORDER BY reservation_system`
   ).all<{ reservation_system: string }>();
   return results.map((r) => r.reservation_system);
 }
@@ -78,14 +80,14 @@ describe("PUT /v1/admin/reservations 認可", () => {
     expect(res.status).toBe(401);
   });
 
-  it("正しい X-Admin-Key で 200 + rows_written + scrape_runs 記録", async () => {
+  it("正しい X-Admin-Key で 200 + rows_written + 台帳に記録", async () => {
     const res = await putReservations(adminHeaders(), sampleRows(3));
     expect(res.status).toBe(200);
     const body = (await res.json()) as { received: number; rowsWritten: number; deferred: boolean };
     expect(body.received).toBe(3);
     expect(body.rowsWritten).toBeGreaterThanOrEqual(3);
     expect(body.deferred).toBe(false);
-    expect(await scrapeRunSystems()).toEqual(["tokyo-kita-cocokita"]);
+    expect(await recordedSystems()).toEqual(["tokyo-kita-cocokita"]);
   });
 
   it("reservationSystem が無い旧来の body は自治体と同名の予約システムとして記録する", async () => {
@@ -93,7 +95,7 @@ describe("PUT /v1/admin/reservations 認可", () => {
       municipality: "MUNICIPALITY_KITA",
     });
     expect(res.status).toBe(200);
-    expect(await scrapeRunSystems()).toEqual(["tokyo-kita"]);
+    expect(await recordedSystems()).toEqual(["tokyo-kita"]);
   });
 
   it("reservationSystem と municipality の両方があれば reservationSystem で記録する", async () => {
@@ -102,7 +104,7 @@ describe("PUT /v1/admin/reservations 認可", () => {
       municipality: "MUNICIPALITY_KITA",
     });
     expect(res.status).toBe(200);
-    expect(await scrapeRunSystems()).toEqual(["tokyo-kita-cocokita"]);
+    expect(await recordedSystems()).toEqual(["tokyo-kita-cocokita"]);
   });
 
   it("registry に無い予約システムや自治体は 400 で書かない", async () => {
@@ -144,9 +146,9 @@ describe("PUT /v1/admin/reservations 認可", () => {
 describe("書き込み予算ガード", () => {
   it("当日 rows_written が予算超過なら 202 deferred で書かない", async () => {
     await env.DB.prepare(
-      `INSERT INTO scrape_runs (reservation_system, run_id, run_date, rows_written) VALUES (?, ?, date('now'), ?)`
+      `INSERT INTO daily_writes (run_date, reservation_system, fetched_at, rows_written) VALUES (date('now'), ?, ?, ?)`
     )
-      .bind("tokyo-koutou", "seed", 90000)
+      .bind("tokyo-koutou", "2026-08-01T05:23:00.000Z", 70_001)
       .run();
     const res = await putReservations(adminHeaders(), sampleRows(3));
     expect(res.status).toBe(202);
@@ -157,6 +159,41 @@ describe("書き込み予算ガード", () => {
       c: number;
     }>();
     expect(count?.c).toBe(0);
+  });
+
+  it("UTC 0 時をまたぐ run の書き込みは、台帳で 2 日に分かれる", async () => {
+    const before = (await (await putReservations(adminHeaders(), sampleRows(2))).json()) as {
+      rowsWritten: number;
+    };
+    await env.DB.exec("UPDATE daily_writes SET run_date = date('now', '-1 day')");
+    const after = (await (
+      await putReservations(
+        adminHeaders(),
+        sampleRows(3).map((row) => ({
+          ...row,
+          reservation: { RESERVATION_DIVISION_MORNING: "RESERVATION_STATUS_STATUS_2" },
+        }))
+      )
+    ).json()) as { rowsWritten: number };
+
+    const { results } = await env.DB.prepare(
+      `SELECT run_date = date('now') AS is_today, reservation_system, rows_written
+       FROM daily_writes ORDER BY run_date`
+    ).all();
+    expect(after.rowsWritten).toBeGreaterThan(0);
+    expect(results).toEqual([
+      {
+        is_today: 0,
+        reservation_system: "tokyo-kita-cocokita",
+        rows_written: before.rowsWritten,
+      },
+      {
+        is_today: 1,
+        reservation_system: "tokyo-kita-cocokita",
+        rows_written: after.rowsWritten,
+      },
+    ]);
+    expect(await todayRowsWritten(env.DB)).toBe(after.rowsWritten);
   });
 });
 
@@ -373,7 +410,7 @@ describe("admin PUT の行の検証", () => {
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error: "invalid row 1: date" });
     expect(await reservationCount()).toBe(0);
-    expect(await scrapeRunSystems()).toEqual([]);
+    expect(await recordedSystems()).toEqual([]);
   });
 
   it("予約の区分やステータスが shared の enum に無ければ 400", async () => {

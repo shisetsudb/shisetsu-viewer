@@ -28,7 +28,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 # 期待値の violates:<不変条件> は未修正の既知の不具合。直したら pass に戻す
 status=0
-for entry in SameDay:pass AcrossMidnight:violates:WithinFreeTier; do
+for entry in SameDay:pass AcrossMidnight:pass; do
   cfg=${entry%%:*}
   expected=${entry#*:}
   out="$WORK/$cfg.out"

@@ -226,21 +226,20 @@ export async function upsertHolidays(
 export async function recordScrapeRun(
   db: D1Database,
   reservationSystem: string,
-  runId: string,
   written: number
 ): Promise<void> {
   await db.batch([
     db
       .prepare(
-        `INSERT INTO scrape_runs (reservation_system, run_id, run_date, fetched_at, rows_written)
-       VALUES (?1, ?2, date('now'), ${NOW}, ?3)
-       ON CONFLICT (reservation_system, run_id) DO UPDATE SET
-         rows_written = scrape_runs.rows_written + excluded.rows_written,
+        `INSERT INTO daily_writes (run_date, reservation_system, fetched_at, rows_written)
+       VALUES (date('now'), ?1, ${NOW}, ?2)
+       ON CONFLICT (run_date, reservation_system) DO UPDATE SET
+         rows_written = daily_writes.rows_written + excluded.rows_written,
          fetched_at   = excluded.fetched_at`
       )
-      .bind(reservationSystem, runId, written),
-    // 剪定しないと todayRowsWritten と /v1/scrape-runs の全表スキャンが線形に太る
-    db.prepare(`DELETE FROM scrape_runs WHERE run_date < date('now', '-35 days')`),
+      .bind(reservationSystem, written),
+    // 剪定しないと /v1/scrape-runs の全表スキャンが線形に太る
+    db.prepare(`DELETE FROM daily_writes WHERE run_date < date('now', '-35 days')`),
   ]);
 }
 
@@ -248,7 +247,7 @@ export async function recordScrapeRun(
 export async function todayRowsWritten(db: D1Database): Promise<number> {
   const row = await db
     .prepare(
-      `SELECT COALESCE(SUM(rows_written), 0) AS total FROM scrape_runs WHERE run_date = date('now')`
+      `SELECT COALESCE(SUM(rows_written), 0) AS total FROM daily_writes WHERE run_date = date('now')`
     )
     .first<{ total: number }>();
   return row?.total ?? 0;
