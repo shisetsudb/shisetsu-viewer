@@ -4,10 +4,12 @@ import { defineScraper } from "../common/defineScraper.ts";
 import { pagesForHorizon } from "../common/horizon.ts";
 import { collectPaginated } from "../common/paginate.ts";
 import { rawSlotsToOutput } from "../common/reservation.ts";
+import { resumeByDate } from "../common/resumeByDate.ts";
 import type { Division, Status } from "../common/types.ts";
 import {
   normalizeSlotHeader,
   slotPagesToRawSlots,
+  tableDates,
   type WebrGrandSlotPage,
 } from "../engines/webrGrand.ts";
 
@@ -294,6 +296,20 @@ function dayStatuses(day: DayTable, rooms: readonly string[]): string[] {
     .flatMap((row) => row.slice(dateStart));
 }
 
+async function search(page: Page, target: TaitoTarget, startDate?: Date): Promise<void> {
+  await page.goto(BASE_URL);
+  await toggleFacility(page, target);
+  await submit(page, "#ucPCFooter_btnForward", /NichijiSentaku/);
+  if (startDate) {
+    await page.fill("#txtYear", String(startDate.getFullYear()));
+    await page.fill("#txtMonth", String(startDate.getMonth() + 1));
+    await page.fill("#txtDay", String(startDate.getDate()));
+  }
+  await page.click("#rbtnTwoWeek");
+  await page.click("#rbtnAllday");
+  await submit(page, "#ucPCFooter_btnForward", /ShisetsubetsuAkiJoukyou/);
+}
+
 export const scraper = defineScraper({
   municipality: "tokyo-taito",
   targets,
@@ -303,12 +319,7 @@ export const scraper = defineScraper({
   expectedRooms: (t) => t.rooms,
 
   async prepare(page, target) {
-    await page.goto(BASE_URL);
-    await toggleFacility(page, target);
-    await submit(page, "#ucPCFooter_btnForward", /NichijiSentaku/);
-    await page.click("#rbtnTwoWeek");
-    await page.click("#rbtnAllday");
-    await submit(page, "#ucPCFooter_btnForward", /ShisetsubetsuAkiJoukyou/);
+    await search(page, target);
     return page;
   },
 
@@ -316,11 +327,10 @@ export const scraper = defineScraper({
     const knownRooms = new Set<string>();
     let seenOpen = false;
     let periodEnded = false;
-    return collectPaginated({
-      maxPages: pageCount,
-      label: target.facilityName,
-      extractPage: async () => {
-        const day = await readDayTable(page);
+    const pages = resumeByDate({
+      readDays: () => readDayTable(page),
+      datesOf: tableDates,
+      async toItems(day) {
         const statuses = dayStatuses(day, target.rooms);
         const open = statuses.some((s) => /[○△×]/.test(s));
         seenOpen ||= open;
@@ -334,7 +344,12 @@ export const scraper = defineScraper({
         return [{ days: [day], slots }];
       },
       goNext: async () => !periodEnded && (await goNextPeriod(page)),
+      async reopen(date) {
+        await page.context().clearCookies();
+        await search(page, target, date);
+      },
     });
+    return collectPaginated({ maxPages: pageCount, label: target.facilityName, ...pages });
   },
 
   transform(extracted, target) {

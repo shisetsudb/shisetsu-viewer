@@ -1,9 +1,10 @@
 import type { Page } from "@playwright/test";
-import { addDays, format, parseISO } from "date-fns";
+import { addDays, format } from "date-fns";
 
 import { type DiscoveredTarget, isMusicLikely } from "../common/discover.ts";
 import { collectPaginated } from "../common/paginate.ts";
 import { type RawSlot, rawSlotsToOutput } from "../common/reservation.ts";
+import { resumeByDate } from "../common/resumeByDate.ts";
 import type { Division, Status, TransformOutput } from "../common/types.ts";
 
 export interface WebrGrandConfig {
@@ -186,48 +187,26 @@ async function searchInNewSession(page: Page, search: () => Promise<unknown>): P
   await search();
 }
 
-const MAX_RECOVERIES = 3;
-
-function tableDates(tables: readonly WebrGrandTable[]): string[] {
-  const header = tables[0]?.header ?? [];
+export function tableDates({ header }: WebrGrandTable): string[] {
   return buildISODateStrings(header[0] ?? "", dateColumns(header).cells);
 }
 
-/** 次の期間が出なければ、検索し直して続きの日から表示する */
-function periodNavigator(
+function periodPages<Item>(
   page: Page,
   division: string,
-  search: () => Promise<unknown>
-): (shown: readonly WebrGrandTable[]) => Promise<boolean> {
-  let recoveries = 0;
-  return async (shown) => {
-    try {
-      return await goNextPeriod(page);
-    } catch (e) {
-      const lastDate = tableDates(shown).at(-1);
-      if (lastDate === undefined || recoveries >= MAX_RECOVERIES) throw e;
-      recoveries++;
-      const nextDate = addDays(parseISO(lastDate), 1);
-      const expected = format(nextDate, "yyyy-MM-dd");
-      console.warn(`次の期間が出ない（${page.url()}）。検索し直して ${expected} から表示する`);
-      let actual: string | undefined;
-      try {
-        await searchInNewSession(page, search);
-        await showFrom(page, nextDate, division);
-        actual = tableDates(await extractTables(page, division))[0];
-      } catch (retryError) {
-        throw new Error(`検索し直しても失敗: ${String(retryError)}\n${String(e)}`, {
-          cause: retryError,
-        });
-      }
-      if (actual !== expected) {
-        throw new Error(`次の期間は ${expected} からのはずが ${actual} から表示された`, {
-          cause: e,
-        });
-      }
-      return true;
-    }
-  };
+  search: () => Promise<unknown>,
+  toItems: (tables: WebrGrandTable[]) => Promise<Item[]>
+) {
+  return resumeByDate({
+    readDays: () => extractTables(page, division),
+    datesOf: ([first]) => (first ? tableDates(first) : []),
+    toItems,
+    goNext: () => goNextPeriod(page),
+    async reopen(date) {
+      await searchInNewSession(page, search);
+      await showFrom(page, date, division);
+    },
+  });
 }
 
 export function webrGrandHooks(config: WebrGrandConfig): {
@@ -279,17 +258,21 @@ export function webrGrandHooks(config: WebrGrandConfig): {
         if (navigationFailed) await searchInNewSession(page, () => prepare(page, target));
         navigationFailed = false;
         await showFrom(page, new Date(), division);
-        const goNext = periodNavigator(page, division, () => prepare(page, target));
-        let shown: WebrGrandTable[] = [];
+        const pages = periodPages(
+          page,
+          division,
+          () => prepare(page, target),
+          async (tables) => tables
+        );
+        const markFailed = (e: unknown): never => {
+          navigationFailed = true;
+          throw e;
+        };
         const tables = await collectPaginated({
           maxPages: pageCount,
           label: `${target.facilityName} ${division}`,
-          extractPage: async () => (shown = await extractTables(page, division)),
-          goNext: () =>
-            goNext(shown).catch((e: unknown) => {
-              navigationFailed = true;
-              throw e;
-            }),
+          extractPage: (i) => pages.extractPage(i).catch(markFailed),
+          goNext: (i) => pages.goNext(i).catch(markFailed),
         });
         output.push(...tables);
       }
@@ -500,20 +483,21 @@ export function webrGrandSlotHooks(config: WebrGrandSlotConfig): {
     async extract(page, target, pageCount) {
       await showFrom(page, new Date(), ALL_DAY);
       const knownRooms = new Set<string>();
-      const goNext = periodNavigator(page, ALL_DAY, () => prepare(page, target));
-      let shown: WebrGrandTable[] = [];
       return collectPaginated({
         maxPages: pageCount,
         label: `${target.facilityName} ${ALL_DAY}`,
-        extractPage: async () => {
-          const days = (shown = await extractTables(page, ALL_DAY));
-          const values = await pickCheckValues(page, target.rooms, knownRooms);
-          const slots = await fetchSlotTables(page, values, config.maxSelection);
-          for (const { rows } of slots)
-            for (const row of rows) knownRooms.add(roomNameOf(row[0] ?? ""));
-          return [{ days, slots }];
-        },
-        goNext: () => goNext(shown),
+        ...periodPages(
+          page,
+          ALL_DAY,
+          () => prepare(page, target),
+          async (days) => {
+            const values = await pickCheckValues(page, target.rooms, knownRooms);
+            const slots = await fetchSlotTables(page, values, config.maxSelection);
+            for (const { rows } of slots)
+              for (const row of rows) knownRooms.add(roomNameOf(row[0] ?? ""));
+            return [{ days, slots }];
+          }
+        ),
       });
     },
 
