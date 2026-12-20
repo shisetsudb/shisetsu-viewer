@@ -138,20 +138,20 @@ export async function seed(db: D1Database): Promise<void> {
     db.prepare(`INSERT INTO holidays (date, name) VALUES (?, ?)`).bind("2026-08-11", "山の日")
   );
 
-  const scrapeRuns: [string, string, string, string, number][] = [
-    ["tokyo-koutou", "run-1", "2026-08-01", "2026-08-01T05:23:00.000Z", 100],
-    ["tokyo-koutou", "run-2", "2026-08-01", "2026-08-01T17:23:00.000Z", 20],
-    ["tokyo-kita", "run-1", "2026-08-01", "2026-08-01T05:25:00.000Z", 50],
-    ["tokyo-kita-cocokita", "run-1", "2026-08-01", "2026-08-01T06:10:00.000Z", 30],
-    ["tokyo-removed", "run-1", "2026-08-01", "2026-08-01T06:20:00.000Z", 1],
+  const dailyWrites: [string, string, string, number][] = [
+    ["2026-07-31", "tokyo-koutou", "2026-07-31T05:23:00.000Z", 100],
+    ["2026-08-01", "tokyo-koutou", "2026-08-01T17:23:00.000Z", 20],
+    ["2026-08-01", "tokyo-kita", "2026-08-01T05:25:00.000Z", 50],
+    ["2026-08-01", "tokyo-kita-cocokita", "2026-08-01T06:10:00.000Z", 30],
+    ["2026-08-01", "tokyo-removed", "2026-08-01T06:20:00.000Z", 1],
   ];
-  for (const run of scrapeRuns) {
+  for (const row of dailyWrites) {
     stmts.push(
       db
         .prepare(
-          `INSERT INTO scrape_runs (reservation_system, run_id, run_date, fetched_at, rows_written) VALUES (?, ?, ?, ?, ?)`
+          `INSERT INTO daily_writes (run_date, reservation_system, fetched_at, rows_written) VALUES (?, ?, ?, ?)`
         )
-        .bind(...run)
+        .bind(...row)
     );
   }
 

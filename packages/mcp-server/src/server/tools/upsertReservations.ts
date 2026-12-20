@@ -21,11 +21,8 @@ export function registerUpsertReservations(server: McpServer, write: WritableDat
       inputSchema: {
         reservationSystem: z
           .string()
-          .describe("予約システムのキー (例: tokyo-kita-cocokita)。scrape_runs 記録に使用"),
-        runId: z
-          .string()
-          .optional()
-          .describe("実行 ID (省略時はタイムスタンプ)。scrape_runs の冪等キー"),
+          .describe("予約システムのキー (例: tokyo-kita-cocokita)。書き込み台帳の記録に使用"),
+        runId: z.string().optional().describe("実行 ID (省略時はタイムスタンプ)"),
         data: z
           .array(
             z.object({
