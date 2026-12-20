@@ -4,6 +4,8 @@ import { expect, it } from "vitest";
 import { listScrapeRuns } from "../src/db/queries.ts";
 import { todayRowsWritten } from "../src/db/upsert.ts";
 
+const scrapeRuns = () => env.DB.prepare("SELECT * FROM scrape_runs").all();
+
 it("0016 は scrape_runs を日 × 予約システムの合計と最終取得時刻で写し、元の表を変えない", async () => {
   const migration = env.TEST_MIGRATIONS.find(({ name }) => name.startsWith("0016_"));
   if (!migration) throw new Error("0016 が無い");
@@ -17,7 +19,6 @@ it("0016 は scrape_runs を日 × 予約システムの合計と最終取得時
        ('tokyo-kita', 'run-3', date('now'), '2026-12-20T09:10:00.000Z', 3),
        ('tokyo-kita', 'run-4', date('now'), '2026-12-20T21:10:00.000Z', 0)`
   ).run();
-  const scrapeRuns = () => env.DB.prepare("SELECT * FROM scrape_runs").all();
   const before = (await scrapeRuns()).results;
 
   await env.DB.batch(migration.queries.map((query) => env.DB.prepare(query)));
