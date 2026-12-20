@@ -27,16 +27,20 @@ export interface JobInfo {
 
 export type RecordClassification = "transient" | "structural" | "unknown" | "infra";
 
+export type ScrapePhase = "scrape" | "retry" | "retry2";
+
 export interface FailureRecordLite {
   readonly municipality: string;
   readonly facility: string;
   readonly classification: RecordClassification;
+  readonly phase: ScrapePhase;
+  readonly shard: string | null; // "1/3"
 }
 
 export interface SkipRecordLite {
   readonly municipality: string;
   readonly facility: string;
-  readonly phase: "scrape" | "retry";
+  readonly phase: ScrapePhase;
   readonly shard: string | null; // "1/3"
 }
 

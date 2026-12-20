@@ -13,7 +13,7 @@ reconcile は作業項目 Issue の作成、更新、クローズと、dependabo
 ```mermaid
 flowchart TD
   subgraph observe["観測層"]
-    cron(["schedule<br/>JST 17:23 / 05:23 起点"]) --> scrape["Run Scraper<br/>シャード実行 → 失敗分のみ retry"]
+    cron(["schedule<br/>JST 17:23 / 05:23 起点"]) --> scrape["Run Scraper<br/>シャード実行 → 失敗分のみ retry（江東区は 2 回まで）"]
     scrape --> collect["collect_failures<br/>run-summary.json を artifact に出す"]
     ci["Node CI（master への push）"]
     dep["dependabot PR"]

@@ -30,6 +30,7 @@ test("validate 失敗を structural レコードとして書き出す", async ()
     sourceRef: "tokyo-kita/index.ts",
     baseDir,
     page: fakePage(),
+    env: { SCRAPER_PHASE: "retry2", SCRAPER_SHARD: "5/11" },
     now: () => new Date("2026-06-13T00:00:00.000Z"),
   });
 
@@ -41,6 +42,8 @@ test("validate 失敗を structural レコードとして書き出す", async ()
   const json = JSON.parse(await fs.readFile(jsonPath, "utf8"));
   assert.equal(json.municipality, "tokyo-kita");
   assert.equal(json.facility, "北とぴあ");
+  assert.equal(json.phase, "retry2");
+  assert.equal(json.shard, "5/11");
   assert.deepEqual(json.validationErrors, ["Empty room_name for date 2026-06-13"]);
   assert.ok(json.domSnapshotPath.endsWith(".html"));
   assert.ok(json.screenshotPath.endsWith(".png"));
@@ -91,6 +94,25 @@ test("スナップショットが throw しても capture は throw せず JSON 
   const jsonPath = path.join(baseDir, "tokyo-kita", "_failures", "北とぴあ-スカイホール.json");
   const json = JSON.parse(await fs.readFile(jsonPath, "utf8"));
   assert.equal(json.classification, "structural");
+});
+
+test("page.content() が返らなくても上限で諦め、スクリーンショットと JSON は残す", async () => {
+  const baseDir = await fs.mkdtemp(path.join(os.tmpdir(), "capture-"));
+  const record = await captureFailure({
+    municipality: "tokyo-koutou",
+    facility: "森下文化センター",
+    context: {},
+    failedStep: "prepare",
+    error: new Error("page.goto: Timeout 30000ms exceeded."),
+    sourceRef: "tokyo-koutou/index.ts",
+    baseDir,
+    contentTimeoutMs: 20,
+    page: { ...fakePage(), content: () => new Promise(() => {}) } as unknown as Page,
+  });
+  assert.equal(record.classification, "transient");
+  assert.equal(record.domSnapshotPath, null);
+  assert.ok(record.screenshotPath);
+  await fs.access(path.join(baseDir, "tokyo-koutou", "_failures", "森下文化センター.json"));
 });
 
 test("clearFailure は当該 slug の失敗レコードを削除する", async () => {

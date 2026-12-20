@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 import { recordSlug } from "./captureFailure.ts";
+import { runAttempt } from "./runAttempt.ts";
 
 interface SkipRecord {
   readonly municipality: string;
@@ -22,14 +23,11 @@ export async function writeSkipRecord(input: {
   env?: NodeJS.ProcessEnv;
   now?: () => Date;
 }): Promise<void> {
-  const env = input.env ?? process.env;
   const record: SkipRecord = {
     municipality: input.municipality,
     facility: input.facility,
     reason: input.reason,
-    // factory が retry で取り直したシャードの記録を捨てるのに使う。artifact 名は展開時に残らないことがある
-    phase: env["SCRAPER_PHASE"] || null,
-    shard: env["SCRAPER_SHARD"] || null,
+    ...runAttempt(input.env),
     capturedAt: (input.now ?? (() => new Date()))().toISOString(),
   };
   try {

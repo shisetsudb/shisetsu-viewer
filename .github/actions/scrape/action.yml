@@ -23,7 +23,7 @@ inputs:
     required: false
     default: "false"
   phase:
-    description: "Phase label for failure artifact namespacing (scrape or retry)"
+    description: "Phase label for failure artifact namespacing (scrape, retry or retry2)"
     required: false
     default: "scrape"
   jpProxyHostname:
@@ -74,6 +74,8 @@ runs:
         MUNICIPALITY: ${{ inputs.municipality }}
         TUNNEL_SERVICE_TOKEN_ID: ${{ env.CF_ACCESS_CLIENT_ID }}
         TUNNEL_SERVICE_TOKEN_SECRET: ${{ env.CF_ACCESS_CLIENT_SECRET }}
+        SCRAPER_PHASE: ${{ inputs.phase }}
+        SCRAPER_SHARD: ${{ inputs.shardIndex }}/${{ inputs.shardTotal }}
       run: |
         set -euo pipefail
         if [ -z "${TUNNEL_SERVICE_TOKEN_ID}" ] || [ -z "${TUNNEL_SERVICE_TOKEN_SECRET}" ]; then
@@ -116,6 +118,15 @@ runs:
         cat "${RUNNER_TEMP}/cloudflared-access.log"
         (cd packages/scraper && node scripts/recordInfraFailure.ts "${MUNICIPALITY}" "cloudflared access listener did not start")
         exit 1
+    # Playwright に任せると、つながらない runner で全テストの再試行が終わるまで粘ってしまう
+    - name: Check entrance reachability
+      shell: bash
+      working-directory: packages/scraper
+      env:
+        MUNICIPALITY: ${{ inputs.municipality }}
+        SCRAPER_PHASE: ${{ inputs.phase }}
+        SCRAPER_SHARD: ${{ inputs.shardIndex }}/${{ inputs.shardTotal }}
+      run: node scripts/checkEntrance.ts "${MUNICIPALITY}"
     - name: Run Playwright tests
       shell: bash
       working-directory: packages/scraper
