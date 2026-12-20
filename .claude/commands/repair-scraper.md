@@ -28,7 +28,7 @@ argument-hint: <municipality-slug>
 ### フェーズ 1: 失敗スペックの把握
 
 1. 失敗レコードを読む: `packages/scraper/test-results/<municipality>/_failures/*.json`
-   - レコードが無い場合は、ユーザーに「CI のアーティファクト `failures-retry-*` を `packages/scraper/test-results/<municipality>/_failures/` に展開してから再実行してください」と案内して停止する。
+   - レコードが無い場合は、ユーザーに「CI のアーティファクト `failures-retry-*`（tokyo-koutou は 2 回目のやり直しの `failures-retry2-*` もあればそちら）を `packages/scraper/test-results/<municipality>/_failures/` に展開してから再実行してください」と案内して停止する。
 2. 各レコードの `failedStep` / `classification` / `errorMessage` / `validationErrors` / `domSnapshotPath` を確認。
 3. `classification` が `transient` のみのレコードは修復対象外（retry で救済されるべきもの）。`structural` / `unknown` を対象とする。
 

@@ -14,5 +14,7 @@ export interface FailureRecord {
   readonly domSnapshotPath: string | null;
   readonly screenshotPath: string | null;
   readonly sourceRef: string;
+  readonly phase: string | null;
+  readonly shard: string | null;
   readonly capturedAt: string;
 }

@@ -14,8 +14,10 @@ const job = (name: string, conclusion: string | null): JobInfo => ({ name, concl
 const rec = (
   municipality: string,
   facility: string,
-  classification: FailureRecordLite["classification"]
-): FailureRecordLite => ({ municipality, facility, classification });
+  classification: FailureRecordLite["classification"],
+  shard: string | null = null,
+  phase: FailureRecordLite["phase"] = "retry"
+): FailureRecordLite => ({ municipality, facility, classification, shard, phase });
 
 const skip = (
   municipality: string,
@@ -119,6 +121,141 @@ test("retry の無いシャードの scrape 時のスキップは maintenance �
     ],
     [],
     [skip("tokyo-ota", "池上文化センター", "2/2")]
+  );
+  assert.equal(s.municipalities[0]?.status, "maintenance");
+});
+
+const KOUTOU_FAILED_TWICE = [
+  job("Scrape tokyo-koutou (5/11)", "failure"),
+  job("Retry Scrape tokyo-koutou (5/11)", "failure"),
+];
+
+test("初回と 1 回目が落ちても 2 回目のやり直しで成功したシャードは ok", () => {
+  const s = buildRunSummary(
+    META,
+    [...KOUTOU_FAILED_TWICE, job("Second Retry Scrape tokyo-koutou (5/11)", "success")],
+    [rec("tokyo-koutou", "(入口への接続)", "transient", "5/11")],
+    [skip("tokyo-koutou", "森下文化センター", "5/11", "retry")]
+  );
+  assert.deepEqual(s.municipalities, [
+    { municipality: "tokyo-koutou", status: "ok", failedFacilities: [] },
+  ]);
+});
+
+test("2 回目のやり直しも落ちたら、そのシャードは 2 回目の記録だけで分類する", () => {
+  const s = buildRunSummary(
+    META,
+    [...KOUTOU_FAILED_TWICE, job("Second Retry Scrape tokyo-koutou (5/11)", "failure")],
+    [
+      rec("tokyo-koutou", "森下文化センター", "structural", "5/11"),
+      rec("tokyo-koutou", "(入口への接続)", "transient", "5/11", "retry2"),
+    ]
+  );
+  assert.deepEqual(s.municipalities, [
+    {
+      municipality: "tokyo-koutou",
+      status: "transient",
+      failedFacilities: ["(入口への接続)"],
+    },
+  ]);
+});
+
+test("2 回目で成功したシャードの 1 回目の記録を、落ちたままの別シャードの分類に混ぜない", () => {
+  const s = buildRunSummary(
+    META,
+    [
+      ...KOUTOU_FAILED_TWICE,
+      job("Second Retry Scrape tokyo-koutou (5/11)", "success"),
+      job("Scrape tokyo-koutou (7/11)", "failure"),
+      job("Retry Scrape tokyo-koutou (7/11)", "failure"),
+      job("Second Retry Scrape tokyo-koutou (7/11)", "failure"),
+    ],
+    [
+      rec("tokyo-koutou", "森下文化センター", "structural", "5/11"),
+      rec("tokyo-koutou", "(入口への接続)", "transient", "7/11", "retry2"),
+    ]
+  );
+  assert.equal(s.municipalities[0]?.status, "transient");
+});
+
+test("2 回目のやり直しが記録を残さず落ちたら、1 回目の記録があっても unknown", () => {
+  const s = buildRunSummary(
+    META,
+    [...KOUTOU_FAILED_TWICE, job("Second Retry Scrape tokyo-koutou (5/11)", "cancelled")],
+    [rec("tokyo-koutou", "(入口への接続)", "transient", "5/11")]
+  );
+  assert.equal(s.municipalities[0]?.status, "unknown");
+});
+
+test("2 回目のやり直しの conclusion がまだ null でも、1 回目の記録は使わない", () => {
+  const s = buildRunSummary(
+    META,
+    [...KOUTOU_FAILED_TWICE, job("Second Retry Scrape tokyo-koutou (5/11)", null)],
+    [
+      rec("tokyo-koutou", "森下文化センター", "structural", "5/11"),
+      rec("tokyo-koutou", "(入口への接続)", "transient", "5/11", "retry2"),
+    ]
+  );
+  assert.deepEqual(s.municipalities[0], {
+    municipality: "tokyo-koutou",
+    status: "transient",
+    failedFacilities: ["(入口への接続)"],
+  });
+});
+
+test("2 回目が記録を残さず落ちたシャードは、別シャードに記録があっても unknown に数える", () => {
+  const s = buildRunSummary(
+    META,
+    [
+      ...KOUTOU_FAILED_TWICE,
+      job("Second Retry Scrape tokyo-koutou (5/11)", "cancelled"),
+      job("Scrape tokyo-koutou (7/11)", "failure"),
+      job("Retry Scrape tokyo-koutou (7/11)", "failure"),
+      job("Second Retry Scrape tokyo-koutou (7/11)", "failure"),
+    ],
+    [
+      rec("tokyo-koutou", "森下文化センター", "structural", "5/11"),
+      rec("tokyo-koutou", "(入口への接続)", "transient", "7/11", "retry2"),
+    ]
+  );
+  assert.deepEqual(s.municipalities[0], {
+    municipality: "tokyo-koutou",
+    status: "unknown",
+    failedFacilities: ["(入口への接続)", "(記録なし 5/11)"],
+  });
+});
+
+test("2 回目のやり直しが無い自治体では、記録の無いシャードがあっても残りの記録で分類する", () => {
+  const s = buildRunSummary(
+    META,
+    [
+      job("Scrape tokyo-ota (1/2)", "failure"),
+      job("Retry Scrape tokyo-ota (1/2)", "cancelled"),
+      job("Scrape tokyo-ota (2/2)", "failure"),
+      job("Retry Scrape tokyo-ota (2/2)", "failure"),
+    ],
+    [rec("tokyo-ota", "大田区民ホール", "transient", "2/2")]
+  );
+  assert.deepEqual(s.municipalities[0], {
+    municipality: "tokyo-ota",
+    status: "transient",
+    failedFacilities: ["大田区民ホール"],
+  });
+});
+
+test("2 回目のやり直しが始まらなければ 1 回目の記録で分類する", () => {
+  const s = buildRunSummary(META, KOUTOU_FAILED_TWICE, [
+    rec("tokyo-koutou", "(入口への接続)", "transient", "5/11"),
+  ]);
+  assert.equal(s.municipalities[0]?.status, "transient");
+});
+
+test("2 回目のやり直しで窓に当たった施設は maintenance に数える", () => {
+  const s = buildRunSummary(
+    META,
+    [...KOUTOU_FAILED_TWICE, job("Second Retry Scrape tokyo-koutou (5/11)", "success")],
+    [],
+    [skip("tokyo-koutou", "森下文化センター", "5/11", "retry2")]
   );
   assert.equal(s.municipalities[0]?.status, "maintenance");
 });
@@ -267,9 +404,17 @@ test("parseFailureRecord は必須フィールドを検査する", () => {
       municipality: "tokyo-kita",
       facility: "A",
       classification: "infra",
+      phase: "retry2",
+      shard: "1/3",
       extra: 1,
     }),
-    { municipality: "tokyo-kita", facility: "A", classification: "infra" }
+    {
+      municipality: "tokyo-kita",
+      facility: "A",
+      classification: "infra",
+      phase: "retry2",
+      shard: "1/3",
+    }
   );
   assert.equal(parseFailureRecord({ municipality: "tokyo-kita", facility: "A" }), null);
   assert.equal(

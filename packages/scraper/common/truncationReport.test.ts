@@ -5,10 +5,12 @@ import {
   buildTruncationReport,
   type CollectedTruncation,
   parseArtifactName,
+  type ScrapePhase,
+  type ShardRef,
 } from "./truncationReport.ts";
 
 function collected(
-  phase: "scrape" | "retry",
+  phase: ScrapePhase,
   municipality: string,
   shardIndex: string,
   label: string
@@ -33,12 +35,24 @@ function collected(
   };
 }
 
+const koutouShard = (shardIndex: string): ShardRef => ({
+  municipality: "tokyo-koutou",
+  shardIndex,
+  shardTotal: "3",
+});
+
 test("artifact 名からフェーズとシャードを読む", () => {
   assert.deepEqual(parseArtifactName("truncations-retry-tokyo-kita-genkiplaza-2-5"), {
     phase: "retry",
     municipality: "tokyo-kita-genkiplaza",
     shardIndex: "2",
     shardTotal: "5",
+  });
+  assert.deepEqual(parseArtifactName("truncations-retry2-tokyo-koutou-5-11"), {
+    phase: "retry2",
+    municipality: "tokyo-koutou",
+    shardIndex: "5",
+    shardTotal: "11",
   });
   assert.equal(parseArtifactName("failures-retry-tokyo-kita-2-5"), null);
 });
@@ -68,6 +82,23 @@ test("retry したシャードは scrape フェーズの記録を捨てて retry
   assert.doesNotMatch(report ?? "", /大原/);
   assert.match(report ?? "", /勤労福祉会館/);
   assert.match(report ?? "", /駒込/);
+});
+
+test("2 回やり直したシャードは 2 回目の記録だけを使い、1 回のシャードは 1 回目の記録を使う", () => {
+  const report = buildTruncationReport(
+    [
+      collected("scrape", "tokyo-koutou", "1", "初回A"),
+      collected("retry", "tokyo-koutou", "1", "一回目A"),
+      collected("retry2", "tokyo-koutou", "1", "二回目A"),
+      collected("scrape", "tokyo-koutou", "2", "初回B"),
+      collected("retry", "tokyo-koutou", "2", "一回目B"),
+      collected("scrape", "tokyo-koutou", "3", "初回C"),
+    ],
+    [koutouShard("1"), koutouShard("2")],
+    [koutouShard("1")]
+  );
+  const labels = [...(report ?? "").matchAll(/(?:初回|一回目|二回目)[ABC]/g)].map((m) => m[0]);
+  assert.deepEqual(labels.sort(), ["一回目B", "二回目A", "初回C"].sort());
 });
 
 test("表のセルを壊さないようバックスラッシュとパイプをエスケープする", () => {

@@ -1,4 +1,5 @@
 import type { FailureRecord } from "./failureTypes.ts";
+import { runAttempt } from "./runAttempt.ts";
 
 /** run-summary が通常の失敗レコードと同じ形で読んで infra と判定する */
 export function buildInfraFailureRecord(input: {
@@ -18,6 +19,7 @@ export function buildInfraFailureRecord(input: {
     domSnapshotPath: null,
     screenshotPath: null,
     sourceRef: "",
+    ...runAttempt(),
     capturedAt: input.now.toISOString(),
   };
 }

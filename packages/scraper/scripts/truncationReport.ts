@@ -9,10 +9,10 @@ import {
   type ShardRef,
 } from "../common/truncationReport.ts";
 
-const [dir, retriedJson, out] = process.argv.slice(2);
-if (!dir || !retriedJson || !out) {
+const [dir, retriedJson, retriedTwiceJson, out] = process.argv.slice(2);
+if (!dir || !retriedJson || !retriedTwiceJson || !out) {
   console.error(
-    "usage: node scripts/truncationReport.ts <artifacts-dir> <retried-shards-json> <out>"
+    "usage: node scripts/truncationReport.ts <artifacts-dir> <retried-shards-json> <retried-twice-shards-json> <out>"
   );
   process.exit(2);
 }
@@ -39,4 +39,5 @@ for (const artifact of artifacts) {
 }
 
 const retried = JSON.parse(retriedJson) as ShardRef[];
-fs.writeFileSync(out, buildTruncationReport(collected, retried) ?? "");
+const retriedTwice = JSON.parse(retriedTwiceJson) as ShardRef[];
+fs.writeFileSync(out, buildTruncationReport(collected, retried, retriedTwice) ?? "");

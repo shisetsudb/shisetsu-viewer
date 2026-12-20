@@ -25,7 +25,7 @@ description: api の D1 日次書き込み予算（DAILY_WRITE_BUDGET）が無�
 | `Shards`、各シャードの逐次チャンク、`"deferred"` で止まる | `packages/scraper/tools/backend/api.ts` の `upsertReservations`（`CHUNK = 500`、`res.deferred` で `break`） |
 | `RunOf`（同じ自治体のシャードは同じ行を共有） | `packages/scraper/tools/updateReservations.ts` の `runId = GITHUB_RUN_ID`（全シャード・再実行で共通） |
 | `UtcMidnight` | D1 無料枠が 00:00 UTC にリセットされること。SQLite の `date('now')` も UTC |
-| 並列度 | `.github/workflows/scraper.yml` の `scrape` / `retry` matrix（`max-parallel` 無し。GitHub Free の同時実行上限は 20 ジョブ） |
+| 並列度 | `.github/workflows/scraper.yml` の `scrape` / `retry_scrape` / `second_retry_scrape` matrix（前の段階がすべて終わってから次が始まるので、段階どうしは並ばない。`max-parallel` 無し。GitHub Free の同時実行上限は 20 ジョブ） |
 
 `packages/api/migrations/` で `scrape_runs` の主キーや列を変えたときも対象。
 

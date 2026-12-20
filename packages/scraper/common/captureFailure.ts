@@ -5,6 +5,7 @@ import type { Page } from "@playwright/test";
 
 import { classifyFailure } from "./classifyFailure.ts";
 import type { FailedStep, FailureClassification, FailureRecord } from "./failureTypes.ts";
+import { runAttempt } from "./runAttempt.ts";
 
 export interface CaptureFailureInput {
   municipality: string;
@@ -17,6 +18,8 @@ export interface CaptureFailureInput {
   validationErrors?: string[];
   page?: Page;
   baseDir?: string;
+  contentTimeoutMs?: number;
+  env?: NodeJS.ProcessEnv;
   now?: () => Date;
 }
 
@@ -34,6 +37,19 @@ function safeErrorMessage(error: unknown): string {
     return error instanceof Error ? error.message : String(error);
   } catch {
     return "<unstringifiable error>";
+  }
+}
+
+// page.content() には timeout の指定が無く、接続待ちのページでは OS が接続を諦めるまで返らない
+async function contentWithin(page: Page, ms: number): Promise<string> {
+  let timer: NodeJS.Timeout | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`page.content() exceeded ${ms}ms`)), ms);
+  });
+  try {
+    return await Promise.race([page.content(), timeout]);
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -58,7 +74,7 @@ export async function captureFailure(input: CaptureFailureInput): Promise<Failur
     await fs.mkdir(dir, { recursive: true });
     if (page) {
       try {
-        const html = await page.content();
+        const html = await contentWithin(page, input.contentTimeoutMs ?? 5_000);
         const p = path.join(dir, `${slug}.html`);
         await fs.writeFile(p, html);
         domSnapshotPath = p;
@@ -91,6 +107,7 @@ export async function captureFailure(input: CaptureFailureInput): Promise<Failur
     domSnapshotPath,
     screenshotPath,
     sourceRef: input.sourceRef,
+    ...runAttempt(input.env),
     capturedAt: now().toISOString(),
   };
 

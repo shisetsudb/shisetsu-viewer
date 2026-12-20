@@ -6,18 +6,20 @@ export interface ShardRef {
   readonly shardTotal: string;
 }
 
+export type ScrapePhase = "scrape" | "retry" | "retry2";
+
 export interface CollectedTruncation extends ShardRef {
-  readonly phase: "scrape" | "retry";
+  readonly phase: ScrapePhase;
   readonly record: TruncationRecord;
 }
 
-const ARTIFACT_RE = /^truncations-(scrape|retry)-(.+)-(\d+)-(\d+)$/;
+const ARTIFACT_RE = /^truncations-(scrape|retry2?)-(.+)-(\d+)-(\d+)$/;
 
-export function parseArtifactName(name: string): (ShardRef & { phase: "scrape" | "retry" }) | null {
+export function parseArtifactName(name: string): (ShardRef & { phase: ScrapePhase }) | null {
   const m = ARTIFACT_RE.exec(name);
   if (!m) return null;
   return {
-    phase: m[1] as "scrape" | "retry",
+    phase: m[1] as ScrapePhase,
     municipality: m[2] ?? "",
     shardIndex: m[3] ?? "",
     shardTotal: m[4] ?? "",
@@ -113,11 +115,17 @@ function unmatchedKeySection(records: readonly TruncationRecord[]): string[] {
 
 export function buildTruncationReport(
   collected: readonly CollectedTruncation[],
-  retriedShards: readonly ShardRef[]
+  retriedShards: readonly ShardRef[],
+  retriedTwiceShards: readonly ShardRef[] = []
 ): string | null {
-  // retry したシャードは全施設を取り直しているので、scrape フェーズの記録は古い
+  // やり直したシャードは全施設を取り直しているので、前のフェーズの記録は古い
+  const supersededBy: Record<ScrapePhase, readonly ShardRef[]> = {
+    scrape: [...retriedShards, ...retriedTwiceShards],
+    retry: retriedTwiceShards,
+    retry2: [],
+  };
   const records = collected
-    .filter((c) => c.phase === "retry" || !retriedShards.some((r) => sameShard(r, c)))
+    .filter((c) => !supersededBy[c.phase].some((r) => sameShard(r, c)))
     .map((c) => c.record);
   const sections = [
     truncationSection(records),
