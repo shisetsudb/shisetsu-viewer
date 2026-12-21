@@ -126,6 +126,7 @@ jobs:
           API_ENDPOINT: ${{ vars.API_ENDPOINT }}
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+          JP_PROXY_HOSTNAME: ${{ secrets.JP_PROXY_HOSTNAME }}
         with:
           municipality: ${{ matrix.municipality }}
           shardIndex: ${{ matrix.shardIndex }}
@@ -133,7 +134,6 @@ jobs:
           nodeModulesCacheKey: ${{ needs.prepare.outputs.nodeModulesCacheKey }}
           playwrightCacheKey: ${{ needs.prepare.outputs.playwrightCacheKey }}
           debug: "false"
-          jpProxyHostname: ${{ vars.JP_PROXY_HOSTNAME }}
 
   prepare_retry:
     runs-on: ubuntu-latest
@@ -194,6 +194,7 @@ jobs:
           API_ENDPOINT: ${{ vars.API_ENDPOINT }}
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+          JP_PROXY_HOSTNAME: ${{ secrets.JP_PROXY_HOSTNAME }}
         with:
           municipality: ${{ matrix.municipality }}
           shardIndex: ${{ matrix.shardIndex }}
@@ -202,7 +203,6 @@ jobs:
           playwrightCacheKey: ${{ needs.prepare.outputs.playwrightCacheKey }}
           debug: "true"
           phase: "retry"
-          jpProxyHostname: ${{ vars.JP_PROXY_HOSTNAME }}
 
   prepare_second_retry:
     runs-on: ubuntu-latest
@@ -264,6 +264,7 @@ jobs:
           API_ENDPOINT: ${{ vars.API_ENDPOINT }}
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+          JP_PROXY_HOSTNAME: ${{ secrets.JP_PROXY_HOSTNAME }}
         with:
           municipality: ${{ matrix.municipality }}
           shardIndex: ${{ matrix.shardIndex }}
@@ -272,7 +273,6 @@ jobs:
           playwrightCacheKey: ${{ needs.prepare.outputs.playwrightCacheKey }}
           debug: "true"
           phase: "retry2"
-          jpProxyHostname: ${{ vars.JP_PROXY_HOSTNAME }}
 
   collect_failures:
     name: Collect structural failures
