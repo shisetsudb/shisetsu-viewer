@@ -27,6 +27,7 @@ jobs:
       factory: ${{ steps.filter.outputs.factory }}
       viewer: ${{ steps.filter.outputs.viewer }}
       any: ${{ steps.filter.outputs.any }}
+      playwright: ${{ steps.playwright.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -58,6 +59,11 @@ jobs:
             changed "^packages/viewer/|$shared" && echo viewer=true || echo viewer=false
             changed "^packages/(shared|api|mcp-server|scraper|factory|viewer)/|$global" && echo any=true || echo any=false
           } | tee -a "$GITHUB_OUTPUT"
+      - name: Read Playwright version
+        id: playwright
+        run: |
+          version=$(jq -er '.packages["node_modules/@playwright/test"].version' package-lock.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
   static-analysis:
     timeout-minutes: 10
@@ -169,9 +175,9 @@ jobs:
     if: needs.changes.outputs.viewer == 'true'
     timeout-minutes: 30
     runs-on: ubuntu-latest
-    # ブラウザと OS 依存入りのイメージ。タグは package-lock.json の @playwright/test と揃える（ずれると Playwright が更新を促して落ちる）
+    # タグを直書きしない。dependabot は package-lock.json しか上げず、ずれると Playwright がブラウザを見つけられずに落ちる。
     container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      image: mcr.microsoft.com/playwright:v${{ needs.changes.outputs.playwright }}-noble
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
