@@ -36,6 +36,7 @@ updates:
           - "miniflare"
           - "@cloudflare/vitest-plugin"
           - "@cloudflare/vite-plugin"
+          - "cf"
       vitest:
         applies-to: version-updates
         patterns:
@@ -60,6 +61,7 @@ updates:
           - "miniflare"
           - "@cloudflare/vitest-plugin"
           - "@cloudflare/vite-plugin"
+          - "cf"
           - "vitest"
           - "@vitest/*"
           - "vitest-browser-react"

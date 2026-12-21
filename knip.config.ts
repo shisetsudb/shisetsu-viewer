@@ -3,11 +3,14 @@ import type { KnipConfig } from "knip";
 const config: KnipConfig = {
   ignoreBinaries: ["xdg-open"],
   exclude: ["enumMembers"],
+  // worker/index.ts は named const を default export する規約で、entry になると重複 export と数えられる
+  ignoreIssues: { "packages/viewer/worker/index.ts": ["duplicates"] },
   workspaces: {
     ".": {
       ignoreDependencies: [],
     },
     "packages/viewer": {
+      entry: ["cloudflare.config.ts", "worker/index.ts"],
       // `cloudflare:test`（Workers の仮想モジュール）を knip が `cloudflare` パッケージと誤検出する
       ignoreDependencies: ["cloudflare"],
     },
