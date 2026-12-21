@@ -26,10 +26,6 @@ inputs:
     description: "Phase label for failure artifact namespacing (scrape, retry or retry2)"
     required: false
     default: "scrape"
-  jpProxyHostname:
-    description: "国内 proxy の Access ホスト名 (repository variable JP_PROXY_HOSTNAME)。scraperViaJpProxy の自治体で必須"
-    required: false
-    default: ""
 
 runs:
   using: "composite"
@@ -57,10 +53,13 @@ runs:
       id: jp-proxy
       shell: bash
       working-directory: packages/scraper
+      env:
+        # 公開ログに出さないため、ホスト名は input ではなく secret を env で受ける。run に ${{ }} で展開しない
+        JP_PROXY_HOSTNAME: ${{ env.JP_PROXY_HOSTNAME }}
       run: |
         VIA=$(node scripts/viaJpProxy.ts "${{ inputs.municipality }}")
-        if [ "${VIA}" = "true" ] && [ -z "${{ inputs.jpProxyHostname }}" ]; then
-          echo "::error::${{ inputs.municipality }} は国内 proxy が必要ですが jpProxyHostname が空です（repository variable JP_PROXY_HOSTNAME を確認）"
+        if [ "${VIA}" = "true" ] && [ -z "${JP_PROXY_HOSTNAME}" ]; then
+          echo "::error::${{ inputs.municipality }} は国内 proxy が必要ですが secret JP_PROXY_HOSTNAME が未設定です"
           exit 1
         fi
         echo "viaJpProxy=${VIA}" >> "$GITHUB_OUTPUT"
@@ -70,7 +69,7 @@ runs:
       env:
         # cloudflared のリリースは checksum マニフェストを持たないため、タグ固定までしかできない
         CLOUDFLARED_VERSION: "2026.7.3"
-        JP_PROXY_HOSTNAME: ${{ inputs.jpProxyHostname }}
+        JP_PROXY_HOSTNAME: ${{ env.JP_PROXY_HOSTNAME }}
         MUNICIPALITY: ${{ inputs.municipality }}
         TUNNEL_SERVICE_TOKEN_ID: ${{ env.CF_ACCESS_CLIENT_ID }}
         TUNNEL_SERVICE_TOKEN_SECRET: ${{ env.CF_ACCESS_CLIENT_SECRET }}

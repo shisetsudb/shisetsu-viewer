@@ -93,17 +93,17 @@ GH Actions runner
    - 表示されるインストールコマンドのトークンを控え、Mac 側の手順 5 で使う
 
 2. **ルートを追加する**（作った Tunnel → ルート タブ → ルートを追加 → **公開アプリケーション**）:
-   - Subdomain `jp-proxy` / Domain `shisetsudb.com`
+   - Subdomain は任意の名前 / Domain `shisetsudb.com`。決めたホスト名（以下 `<proxy ホスト名>`）はリポジトリ・PR・Issue に書かない
    - Service URL に **`tcp://127.0.0.1:8888`**
 
    Service URL のスキームは `http://` ではなく **`tcp://`** である。HTTP にすると
    cloudflared がリクエストを HTTP として解釈して転送するため、CI 側の
    `cloudflared access tcp` が張る生の TCP ストリーム（tinyproxy への CONNECT）が壊れる。
 
-   DNS の CNAME（`jp-proxy` → `<Tunnel UUID>.cfargotunnel.com`）は自動で作られる。
+   DNS の CNAME（`<サブドメイン>` → `<Tunnel UUID>.cfargotunnel.com`）は自動で作られる。
 
 3. **Access アプリケーションを作る**（Zero Trust → Access → Applications）:
-   - 種別 Self-hosted、ドメイン `jp-proxy.shisetsudb.com`
+   - 種別 Self-hosted、ドメインは `<proxy ホスト名>`
    - これを付けないと、ホスト名を知っている誰でも `cloudflared access tcp` で
      この proxy を使えてしまう。宛先は tinyproxy の filter で sumida に限定されて
      いるとはいえ、住宅 IP を第三者に貸すことになる
@@ -124,10 +124,11 @@ GH Actions runner
 ```bash
 gh secret set CF_ACCESS_CLIENT_ID --repo shisetsudb/shisetsu-viewer
 gh secret set CF_ACCESS_CLIENT_SECRET --repo shisetsudb/shisetsu-viewer
-gh variable set JP_PROXY_HOSTNAME --repo shisetsudb/shisetsu-viewer --body "jp-proxy.shisetsudb.com"
+gh secret set JP_PROXY_HOSTNAME --repo shisetsudb/shisetsu-viewer
 ```
 
 `JP_PROXY_HOSTNAME` はスキームもポートも付けないホスト名だけを入れる。
+Actions のログは公開されるので、variable ではなく secret にする（variable は `with:` や `env:` の値がログにそのまま出る）。
 CI 側の proxy URL（`SCRAPER_PROXY`）は `http://127.0.0.1:8888` 固定であり、
 リポジトリ変数にはしない。
 
