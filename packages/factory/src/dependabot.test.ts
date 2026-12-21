@@ -54,6 +54,28 @@ test("Cloudflare ツールチェインを含めば CI 緑でも needs-human", ()
   }
 });
 
+test("cf か @cloudflare/vite-plugin だけを上げる PR も needs-human", () => {
+  for (const name of ["cf", "@cloudflare/vite-plugin"]) {
+    const p = pr(
+      `chore(deps-dev): bump ${name} from 2.0.3 to 2.1.0 in the cloudflare group`,
+      [`Bumps [${name}](https://github.com/cloudflare/workers-sdk) from 2.0.3 to 2.1.0.`],
+      "success"
+    );
+    assert.equal(classifyDependabotPr(p), "needs-human", name);
+  }
+});
+
+test("ツールチェイン名を一部に含むだけの依存は auto-merge", () => {
+  for (const name of ["cfonts", "@cloudflare/workers-oauth-provider", "vite-plugin-cf"]) {
+    const p = pr(
+      "chore(deps): bump the npm group",
+      [`Updates \`${name}\` from 1.2.0 to 1.3.0`],
+      "success"
+    );
+    assert.equal(classifyDependabotPr(p), "auto-merge", name);
+  }
+});
+
 test("バージョンが読めなければ needs-human", () => {
   const p = pr("chore(deps): bump something", [], "success");
   assert.equal(classifyDependabotPr(p), "needs-human");

@@ -9,7 +9,11 @@ const CF_TOOLCHAIN = [
   "miniflare",
   "@cloudflare/vitest-plugin",
   "@cloudflare/vitest-pool-workers",
+  "@cloudflare/vite-plugin",
+  "cf",
 ];
+// 部分一致にしない。"cf" が cfonts のような無関係な依存名にも当たる。
+const CF_TOOLCHAIN_RE = new RegExp(`(?<![\\w@/.-])(${CF_TOOLCHAIN.join("|")})(?![\\w/.-])`);
 const VERSION_RE = /from v?(\d+)\.(\d+)\S* to v?(\d+)\.(\d+)/g;
 
 /** タイトルと、本文の Updates/Bumps 行だけを判定対象にする（リリースノートの誤検知を避ける）。 */
@@ -34,7 +38,7 @@ function hasBreakingBump(text: string): boolean | null {
 
 export function classifyDependabotPr(pr: DependabotPr): DependabotDecision {
   const text = relevantText(pr);
-  if (CF_TOOLCHAIN.some((name) => text.includes(name))) return "needs-human";
+  if (CF_TOOLCHAIN_RE.test(text)) return "needs-human";
   if (hasBreakingBump(text) !== false) return "needs-human";
   if (pr.ci === "failure") return "investigate";
   if (pr.ci === "pending") return "wait";
