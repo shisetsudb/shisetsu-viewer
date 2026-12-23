@@ -169,6 +169,8 @@ async function showFrom(page: Page, startDate: Date, division: string): Promise<
   }
   await option.click();
   await page.getByRole("button", { name: "表示" }).click();
+  // 表は届いた行から見え始めるので、表の表示だけを待つと残りの部屋の行を取りこぼす。
+  await page.waitForLoadState("domcontentloaded");
   await page.locator("table").first().waitFor();
 }
 
