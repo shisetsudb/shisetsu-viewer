@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { recordSlug } from "./captureFailure.ts";
 import type { PaginationTruncation } from "./paginate.ts";
+import { runAttempt } from "./runAttempt.ts";
 
 export interface TruncationRecord {
   readonly municipality: string;
@@ -12,6 +13,8 @@ export interface TruncationRecord {
   readonly truncations: readonly PaginationTruncation[];
   readonly missingRooms: readonly string[];
   readonly unmatchedKeys: readonly string[];
+  readonly phase: string | null;
+  readonly shard: string | null;
   readonly capturedAt: string;
 }
 
@@ -39,6 +42,7 @@ export async function writeTruncationRecord(
     truncations: readonly PaginationTruncation[];
     missingRooms?: readonly string[];
     unmatchedKeys?: readonly string[];
+    env?: NodeJS.ProcessEnv;
     now?: () => Date;
   }
 ): Promise<void> {
@@ -50,6 +54,7 @@ export async function writeTruncationRecord(
     truncations: input.truncations,
     missingRooms: input.missingRooms ?? [],
     unmatchedKeys: input.unmatchedKeys ?? [],
+    ...runAttempt(input.env),
     capturedAt: (input.now ?? (() => new Date()))().toISOString(),
   };
   try {
@@ -63,4 +68,23 @@ export async function clearTruncationRecord(input: TruncationTarget): Promise<vo
   try {
     await fs.rm(recordPath(input), { force: true });
   } catch {}
+}
+
+// download-artifact は artifact が 1 つだと名前のディレクトリを作らずに展開するので、階層に意味を持たせない
+export async function readTruncationRecords(dir: string): Promise<TruncationRecord[]> {
+  let files: string[];
+  try {
+    files = (await fs.readdir(dir, { recursive: true })).filter((f) => f.endsWith(".json"));
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw e;
+  }
+  const records: TruncationRecord[] = [];
+  for (const file of files.sort()) {
+    try {
+      const record = JSON.parse(await fs.readFile(path.join(dir, file), "utf8"));
+      if (Array.isArray(record.truncations)) records.push(record);
+    } catch {}
+  }
+  return records;
 }

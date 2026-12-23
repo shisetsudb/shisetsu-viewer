@@ -6,30 +6,9 @@ export interface ShardRef {
   readonly shardTotal: string;
 }
 
-export type ScrapePhase = "scrape" | "retry" | "retry2";
-
-export interface CollectedTruncation extends ShardRef {
-  readonly phase: ScrapePhase;
-  readonly record: TruncationRecord;
-}
-
-const ARTIFACT_RE = /^truncations-(scrape|retry2?)-(.+)-(\d+)-(\d+)$/;
-
-export function parseArtifactName(name: string): (ShardRef & { phase: ScrapePhase }) | null {
-  const m = ARTIFACT_RE.exec(name);
-  if (!m) return null;
-  return {
-    phase: m[1] as ScrapePhase,
-    municipality: m[2] ?? "",
-    shardIndex: m[3] ?? "",
-    shardTotal: m[4] ?? "",
-  };
-}
-
-const sameShard = (a: ShardRef, b: ShardRef): boolean =>
-  a.municipality === b.municipality &&
-  a.shardIndex === b.shardIndex &&
-  a.shardTotal === b.shardTotal;
+const isShardOf = (record: TruncationRecord, ref: ShardRef): boolean =>
+  record.municipality === ref.municipality &&
+  record.shard === `${ref.shardIndex}/${ref.shardTotal}`;
 
 const MAX_ROWS = 200;
 
@@ -114,19 +93,18 @@ function unmatchedKeySection(records: readonly TruncationRecord[]): string[] {
 }
 
 export function buildTruncationReport(
-  collected: readonly CollectedTruncation[],
+  collected: readonly TruncationRecord[],
   retriedShards: readonly ShardRef[],
   retriedTwiceShards: readonly ShardRef[] = []
 ): string | null {
   // やり直したシャードは全施設を取り直しているので、前のフェーズの記録は古い
-  const supersededBy: Record<ScrapePhase, readonly ShardRef[]> = {
+  const supersededBy: Record<string, readonly ShardRef[]> = {
     scrape: [...retriedShards, ...retriedTwiceShards],
     retry: retriedTwiceShards,
-    retry2: [],
   };
-  const records = collected
-    .filter((c) => !supersededBy[c.phase].some((r) => sameShard(r, c)))
-    .map((c) => c.record);
+  const records = collected.filter(
+    (record) => !supersededBy[record.phase ?? ""]?.some((ref) => isShardOf(record, ref))
+  );
   const sections = [
     truncationSection(records),
     missingRoomSection(records),
