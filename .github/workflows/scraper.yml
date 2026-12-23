@@ -344,9 +344,10 @@ jobs:
           if [ -s truncation-report.md ]; then
             { echo "## ページ送りの打ち切り"; echo; cat truncation-report.md; echo; } >> "${GITHUB_STEP_SUMMARY}"
           fi
-      # dispatch は一部の自治体しか走らず、ダウンロードの失敗は打ち切り 0 件と区別できないので、Issue を閉じてはいけない
+      # dispatch は一部の自治体しか走らない。scrape のスキップとダウンロードの失敗は打ち切り 0 件と区別できない。
+      # どれも Issue を閉じてはいけない
       - name: Upsert truncation tracker issue
-        if: ${{ !cancelled() && github.event_name == 'schedule' && steps.download-truncations.outcome == 'success' }}
+        if: ${{ !cancelled() && github.event_name == 'schedule' && needs.scrape.result != 'skipped' && steps.download-truncations.outcome == 'success' }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}

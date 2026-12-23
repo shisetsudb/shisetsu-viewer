@@ -6,7 +6,15 @@ import path from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
 
-import { readTruncationRecords, writeTruncationRecord } from "./truncationRecord.ts";
+import { getScraperTargets } from "@shisetsu-viewer/shared";
+
+import { scraper as koutou } from "../tokyo-koutou/index.ts";
+import type { ScraperDefinition } from "./defineScraper.ts";
+import {
+  readTruncationRecords,
+  truncationSlug,
+  writeTruncationRecord,
+} from "./truncationRecord.ts";
 
 const tmp = () => fs.mkdtemp(path.join(os.tmpdir(), "truncationrecord-"));
 
@@ -81,3 +89,60 @@ test("artifact が複数で名前のディレクトリに分かれても、同�
 test("artifact が 0 件でディレクトリが無ければ空のレポートを書く", async () => {
   assert.equal(await report(path.join(await tmp(), "none")), "");
 });
+
+const koutouRanges = koutou.targets.filter(
+  (t) => t.kind === "rooms" && t.facilityName === "森下文化センター"
+);
+
+const writeKoutou = (baseDir: string, phase: string, index: number, page?: number) => {
+  const target = koutouRanges[index];
+  assert.ok(target);
+  const facility = koutou.facility(target);
+  return writeTruncationRecord({
+    municipality: koutou.municipality,
+    facility,
+    context: koutou.context?.(target) ?? {},
+    maxPages: 31,
+    truncations:
+      page === undefined ? [] : [{ label: facility, page, phase: "goNext", message: "Timeout" }],
+    baseDir,
+    env: { SCRAPER_PHASE: phase, SCRAPER_SHARD: "5/11" },
+  });
+};
+
+test("江東区の別の期間が打ち切りなしで成功しても、同じシャードの打ち切りの記録を消さない", async () => {
+  const dir = await tmp();
+  await writeKoutou(dir, "scrape", 0, 7);
+  await writeKoutou(dir, "scrape", 1);
+  assert.match(await report(dir), /森下文化センター \|  \| 7 \/ 31/);
+});
+
+test("江東区の別の期間だけを取り直せたやり直しでは、残りの期間の打ち切りを集計に残す", async () => {
+  const dir = await tmp();
+  await writeKoutou(path.join(dir, "truncations-scrape-x"), "scrape", 4, 7);
+  await writeKoutou(path.join(dir, "truncations-retry-x"), "retry", 1);
+  assert.match(await report(dir), /森下文化センター \|  \| 7 \/ 31/);
+});
+
+test("江東区の同じ期間を打ち切りなしで取り直せば、集計は空になる", async () => {
+  const dir = await tmp();
+  await writeKoutou(path.join(dir, "truncations-scrape-x"), "scrape", 4, 7);
+  await writeKoutou(path.join(dir, "truncations-retry-x"), "retry", 4);
+  assert.equal(await report(dir), "");
+});
+
+for (const municipality of getScraperTargets()) {
+  test(`${municipality} の targets は打ち切りの記録のファイル名が重複しない`, async () => {
+    const { scraper } = (await import(`../${municipality}/index.ts`)) as {
+      scraper: ScraperDefinition<unknown, unknown>;
+    };
+    const slugs = scraper.targets.map((t) =>
+      truncationSlug(scraper.facility(t), scraper.context?.(t) ?? {})
+    );
+    assert.ok(slugs.length > 0);
+    assert.deepEqual(
+      slugs.filter((slug, i) => slugs.indexOf(slug) !== i),
+      []
+    );
+  });
+}

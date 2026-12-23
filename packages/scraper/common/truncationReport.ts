@@ -1,12 +1,15 @@
-import { recordSlug } from "./captureFailure.ts";
-import type { TruncationRecord } from "./truncationRecord.ts";
+import { type TruncationRecord, truncationSlug } from "./truncationRecord.ts";
 
 const PHASES = ["scrape", "retry", "retry2"];
 
 const phaseOrder = (record: TruncationRecord): number => PHASES.indexOf(record.phase ?? "");
 
 const recordKey = (record: TruncationRecord): string =>
-  JSON.stringify([record.municipality, record.shard, recordSlug(record.facility, record.context)]);
+  JSON.stringify([
+    record.municipality,
+    record.shard,
+    truncationSlug(record.facility, record.context),
+  ]);
 
 const MAX_ROWS = 200;
 

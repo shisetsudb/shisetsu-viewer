@@ -25,13 +25,20 @@ interface TruncationTarget {
   baseDir?: string;
 }
 
+// 江東区は同じ施設を期間ごとのテストに分ける。施設と部屋だけでは、別の期間の記録を上書きする
+export function truncationSlug(facility: string, context: Record<string, unknown>): string {
+  const start = context["dateRangeStart"];
+  const slug = recordSlug(facility, context);
+  return typeof start === "string" ? `${slug}-${start}` : slug;
+}
+
 function recordPath(input: TruncationTarget): string {
   const baseDir = input.baseDir ?? "test-results";
   return path.join(
     baseDir,
     input.municipality,
     "_truncations",
-    `${recordSlug(input.facility, input.context)}.json`
+    `${truncationSlug(input.facility, input.context)}.json`
   );
 }
 
