@@ -10,7 +10,7 @@ import {
   type PaginationTruncation,
 } from "./paginate.ts";
 import { writeSkipRecord } from "./skipRecord.ts";
-import { clearTruncationRecord, writeTruncationRecord } from "./truncationRecord.ts";
+import { writeTruncationRecord } from "./truncationRecord.ts";
 import type { TransformOutput } from "./types.ts";
 import { findMissingRooms, validateTransformOutput } from "./validation.ts";
 
@@ -89,17 +89,15 @@ export async function runScrapeTest<E extends { length: number }>(
       context,
       ...(baseDir !== undefined && { baseDir }),
     });
-    const target = { municipality, facility, context, ...(baseDir !== undefined && { baseDir }) };
-    if (truncations.length > 0 || missingRooms.length > 0) {
-      await writeTruncationRecord({
-        ...target,
-        truncations,
-        missingRooms,
-        ...(opts.maxPages !== undefined && { maxPages: opts.maxPages }),
-      });
-    } else {
-      await clearTruncationRecord(target);
-    }
+    await writeTruncationRecord({
+      municipality,
+      facility,
+      context,
+      truncations,
+      missingRooms,
+      ...(baseDir !== undefined && { baseDir }),
+      ...(opts.maxPages !== undefined && { maxPages: opts.maxPages }),
+    });
   } catch (e) {
     if (e instanceof MaintenanceWindowError) {
       console.warn(`[${label}] メンテ窓のためスキップ: ${e.message}`);

@@ -43,15 +43,15 @@ for (const target of targets) {
   const reportable = unjudgedKeys(unmatchedKeys, await loadExcludedRooms(target));
   if (reportable.length > 0) {
     console.warn(`${target}: unmatched facility keys: ${reportable.join(", ")}`);
-    // 失敗させない。照合できた部屋の予約は保存したいうえ、ジョブが落ちると scrape の retry まで走る
-    await writeTruncationRecord({
-      municipality: target,
-      facility: "施設マスタとの照合",
-      context: {},
-      truncations: [],
-      unmatchedKeys: reportable,
-    });
   }
+  // 失敗させない。照合できた部屋の予約は保存したいうえ、ジョブが落ちると scrape の retry まで走る
+  await writeTruncationRecord({
+    municipality: target,
+    facility: "施設マスタとの照合",
+    context: {},
+    truncations: [],
+    unmatchedKeys: reportable,
+  });
   console.log(`${target}: total: ${rows.length}`);
 
   const runId = process.env["GITHUB_RUN_ID"] ?? new Date().toISOString();

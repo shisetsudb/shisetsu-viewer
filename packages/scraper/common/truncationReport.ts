@@ -1,14 +1,12 @@
+import { recordSlug } from "./captureFailure.ts";
 import type { TruncationRecord } from "./truncationRecord.ts";
 
-export interface ShardRef {
-  readonly municipality: string;
-  readonly shardIndex: string;
-  readonly shardTotal: string;
-}
+const PHASES = ["scrape", "retry", "retry2"];
 
-const isShardOf = (record: TruncationRecord, ref: ShardRef): boolean =>
-  record.municipality === ref.municipality &&
-  record.shard === `${ref.shardIndex}/${ref.shardTotal}`;
+const phaseOrder = (record: TruncationRecord): number => PHASES.indexOf(record.phase ?? "");
+
+const recordKey = (record: TruncationRecord): string =>
+  JSON.stringify([record.municipality, record.shard, recordSlug(record.facility, record.context)]);
 
 const MAX_ROWS = 200;
 
@@ -92,18 +90,15 @@ function unmatchedKeySection(records: readonly TruncationRecord[]): string[] {
   return lines;
 }
 
-export function buildTruncationReport(
-  collected: readonly TruncationRecord[],
-  retriedShards: readonly ShardRef[],
-  retriedTwiceShards: readonly ShardRef[] = []
-): string | null {
-  // やり直したシャードは全施設を取り直しているので、前のフェーズの記録は古い
-  const supersededBy: Record<string, readonly ShardRef[]> = {
-    scrape: [...retriedShards, ...retriedTwiceShards],
-    retry: retriedTwiceShards,
-  };
+export function buildTruncationReport(collected: readonly TruncationRecord[]): string | null {
+  // シャード単位では捨てない。やり直しが途中で落ちると、取り直せなかった施設の記録まで消える
+  const latest = new Map<string, number>();
+  for (const record of collected) {
+    const key = recordKey(record);
+    latest.set(key, Math.max(latest.get(key) ?? -1, phaseOrder(record)));
+  }
   const records = collected.filter(
-    (record) => !supersededBy[record.phase ?? ""]?.some((ref) => isShardOf(record, ref))
+    (record) => phaseOrder(record) === -1 || phaseOrder(record) === latest.get(recordKey(record))
   );
   const sections = [
     truncationSection(records),

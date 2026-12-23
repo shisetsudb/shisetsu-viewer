@@ -57,16 +57,18 @@ export async function writeTruncationRecord(
     ...runAttempt(input.env),
     capturedAt: (input.now ?? (() => new Date()))().toISOString(),
   };
+  const isEmpty = [record.truncations, record.missingRooms, record.unmatchedKeys].every(
+    (list) => list.length === 0
+  );
+  const p = recordPath(input);
   try {
-    const p = recordPath(input);
+    // やり直しでは空でも書く。記録が無いと、取り直して直ったのか、取り直せずに落ちたのかを集計が区別できない
+    if (isEmpty && !record.phase?.startsWith("retry")) {
+      await fs.rm(p, { force: true });
+      return;
+    }
     await fs.mkdir(path.dirname(p), { recursive: true });
     await fs.writeFile(p, JSON.stringify(record, null, 2));
-  } catch {}
-}
-
-export async function clearTruncationRecord(input: TruncationTarget): Promise<void> {
-  try {
-    await fs.rm(recordPath(input), { force: true });
   } catch {}
 }
 
