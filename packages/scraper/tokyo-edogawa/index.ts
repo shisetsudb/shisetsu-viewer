@@ -1,9 +1,11 @@
 import type { Page } from "@playwright/test";
+import { format } from "date-fns";
 
 import { defineScraper } from "../common/defineScraper.ts";
 import { pagesForHorizon } from "../common/horizon.ts";
 import { collectPaginated } from "../common/paginate.ts";
 import { type RawSlot, rawSlotsToOutput } from "../common/reservation.ts";
+import { resumeByDate } from "../common/resumeByDate.ts";
 import type { Division, Status } from "../common/types.ts";
 
 export const DIVISION_MAP: Record<string, Division> = {
@@ -78,10 +80,11 @@ const targets: EdogawaTarget[] = [
 
 const TIME_PERIOD_LABELS = ["午前", "午後", "夜間"];
 
-type EdogawaPeriod = {
+const MAX_SEARCHES_AFTER_TRUNCATION = 3;
+
+type EdogawaHeader = { year: string; dates: string[] };
+type EdogawaPeriod = EdogawaHeader & {
   division: string;
-  year: string;
-  dates: string[];
   rows: { roomName: string; statuses: string[] }[];
 };
 
@@ -96,9 +99,12 @@ function toISODate(year: string, dateStr: string, firstDateStr: string): string 
   return `${fullYear}-${month}-${day}`;
 }
 
-async function extractPeriod(page: Page, division: string): Promise<EdogawaPeriod> {
-  const table = page.locator("table").first();
-  const headerCells = await table.locator("thead tr th").all();
+function isoDates({ year, dates }: EdogawaHeader): string[] {
+  return dates.map((date) => toISODate(year, date, dates[0] ?? date)).filter(Boolean);
+}
+
+async function readHeader(page: Page): Promise<EdogawaHeader> {
+  const headerCells = await page.locator("table").first().locator("thead tr th").all();
 
   const firstCell = headerCells[0];
   if (!firstCell) throw new Error("No header cells found in table");
@@ -114,8 +120,11 @@ async function extractPeriod(page: Page, division: string): Promise<EdogawaPerio
     const text = await cell.innerText();
     dates.push(text.trim());
   }
+  return { year, dates };
+}
 
-  const bodyRows = await table.locator("tbody tr").all();
+async function readRows(page: Page): Promise<EdogawaPeriod["rows"]> {
+  const bodyRows = await page.locator("table").first().locator("tbody tr").all();
   const rows: { roomName: string; statuses: string[] }[] = [];
 
   for (const row of bodyRows) {
@@ -135,7 +144,7 @@ async function extractPeriod(page: Page, division: string): Promise<EdogawaPerio
     rows.push({ roomName, statuses });
   }
 
-  return { division, year, dates, rows };
+  return rows;
 }
 
 // 表は前の期間のものが残ったまま差し替わるので、表の有無では読み込み完了を判定できない。
@@ -146,6 +155,83 @@ async function waitForLoaded(page: Page): Promise<void> {
     undefined,
     { timeout: 30_000 }
   );
+}
+
+async function searchFacility(page: Page, target: EdogawaTarget): Promise<void> {
+  await page.goto("https://www.shisetsuyoyaku.city.edogawa.tokyo.jp/user/Home");
+  await page.getByRole("button", { name: target.category, exact: true }).click();
+  await page.getByRole("heading", { name: "施設選択" }).waitFor();
+
+  const facilityLabel = page.locator("label").filter({
+    has: page.getByText(target.facilityName, { exact: true }),
+  });
+  while (!(await facilityLabel.isVisible())) {
+    const loadMore = page.locator('button:has-text("さらに読み込む")');
+    if ((await loadMore.count()) === 0) break;
+    await loadMore.click();
+    await page.waitForTimeout(500);
+  }
+
+  await facilityLabel.click();
+  await page.locator('button:has-text("次へ進む")').click();
+  await page.getByRole("heading", { name: "施設別空き状況" }).waitFor();
+  await page.locator("table thead th").first().waitFor();
+}
+
+async function searchInNewSession(page: Page, target: EdogawaTarget): Promise<void> {
+  // 同じセッションで入り直すと、応答待ちの要求が残っていることがある
+  await page.context().clearCookies();
+  await searchFacility(page, target);
+}
+
+async function showDivision(page: Page, division: string): Promise<void> {
+  const filterSection = page.locator("#otherCondition");
+  if (!(await filterSection.isVisible())) {
+    await page.locator('button:has-text("その他の条件で絞り込む")').click();
+    await filterSection.waitFor({ state: "visible" });
+  }
+  // Bootstrap custom-radio は input が隠れているため label を直接クリックする
+  await filterSection.getByText(division, { exact: true }).click();
+  await page.locator('button:has-text("表示")').click();
+  await waitForLoaded(page);
+  await page.locator("table thead th").first().waitFor();
+}
+
+async function showDivisionAfterTruncation(
+  page: Page,
+  target: EdogawaTarget,
+  division: string
+): Promise<void> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await searchInNewSession(page, target);
+      await showDivision(page, division);
+      return;
+    } catch (e) {
+      // 握りつぶして先へ進むと、この区分の無い予約状況で D1 の前回の値を置き換えてしまう
+      if (attempt >= MAX_SEARCHES_AFTER_TRUNCATION) throw e;
+      console.warn(`${division}の検索に失敗。検索し直す: ${String(e)}`);
+    }
+  }
+}
+
+async function goNextPeriod(page: Page): Promise<boolean> {
+  const nextButton = page.locator('button:has-text("次の期間")');
+  if ((await nextButton.count()) === 0) return false;
+  await nextButton.click();
+  await waitForLoaded(page);
+  await page.locator("table thead th").first().waitFor();
+  return true;
+}
+
+// 表示の開始日を直接指定できるかを確かめていないので、最初の期間から送り直す
+async function advanceTo(page: Page, date: string): Promise<void> {
+  let shown = isoDates(await readHeader(page))[0] ?? "";
+  while (shown < date && (await goNextPeriod(page))) {
+    const next = isoDates(await readHeader(page))[0] ?? "";
+    if (next <= shown) throw new Error(`次の期間を押しても ${shown} から進まない`);
+    shown = next;
+  }
 }
 
 export const scraper = defineScraper({
@@ -169,60 +255,41 @@ export const scraper = defineScraper({
   },
 
   async prepare(page, target) {
-    await page.goto("https://www.shisetsuyoyaku.city.edogawa.tokyo.jp/user/Home");
-    await page.getByRole("button", { name: target.category, exact: true }).click();
-    await page.getByRole("heading", { name: "施設選択" }).waitFor();
-
-    const facilityLabel = page.locator("label").filter({
-      has: page.getByText(target.facilityName, { exact: true }),
-    });
-    while (!(await facilityLabel.isVisible())) {
-      const loadMore = page.locator('button:has-text("さらに読み込む")');
-      if ((await loadMore.count()) === 0) break;
-      await loadMore.click();
-      await page.waitForTimeout(500);
-    }
-
-    await facilityLabel.click();
-    await page.locator('button:has-text("次へ進む")').click();
-    await page.getByRole("heading", { name: "施設別空き状況" }).waitFor();
-    await page.locator("table thead th").first().waitFor();
+    await searchFacility(page, target);
     return page;
   },
 
   async extract(page, target, pageCount) {
     const output: EdogawaPeriod[] = [];
+    let interrupted = false;
 
-    for (const label of TIME_PERIOD_LABELS) {
-      const filterSection = page.locator("#otherCondition");
-      if (!(await filterSection.isVisible())) {
-        await page.locator('button:has-text("その他の条件で絞り込む")').click();
-        await filterSection.waitFor({ state: "visible" });
-      }
-      // Bootstrap custom-radio は input が隠れているため label を直接クリックする
-      await filterSection.getByText(label, { exact: true }).click();
-      await page.locator('button:has-text("表示")').click();
-      await waitForLoaded(page);
-      await page.locator("table thead th").first().waitFor();
+    for (const division of TIME_PERIOD_LABELS) {
+      // 取り直しにも失敗したページは検索の途中で止まっていて、そのままでは次の区分を選べない
+      if (interrupted) await showDivisionAfterTruncation(page, target, division);
+      else await showDivision(page, division);
+      interrupted = false;
 
-      let coveredDays = 0;
-      const periods = await collectPaginated<EdogawaPeriod>({
+      const pages = resumeByDate<EdogawaHeader, EdogawaPeriod>({
+        readDays: () => readHeader(page),
+        datesOf: isoDates,
+        toItems: async (header) => [{ ...header, division, rows: await readRows(page) }],
+        goNext: () => goNextPeriod(page),
+        async reopen(date) {
+          await searchInNewSession(page, target);
+          await showDivision(page, division);
+          await advanceTo(page, format(date, "yyyy-MM-dd"));
+        },
+      });
+      const markInterrupted = (e: unknown): never => {
+        interrupted = true;
+        throw e;
+      };
+      const periods = await collectPaginated({
         maxPages: pageCount,
-        label: `${target.facilityName} ${label}`,
-        extractPage: async () => {
-          const period = await extractPeriod(page, label);
-          coveredDays += period.dates.length;
-          return [period];
-        },
-        isDone: () => coveredDays >= pageCount,
-        goNext: async () => {
-          const nextButton = page.locator('button:has-text("次の期間")');
-          if ((await nextButton.count()) === 0) return false;
-          await nextButton.click();
-          await waitForLoaded(page);
-          await page.locator("table thead th").first().waitFor();
-          return true;
-        },
+        label: `${target.facilityName} ${division}`,
+        extractPage: (i) => pages.extractPage(i).catch(markInterrupted),
+        goNext: (i) => pages.goNext(i).catch(markInterrupted),
+        isDone: (collected) => collected.reduce((n, p) => n + p.dates.length, 0) >= pageCount,
       });
       output.push(...periods);
     }
