@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { LABELS, reconcile, type ReconcileInput } from "./reconcile.ts";
+import { buildRunSummary, parseSkipRecord } from "./runSummary.ts";
 import type { DependabotPr, ItemState, MunicipalityStatus, RunSummary, WorkItem } from "./types.ts";
 import { renderBody } from "./workItem.ts";
 
@@ -118,6 +119,35 @@ test("メンテ窓のスキップが 1 回だけなら作らない", () => {
     })
   );
   assert.deepEqual(ops, []);
+});
+
+test("木曜だけの窓で全シャードがスキップされても失敗に数えず、前後の回が成功なら何も作らない", () => {
+  const name = "tokyo-katsushika-symphony-hills";
+  const skips = ["1/2", "2/2"].map((shard) =>
+    parseSkipRecord({
+      municipality: name,
+      facility: "かつしかシンフォニーヒルズ",
+      reason: "練習室１: within site maintenance window (thu 0:00-8:00 JST)",
+      phase: "scrape",
+      shard,
+      capturedAt: "2026-12-23T15:54:02.464Z",
+    })
+  );
+  const thursday = buildRunSummary(
+    { runId: 300, runUrl: "https://example.test/runs/300", createdAt: "2026-12-23T15:51:34Z" },
+    [
+      { name: `Scrape ${name} (1/2)`, conclusion: "success" },
+      { name: `Scrape ${name} (2/2)`, conclusion: "success" },
+    ],
+    [],
+    skips.filter((s) => s !== null)
+  );
+  assert.equal(thursday.municipalities[0]?.status, "maintenance");
+
+  const before = summary(299, { [name]: "ok" });
+  const after = summary(301, { [name]: "ok" });
+  assert.deepEqual(reconcile(input({ summaries: [thursday, before] })), []);
+  assert.deepEqual(reconcile(input({ summaries: [after, thursday, before] })), []);
 });
 
 test("メンテ窓のスキップでは修復項目を閉じも更新もしない", () => {

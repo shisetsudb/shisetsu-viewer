@@ -122,6 +122,40 @@ test("メンテ窓の中なら prepare せず、_failures ではなく _skips �
   await assert.rejects(() => fs.access(path.join(baseDir, "tokyo-test", "_failures")));
 });
 
+test("曜日つきの窓は、その曜日ならスキップして理由に曜日を残し、別の曜日なら最後まで取る", async () => {
+  const baseDir = await fs.mkdtemp(path.join(os.tmpdir(), "runscrape-"));
+  let persisted = 0;
+  const run = (facility: string, now: Date) =>
+    runScrapeTest({
+      municipality: "tokyo-test",
+      facility,
+      context: {},
+      sourceRef: "tokyo-test/index.ts",
+      page: fakePage({ count: 0 }),
+      baseDir,
+      maintenanceWindowJst: [0, 8, "thu"],
+      now,
+      prepare: async () => fakePage({ count: 0 }),
+      extract: async () => [1],
+      transform: async () => validOutput,
+      persist: async () => {
+        persisted++;
+      },
+    });
+
+  await assert.rejects(run("木曜", new Date("2026-12-23T15:51:00Z")), MaintenanceWindowError);
+  assert.equal(persisted, 0);
+  const json = JSON.parse(
+    await fs.readFile(path.join(baseDir, "tokyo-test", "_skips", "木曜.json"), "utf8")
+  );
+  assert.match(json.reason, /thu 0:00-8:00 JST/);
+  await assert.rejects(() => fs.access(path.join(baseDir, "tokyo-test", "_failures")));
+
+  await run("水曜", new Date("2026-12-22T15:57:00Z"));
+  assert.equal(persisted, 1);
+  await assert.rejects(() => fs.access(path.join(baseDir, "tokyo-test", "_skips", "水曜.json")));
+});
+
 test("サイトが休止ページを返して MaintenanceWindowError になったときも _skips に記録する", async () => {
   const baseDir = await fs.mkdtemp(path.join(os.tmpdir(), "runscrape-"));
   await assert.rejects(

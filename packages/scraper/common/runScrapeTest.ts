@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import type { MaintenanceWindowJst } from "@shisetsu-viewer/shared";
 
 import { captureFailure, clearFailure } from "./captureFailure.ts";
 import { MaintenanceWindowError } from "./errors.ts";
@@ -29,8 +30,7 @@ export interface RunScrapeTestOptions<E extends { length: number }> {
   baseDir?: string;
   expectedRooms?: readonly string[];
   maxPages?: number;
-  /** [開始時, 終了時)（JST の時） */
-  maintenanceWindowJst?: readonly [number, number];
+  maintenanceWindowJst?: MaintenanceWindowJst;
   now?: Date;
 }
 
@@ -52,9 +52,10 @@ export async function runScrapeTest<E extends { length: number }>(
       opts.maintenanceWindowJst &&
       isWithinMaintenanceWindow(opts.maintenanceWindowJst, opts.now ?? new Date())
     ) {
-      const [start, end] = opts.maintenanceWindowJst;
+      const [start, end, weekday] = opts.maintenanceWindowJst;
+      const day = weekday === undefined ? "" : `${weekday} `;
       throw new MaintenanceWindowError(
-        `${label}: within site maintenance window (${start}:00-${end}:00 JST)`
+        `${label}: within site maintenance window (${day}${start}:00-${end}:00 JST)`
       );
     }
     searchPage = await opts.prepare();
