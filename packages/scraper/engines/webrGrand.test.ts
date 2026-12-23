@@ -121,9 +121,9 @@ test("期待する部屋は target の rooms で、rooms が無い施設は部�
   assert.deepEqual(hooks.expectedRooms({ facilityName: "館" }), []);
 });
 
-test("表の応答が途中で止まっても、残りの部屋の行まで取る", async (t) => {
+test("表の応答が遅れて始まり途中で止まっても、どの期間も残りの部屋の行まで取る", async (t) => {
   // CI の unit テストの job には Playwright のブラウザが無いので、runner にある Chrome を使う。
-  const browser = await chromium.launch({ channel: "chrome" }).catch((e: unknown) => {
+  const browser = await chromium.launch({ channel: "chrome", slowMo: 100 }).catch((e: unknown) => {
     if (process.env.CI) throw e;
     return null;
   });
@@ -131,19 +131,27 @@ test("表の応答が途中で止まっても、残りの部屋の行まで取�
   t.after(() => browser.close());
 
   const server = http.createServer(async (req, res) => {
+    let body = "";
+    for await (const chunk of req) body += String(chunk);
+    const target = new URLSearchParams(body).get("target");
+    if (target) await sleep(300);
     res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-    if (req.method !== "POST") {
-      res.end(`<form method="post">
-        <input type="text" aria-label="表示開始日">
-        <label><input type="radio" name="division">午前</label>
-        <input type="submit" value="表示">
-      </form>`);
-      return;
-    }
-    res.write(`<table><tr><th>2026年10月</th><th>17</th></tr>
+    res.write(`<form method="post"><input type="hidden" name="target"></form>
+      <script>
+        function __doPostBack(target) {
+          document.forms[0].target.value = target;
+          document.forms[0].submit();
+        }
+      </script>
+      <input type="text" aria-label="表示開始日">
+      <label><input type="radio">午前</label>
+      <input type="button" value="表示" onclick="__doPostBack('hyouji','')">`);
+    if (!target) return res.end();
+    res.write(`<a href="javascript:__doPostBack('period','next')">次</a>
+      <table><tr><th>2026年10月</th><th>${target === "period" ? 18 : 17}</th></tr>
       <tr><td>音楽室</td><td>○</td></tr>`);
-    await sleep(1_000);
-    res.end("<tr><td>和室</td><td>○</td></tr></table>");
+    await sleep(700);
+    return res.end("<tr><td>和室</td><td>○</td></tr></table>");
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   t.after(() => server.close());
@@ -157,10 +165,13 @@ test("表の応答が途中で止まっても、残りの部屋の行まで取�
     divisionMap: { 午前: "RESERVATION_DIVISION_MORNING" },
     statusMap: {},
   });
-  const tables = await extract(page, { facilityName: "館" }, 1);
+  const tables = await extract(page, { facilityName: "館" }, 2);
   assert.deepEqual(
-    tables.map(({ rows }) => rows.map(([room]) => room)),
-    [["音楽室", "和室"]]
+    tables.map(({ header, rows }) => [header[1], ...rows.map(([room]) => room)]),
+    [
+      ["17", "音楽室", "和室"],
+      ["18", "音楽室", "和室"],
+    ]
   );
 });
 
