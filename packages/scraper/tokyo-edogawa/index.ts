@@ -80,6 +80,8 @@ const targets: EdogawaTarget[] = [
 
 const TIME_PERIOD_LABELS = ["午前", "午後", "夜間"];
 
+const MAX_SEARCHES_AFTER_TRUNCATION = 3;
+
 type EdogawaHeader = { year: string; dates: string[] };
 type EdogawaPeriod = EdogawaHeader & {
   division: string;
@@ -195,6 +197,24 @@ async function showDivision(page: Page, division: string): Promise<void> {
   await page.locator("table thead th").first().waitFor();
 }
 
+async function showDivisionAfterTruncation(
+  page: Page,
+  target: EdogawaTarget,
+  division: string
+): Promise<void> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await searchInNewSession(page, target);
+      await showDivision(page, division);
+      return;
+    } catch (e) {
+      // 握りつぶして先へ進むと、この区分の無い予約状況で D1 の前回の値を置き換えてしまう
+      if (attempt >= MAX_SEARCHES_AFTER_TRUNCATION) throw e;
+      console.warn(`${division}の検索に失敗。検索し直す: ${String(e)}`);
+    }
+  }
+}
+
 async function goNextPeriod(page: Page): Promise<boolean> {
   const nextButton = page.locator('button:has-text("次の期間")');
   if ((await nextButton.count()) === 0) return false;
@@ -245,9 +265,9 @@ export const scraper = defineScraper({
 
     for (const division of TIME_PERIOD_LABELS) {
       // 取り直しにも失敗したページは検索の途中で止まっていて、そのままでは次の区分を選べない
-      if (interrupted) await searchInNewSession(page, target);
+      if (interrupted) await showDivisionAfterTruncation(page, target, division);
+      else await showDivision(page, division);
       interrupted = false;
-      await showDivision(page, division);
 
       const pages = resumeByDate<EdogawaHeader, EdogawaPeriod>({
         readDays: () => readHeader(page),

@@ -54,7 +54,11 @@ function tableHtml(division: string, period: number): string {
     <tbody><tr><td>大ホール</td><td>750</td>${days.map(() => `<td>${status}</td>`).join("")}</tr></tbody>`;
 }
 
-async function openFakeSite(t: TestContext, hangs: (division: string, period: number) => boolean) {
+async function openFakeSite(
+  t: TestContext,
+  hangs: (division: string, period: number) => boolean,
+  searchFails: (search: number) => boolean = () => false
+) {
   // CI の unit テストの job には Playwright のブラウザが無いので、runner にある Chrome を使う。
   const browser = await chromium.launch({ channel: "chrome" }).catch((e: unknown) => {
     if (process.env.CI) throw e;
@@ -64,7 +68,8 @@ async function openFakeSite(t: TestContext, hangs: (division: string, period: nu
   t.after(() => browser.close());
 
   const page = await browser.newPage();
-  page.setDefaultTimeout(3_000);
+  page.setDefaultTimeout(2_000);
+  page.setDefaultNavigationTimeout(10_000);
   const waitForFunction = page.waitForFunction.bind(page);
   page.waitForFunction = ((fn: () => boolean, arg: unknown) =>
     waitForFunction(fn, arg, { timeout: 500 })) as typeof page.waitForFunction;
@@ -74,6 +79,7 @@ async function openFakeSite(t: TestContext, hangs: (division: string, period: nu
     const url = new URL(route.request().url());
     if (url.pathname === "/user/Home") {
       searches++;
+      if (searchFails(searches)) return route.fulfill({ contentType: "text/html", body: "error" });
       return route.fulfill({ contentType: "text/html", body: HTML });
     }
     if (url.pathname !== "/table") return route.abort();
@@ -88,8 +94,12 @@ async function openFakeSite(t: TestContext, hangs: (division: string, period: nu
   return { page, searches: () => searches };
 }
 
-async function scrape(t: TestContext, hangs: (division: string, period: number) => boolean) {
-  const site = await openFakeSite(t, hangs);
+async function scrape(
+  t: TestContext,
+  hangs: (division: string, period: number) => boolean,
+  searchFails: (search: number) => boolean = () => false
+) {
+  const site = await openFakeSite(t, hangs, searchFails);
   if (!site) return null;
   const page = await scraper.prepare(site.page, target);
   const extracted = await scraper.extract(page, target, PERIODS * DAYS_PER_PERIOD);
@@ -172,5 +182,33 @@ describe("江戸川区のページ送り", () => {
     assert.deepEqual(result.periods["午後"], ALL_PERIODS);
     assert.equal(result.searches, 1 + 3);
     assert.deepEqual(result.events, []);
+  });
+
+  test("打ち切ったあとの検索に 2 回失敗しても、次の区分を全期間取る", async (t) => {
+    const result = await scrape(
+      t,
+      (d, period) => d === "午後" && period === 2,
+      (search) => search === 5 || search === 6
+    );
+    if (!result) return t.skip("Chrome が無い");
+    assert.deepEqual(result.periods, {
+      午前: ALL_PERIODS,
+      午後: ALL_PERIODS.slice(0, 2),
+      夜間: ALL_PERIODS,
+    });
+    assert.equal(result.searches, 1 + 3 + 3);
+    assert.equal(result.events.length, 1);
+  });
+
+  test("打ち切ったあとの検索に 3 回失敗したら、区分の欠けた結果を返さずに失敗する", async (t) => {
+    const site = await openFakeSite(
+      t,
+      (d, period) => d === "午後" && period === 2,
+      (search) => search >= 5
+    );
+    if (!site) return t.skip("Chrome が無い");
+    const page = await scraper.prepare(site.page, target);
+    await assert.rejects(scraper.extract(page, target, PERIODS * DAYS_PER_PERIOD), /Timeout/);
+    assert.equal(site.searches(), 1 + 3 + 3);
   });
 });
