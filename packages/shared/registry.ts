@@ -1054,6 +1054,11 @@ export interface Eligibility extends SourcedRule {
   readonly relatedUrls?: readonly string[];
 }
 
+export type Weekday = "sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat";
+
+/** JST の時の半開区間 [start, end)。weekday は窓が始まる日の曜日で、無ければ毎日 */
+export type MaintenanceWindowJst = readonly [start: number, end: number, weekday?: Weekday];
+
 export interface ReservationSystemConfig extends ReservationLabels {
   /** scraper の target 名。scraped なら同名のディレクトリがある */
   readonly key: string;
@@ -1064,8 +1069,7 @@ export interface ReservationSystemConfig extends ReservationLabels {
   readonly scraperCiExcluded?: boolean;
   /** サイトが GitHub Actions からの接続を遮断している */
   readonly scraperViaJpProxy?: boolean;
-  /** [開始時, 終了時)（JST、半開区間） */
-  readonly maintenanceWindowJst?: readonly [number, number];
+  readonly maintenanceWindowJst?: MaintenanceWindowJst;
   readonly reservationCycle?: RoomKindRules<ReservationCycle>;
   readonly eligibility?: RoomKindRules<Eligibility>;
 }
@@ -1599,6 +1603,7 @@ export const RESERVATION_SYSTEMS = {
     url: "https://reserve.aserv.jp/k-mil/",
     scraped: true,
     scraperViaJpProxy: true,
+    maintenanceWindowJst: [0, 8, "thu"],
   },
   "tokyo-itabashi": {
     key: "tokyo-itabashi",
