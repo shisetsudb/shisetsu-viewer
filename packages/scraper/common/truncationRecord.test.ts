@@ -9,12 +9,9 @@ import { promisify } from "node:util";
 import { getScraperTargets } from "@shisetsu-viewer/shared";
 
 import { scraper as koutou } from "../tokyo-koutou/index.ts";
+import { recordSlug } from "./captureFailure.ts";
 import type { ScraperDefinition } from "./defineScraper.ts";
-import {
-  readTruncationRecords,
-  truncationSlug,
-  writeTruncationRecord,
-} from "./truncationRecord.ts";
+import { readTruncationRecords, writeTruncationRecord } from "./truncationRecord.ts";
 
 const tmp = () => fs.mkdtemp(path.join(os.tmpdir(), "truncationrecord-"));
 
@@ -132,17 +129,95 @@ test("江東区の同じ期間を打ち切りなしで取り直せば、集計�
 });
 
 for (const municipality of getScraperTargets()) {
-  test(`${municipality} の targets は打ち切りの記録のファイル名が重複しない`, async () => {
+  test(`${municipality} の targets は記録のファイル名が重複せず、255 バイトに収まる`, async () => {
     const { scraper } = (await import(`../${municipality}/index.ts`)) as {
       scraper: ScraperDefinition<unknown, unknown>;
     };
     const slugs = scraper.targets.map((t) =>
-      truncationSlug(scraper.facility(t), scraper.context?.(t) ?? {})
+      recordSlug(scraper.facility(t), scraper.context?.(t) ?? {})
     );
     assert.ok(slugs.length > 0);
     assert.deepEqual(
       slugs.filter((slug, i) => slugs.indexOf(slug) !== i),
       []
     );
+    assert.deepEqual(
+      slugs.filter((slug) => Buffer.byteLength(`${slug}.json`) > 255),
+      []
+    );
+  });
+}
+
+const longRoom = "地域センター音楽練習室".repeat(15);
+
+const writeLong = (baseDir: string, roomName: string, page: number) =>
+  writeTruncationRecord({
+    municipality: "tokyo-itabashi",
+    facility: "地域センター",
+    context: { roomName },
+    maxPages: 31,
+    truncations: [{ label: "地域センター", page, phase: "goNext", message: "Timeout" }],
+    baseDir,
+    env: { SCRAPER_PHASE: "scrape", SCRAPER_SHARD: "1/3" },
+  });
+
+test("497 バイトを超える名前の施設でも、末尾だけが違う記録を別々に書いて集計に載せる", async () => {
+  const dir = await tmp();
+  await writeLong(dir, `${longRoom}A`, 7);
+  await writeLong(dir, `${longRoom}B`, 8);
+  const files = await fs.readdir(path.join(dir, "tokyo-itabashi", "_truncations"));
+  assert.equal(files.length, 2);
+  for (const file of files) {
+    assert.ok(Buffer.byteLength(file) <= 255);
+    assert.match(file, /^地域センター-地域センター音楽練習室/);
+    assert.doesNotMatch(file, /\uFFFD|write-failed/);
+  }
+  const md = await report(dir);
+  assert.match(md, /7 \/ 31/);
+  assert.match(md, /8 \/ 31/);
+});
+
+const blockedPath = (dir: string) =>
+  path.join(dir, "tokyo-edogawa", "_truncations", "タワーホール船堀.json");
+
+test("記録を書けなければ警告を出し、目印の記録に打ち切りと理由を残して集計に載せる", async (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const dir = await tmp();
+  await fs.mkdir(blockedPath(dir), { recursive: true });
+  await write(dir, "scrape", "8/8", "タワーホール船堀", 30);
+  assert.match(
+    String(warn.mock.calls[0]?.arguments[0]),
+    /^\n::warning::.*タワーホール船堀.*EISDIR/
+  );
+  const md = await report(dir);
+  assert.match(md, /30 \/ 375/);
+  assert.match(md, /\| tokyo-edogawa \| タワーホール船堀 \| EISDIR/);
+});
+
+test("やり直しの打ち切りなしの記録を書けなくても、集計は空にならない", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  const dir = await tmp();
+  await fs.mkdir(blockedPath(dir), { recursive: true });
+  await write(dir, "retry", "8/8", "タワーホール船堀");
+  assert.match(await report(dir), /\| tokyo-edogawa \| タワーホール船堀 \| EISDIR/);
+});
+
+test("目印も書けなければ error を出し、テストは落とさない", async (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const dir = await tmp();
+  await fs.writeFile(path.join(dir, "tokyo-edogawa"), "");
+  await write(dir, "scrape", "8/8", "タワーホール船堀", 30);
+  assert.match(String(warn.mock.calls[1]?.arguments[0]), /^\n::error::.*タワーホール船堀/);
+});
+
+for (const [name, body] of [
+  ["空のファイル", ""],
+  ["書きかけの JSON", '{"municipality":'],
+  ["truncations の無い JSON", "null"],
+] as const) {
+  test(`${name}は読み飛ばさず、読めない記録として集計に載せる`, async () => {
+    const dir = await tmp();
+    await fs.writeFile(path.join(dir, "壊れた記録.json"), body);
+    assert.match(await report(dir), /\| 不明 \| 壊れた記録\.json \| 記録を読めません/);
   });
 }

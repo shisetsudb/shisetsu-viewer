@@ -148,3 +148,25 @@ test("clearFailure はレコードが無くても throw しない", async () => 
   });
   assert.ok(true);
 });
+
+const koutouFailure = (baseDir: string, dateRangeStart: string) => ({
+  municipality: "tokyo-koutou",
+  facility: "森下文化センター",
+  context: { dateRangeStart },
+  baseDir,
+});
+
+test("同じ施設の別の期間が成功しても、失敗レコードを消さない", async () => {
+  const baseDir = await fs.mkdtemp(path.join(os.tmpdir(), "capture-"));
+  await captureFailure({
+    ...koutouFailure(baseDir, "202612"),
+    failedStep: "extract",
+    error: new Error("locator.click: Timeout"),
+    sourceRef: "tokyo-koutou/index.ts",
+  });
+  const dir = path.join(baseDir, "tokyo-koutou", "_failures");
+  await clearFailure(koutouFailure(baseDir, "202701"));
+  assert.deepEqual(await fs.readdir(dir), ["森下文化センター-202612.json"]);
+  await clearFailure(koutouFailure(baseDir, "202612"));
+  assert.deepEqual(await fs.readdir(dir), []);
+});

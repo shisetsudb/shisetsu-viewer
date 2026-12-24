@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-import { recordSlug } from "./captureFailure.ts";
+import { recordHash, recordSlug } from "./captureFailure.ts";
 import type { PaginationTruncation } from "./paginate.ts";
 import { runAttempt } from "./runAttempt.ts";
 
@@ -16,6 +16,8 @@ export interface TruncationRecord {
   readonly phase: string | null;
   readonly shard: string | null;
   readonly capturedAt: string;
+  /** 記録を正しく書けなかった、または読めなかった理由 */
+  readonly recordError?: string;
 }
 
 interface TruncationTarget {
@@ -25,24 +27,15 @@ interface TruncationTarget {
   baseDir?: string;
 }
 
-// 江東区は同じ施設を期間ごとのテストに分ける。施設と部屋だけでは、別の期間の記録を上書きする
-export function truncationSlug(facility: string, context: Record<string, unknown>): string {
-  const start = context["dateRangeStart"];
-  const slug = recordSlug(facility, context);
-  return typeof start === "string" ? `${slug}-${start}` : slug;
+const errorMessage = (e: unknown): string => (e instanceof Error ? e.message : String(e));
+
+// Playwright の dot reporter は改行せずに点を出す。行頭でないとワークフローコマンドとして解釈されない
+function annotate(level: "warning" | "error", message: string): void {
+  console.warn(`\n::${level}::${message.replace(/\s+/g, " ")}`);
 }
 
-function recordPath(input: TruncationTarget): string {
-  const baseDir = input.baseDir ?? "test-results";
-  return path.join(
-    baseDir,
-    input.municipality,
-    "_truncations",
-    `${truncationSlug(input.facility, input.context)}.json`
-  );
-}
-
-// 成功したテストから呼ぶので、IO の失敗でテストを落とさない
+// 成功したテストから呼ぶので、IO の失敗でテストを落とさない。
+// 代わりに目印の記録を残す。何も残らないと、集計が「打ち切りなし」と区別できず Issue を閉じる
 export async function writeTruncationRecord(
   input: TruncationTarget & {
     maxPages?: number;
@@ -67,16 +60,47 @@ export async function writeTruncationRecord(
   const isEmpty = [record.truncations, record.missingRooms, record.unmatchedKeys].every(
     (list) => list.length === 0
   );
-  const p = recordPath(input);
+  const dir = path.join(input.baseDir ?? "test-results", input.municipality, "_truncations");
+  const p = path.join(dir, `${recordSlug(input.facility, input.context)}.json`);
   try {
     // やり直しでは空でも書く。記録が無いと、取り直して直ったのか、取り直せずに落ちたのかを集計が区別できない
     if (isEmpty && !record.phase?.startsWith("retry")) {
       await fs.rm(p, { force: true });
       return;
     }
-    await fs.mkdir(path.dirname(p), { recursive: true });
+    await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(p, JSON.stringify(record, null, 2));
-  } catch {}
+  } catch (e) {
+    const recordError = errorMessage(e);
+    const target = `${input.municipality} ${input.facility}`;
+    annotate("warning", `打ち切りの記録を書けませんでした: ${target}: ${recordError}`);
+    try {
+      await fs.mkdir(dir, { recursive: true });
+      await fs.writeFile(
+        path.join(dir, `write-failed-${recordHash(input.facility, input.context)}.json`),
+        JSON.stringify({ ...record, recordError }, null, 2)
+      );
+    } catch (e2) {
+      annotate("error", `打ち切りの記録の目印も書けませんでした: ${target}: ${errorMessage(e2)}`);
+    }
+  }
+}
+
+// 書きかけで壊れた記録を読み飛ばすと、打ち切りが無かったことになる
+function unreadableRecord(file: string, e: unknown): TruncationRecord {
+  return {
+    municipality: "不明",
+    facility: file,
+    context: {},
+    maxPages: null,
+    truncations: [],
+    missingRooms: [],
+    unmatchedKeys: [],
+    phase: null,
+    shard: null,
+    capturedAt: "",
+    recordError: `記録を読めません: ${errorMessage(e)}`,
+  };
 }
 
 // download-artifact は artifact が 1 つだと名前のディレクトリを作らずに展開するので、階層に意味を持たせない
@@ -92,8 +116,11 @@ export async function readTruncationRecords(dir: string): Promise<TruncationReco
   for (const file of files.sort()) {
     try {
       const record = JSON.parse(await fs.readFile(path.join(dir, file), "utf8"));
-      if (Array.isArray(record.truncations)) records.push(record);
-    } catch {}
+      if (!Array.isArray(record?.truncations)) throw new Error("truncations がありません");
+      records.push(record);
+    } catch (e) {
+      records.push(unreadableRecord(file, e));
+    }
   }
   return records;
 }

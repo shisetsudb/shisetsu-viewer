@@ -1,14 +1,15 @@
-import { type TruncationRecord, truncationSlug } from "./truncationRecord.ts";
+import { recordKey } from "./captureFailure.ts";
+import type { TruncationRecord } from "./truncationRecord.ts";
 
 const PHASES = ["scrape", "retry", "retry2"];
 
 const phaseOrder = (record: TruncationRecord): number => PHASES.indexOf(record.phase ?? "");
 
-const recordKey = (record: TruncationRecord): string =>
+const attemptKey = (record: TruncationRecord): string =>
   JSON.stringify([
     record.municipality,
     record.shard,
-    truncationSlug(record.facility, record.context),
+    ...recordKey(record.facility, record.context),
   ]);
 
 const MAX_ROWS = 200;
@@ -93,20 +94,49 @@ function unmatchedKeySection(records: readonly TruncationRecord[]): string[] {
   return lines;
 }
 
+function recordErrorSection(records: readonly TruncationRecord[]): string[] {
+  const rows = records
+    .flatMap((record) =>
+      record.recordError === undefined ? [] : [{ record, error: record.recordError }]
+    )
+    .sort(
+      (a, b) =>
+        a.record.municipality.localeCompare(b.record.municipality) ||
+        a.record.facility.localeCompare(b.record.facility)
+    );
+  if (rows.length === 0) return [];
+
+  const lines = [
+    "打ち切りの記録を正しく書けなかったか、読めなかった施設です。打ち切りの有無を確かめられていない可能性があります。",
+    "",
+    "| 自治体 | 施設 | エラー |",
+    "|---|---|---|",
+    ...rows
+      .slice(0, MAX_ROWS)
+      .map(
+        ({ record, error }) =>
+          `| ${esc(record.municipality)} | ${esc(record.facility)} | ${esc(error).slice(0, 120)} |`
+      ),
+  ];
+  if (rows.length > MAX_ROWS) lines.push("", `_他 ${rows.length - MAX_ROWS} 件は省略_`);
+  return lines;
+}
+
 export function buildTruncationReport(collected: readonly TruncationRecord[]): string | null {
   // シャード単位では捨てない。やり直しが途中で落ちると、取り直せなかった施設の記録まで消える
   const latest = new Map<string, number>();
   for (const record of collected) {
-    const key = recordKey(record);
+    const key = attemptKey(record);
     latest.set(key, Math.max(latest.get(key) ?? -1, phaseOrder(record)));
   }
   const records = collected.filter(
-    (record) => phaseOrder(record) === -1 || phaseOrder(record) === latest.get(recordKey(record))
+    (record) => phaseOrder(record) === -1 || phaseOrder(record) === latest.get(attemptKey(record))
   );
   const sections = [
     truncationSection(records),
     missingRoomSection(records),
     unmatchedKeySection(records),
+    recordErrorSection(records),
   ].filter((lines) => lines.length > 0);
   if (sections.length === 0) return null;
   return sections.map((lines) => lines.join("\n")).join("\n\n");
