@@ -16,11 +16,11 @@
   "devDependencies": {
     "@tsconfig/strictest": "2.0.9",
     "@types/node": "24.19.5",
-    "knip": "6.55.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
+    "knip": "6.57.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
     "tsrs": "0.22.0-ts7.1.0-beta",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "wrangler": "4.176.0"
   },
   "engines": {
