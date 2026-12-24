@@ -21,7 +21,7 @@
     "oxlint": "1.97.0",
     "tsrs": "0.22.0-ts7.1.0-beta",
     "typescript": "7.0.2",
-    "wrangler": "4.173.1"
+    "wrangler": "4.176.0"
   },
   "engines": {
     "node": ">=24",
