@@ -301,8 +301,10 @@ jobs:
         with:
           pattern: failures-retry*
           path: failures
-      # artifact 名のシャードで retry 済みかを判定するので、merge せず artifact ごとのディレクトリに置く
+      # 同じ施設の記録がフェーズをまたいで同じファイル名になるので merge しない
       - name: Download truncation artifacts
+        id: download-truncations
+        if: ${{ !cancelled() }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: truncations-*
@@ -337,17 +339,15 @@ jobs:
         run: node packages/factory/src/cli/watchdog.ts --workflow factory.yml --key watchdog:factory
       - name: Build truncation report
         if: ${{ !cancelled() }}
-        env:
-          RETRIED_SHARDS: ${{ needs.prepare_retry.outputs.failedShards || '[]' }}
-          RETRIED_TWICE_SHARDS: ${{ needs.prepare_second_retry.outputs.failedShards || '[]' }}
         run: |
-          node packages/scraper/scripts/truncationReport.ts truncations "${RETRIED_SHARDS}" "${RETRIED_TWICE_SHARDS}" truncation-report.md
+          node packages/scraper/scripts/truncationReport.ts truncations truncation-report.md
           if [ -s truncation-report.md ]; then
             { echo "## ページ送りの打ち切り"; echo; cat truncation-report.md; echo; } >> "${GITHUB_STEP_SUMMARY}"
           fi
-      # dispatch は一部の自治体しか走らないので、打ち切りが無くても Issue を閉じてはいけない
+      # dispatch は一部の自治体しか走らない。scrape のスキップとダウンロードの失敗は打ち切り 0 件と区別できない。
+      # どれも Issue を閉じてはいけない
       - name: Upsert truncation tracker issue
-        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        if: ${{ !cancelled() && github.event_name == 'schedule' && needs.scrape.result != 'skipped' && steps.download-truncations.outcome == 'success' }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}

@@ -1,68 +1,47 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import {
-  buildTruncationReport,
-  type CollectedTruncation,
-  parseArtifactName,
-  type ScrapePhase,
-  type ShardRef,
-} from "./truncationReport.ts";
+import type { TruncationRecord } from "./truncationRecord.ts";
+import { buildTruncationReport } from "./truncationReport.ts";
 
 function collected(
-  phase: ScrapePhase,
+  phase: string | null,
   municipality: string,
   shardIndex: string,
   label: string
-): CollectedTruncation {
+): TruncationRecord {
   return {
-    phase,
     municipality,
-    shardIndex,
-    shardTotal: "3",
-    record: {
-      municipality,
-      facility: label,
-      context: {},
-      maxPages: 31,
-      truncations: [
-        { label, page: 12, phase: "goNext", message: "Timeout 15000ms exceeded.\nCall log:" },
-      ],
-      missingRooms: [],
-      unmatchedKeys: [],
-      capturedAt: "2026-10-23T00:00:00.000Z",
-    },
+    facility: label,
+    context: {},
+    maxPages: 31,
+    truncations: [
+      { label, page: 12, phase: "goNext", message: "Timeout 15000ms exceeded.\nCall log:" },
+    ],
+    missingRooms: [],
+    unmatchedKeys: [],
+    phase,
+    shard: phase === null ? null : `${shardIndex}/3`,
+    capturedAt: "2026-10-23T00:00:00.000Z",
   };
 }
 
-const koutouShard = (shardIndex: string): ShardRef => ({
-  municipality: "tokyo-koutou",
-  shardIndex,
-  shardTotal: "3",
-});
+const koutouAt = (phase: string, page: number): TruncationRecord => {
+  const record = collected(phase, "tokyo-koutou", "1", "大原");
+  return { ...record, truncations: record.truncations.map((t) => ({ ...t, page })) };
+};
 
-test("artifact 名からフェーズとシャードを読む", () => {
-  assert.deepEqual(parseArtifactName("truncations-retry-tokyo-kita-genkiplaza-2-5"), {
-    phase: "retry",
-    municipality: "tokyo-kita-genkiplaza",
-    shardIndex: "2",
-    shardTotal: "5",
-  });
-  assert.deepEqual(parseArtifactName("truncations-retry2-tokyo-koutou-5-11"), {
-    phase: "retry2",
-    municipality: "tokyo-koutou",
-    shardIndex: "5",
-    shardTotal: "11",
-  });
-  assert.equal(parseArtifactName("failures-retry-tokyo-kita-2-5"), null);
-});
+const clean = (record: TruncationRecord): TruncationRecord => ({ ...record, truncations: [] });
+
+const labels = (report: string | null, pattern: RegExp): string[] =>
+  [...(report ?? "").matchAll(pattern)].map((m) => m[0]).sort();
 
 test("打ち切りが無ければ null を返す", () => {
-  assert.equal(buildTruncationReport([], []), null);
+  assert.equal(buildTruncationReport([]), null);
 });
 
 test("位置を maxPages 付きで、エラーを 1 行目だけ表に出す", () => {
-  const report = buildTruncationReport([collected("scrape", "tokyo-bunkyo", "1", "大原")], []);
+  const report = buildTruncationReport([collected("scrape", "tokyo-bunkyo", "1", "大原")]);
   assert.match(
     report ?? "",
     /\| tokyo-bunkyo \| 大原 \|  \| 12 \/ 31 \| goNext \| Timeout 15000ms exceeded\. \|/
@@ -70,52 +49,56 @@ test("位置を maxPages 付きで、エラーを 1 行目だけ表に出す", (
   assert.doesNotMatch(report ?? "", /Call log/);
 });
 
-test("retry したシャードは scrape フェーズの記録を捨てて retry の記録だけを使う", () => {
-  const report = buildTruncationReport(
-    [
-      collected("scrape", "tokyo-bunkyo", "1", "大原"),
-      collected("scrape", "tokyo-bunkyo", "2", "勤労福祉会館"),
-      collected("retry", "tokyo-bunkyo", "1", "駒込"),
-    ],
-    [{ municipality: "tokyo-bunkyo", shardIndex: "1", shardTotal: "3" }]
-  );
-  assert.doesNotMatch(report ?? "", /大原/);
-  assert.match(report ?? "", /勤労福祉会館/);
-  assert.match(report ?? "", /駒込/);
+test("やり直しで取り直した施設は、最後のフェーズの記録だけを使う", () => {
+  const report = buildTruncationReport([
+    koutouAt("scrape", 1),
+    koutouAt("retry2", 3),
+    koutouAt("retry", 2),
+  ]);
+  assert.deepEqual(labels(report, /\d+ \/ 31/g), ["3 / 31"]);
 });
 
-test("2 回やり直したシャードは 2 回目の記録だけを使い、1 回のシャードは 1 回目の記録を使う", () => {
-  const report = buildTruncationReport(
-    [
-      collected("scrape", "tokyo-koutou", "1", "初回A"),
-      collected("retry", "tokyo-koutou", "1", "一回目A"),
-      collected("retry2", "tokyo-koutou", "1", "二回目A"),
-      collected("scrape", "tokyo-koutou", "2", "初回B"),
-      collected("retry", "tokyo-koutou", "2", "一回目B"),
-      collected("scrape", "tokyo-koutou", "3", "初回C"),
-    ],
-    [koutouShard("1"), koutouShard("2")],
-    [koutouShard("1")]
-  );
-  const labels = [...(report ?? "").matchAll(/(?:初回|一回目|二回目)[ABC]/g)].map((m) => m[0]);
-  assert.deepEqual(labels.sort(), ["一回目B", "二回目A", "初回C"].sort());
+test("やり直しで打ち切りが無くなった施設は載せない", () => {
+  const record = collected("scrape", "tokyo-koutou", "1", "大原");
+  assert.equal(buildTruncationReport([record, clean({ ...record, phase: "retry" })]), null);
+});
+
+test("やり直しで取り直せなかった施設は、前のフェーズの記録を残す", () => {
+  const report = buildTruncationReport([
+    collected("scrape", "tokyo-koutou", "1", "施設A"),
+    collected("scrape", "tokyo-koutou", "1", "施設B"),
+    clean(collected("retry", "tokyo-koutou", "1", "施設B")),
+  ]);
+  assert.deepEqual(labels(report, /施設[AB]/g), ["施設A"]);
+});
+
+test("別のシャードと別の部屋の記録は、やり直しで取り直した扱いにしない", () => {
+  const record = collected("scrape", "tokyo-koutou", "1", "大原");
+  const report = buildTruncationReport([
+    record,
+    clean(collected("retry", "tokyo-koutou", "2", "大原")),
+    clean({ ...record, phase: "retry", context: { roomName: "ホール" } }),
+  ]);
+  assert.match(report ?? "", /大原/);
+});
+
+test("フェーズの分からない記録は捨てない", () => {
+  const report = buildTruncationReport([
+    collected(null, "tokyo-koutou", "1", "不明"),
+    clean({ ...collected("retry", "tokyo-koutou", "1", "不明"), shard: null }),
+  ]);
+  assert.match(report ?? "", /不明/);
 });
 
 test("表のセルを壊さないようバックスラッシュとパイプをエスケープする", () => {
   const entry = collected("scrape", "tokyo-bunkyo", "1", "大原");
-  const report = buildTruncationReport(
-    [{ ...entry, record: { ...entry.record, context: { roomName: "A\\|B" } } }],
-    []
-  );
+  const report = buildTruncationReport([{ ...entry, context: { roomName: "A\\|B" } }]);
   assert.match(report ?? "", /\| A\\\\\\\|B \|/);
 });
 
 test("出力に無い部屋を打ち切りとは別の表に部屋ごとに出す", () => {
   const entry = collected("scrape", "tokyo-meguro", "1", "東山社会教育館");
-  const report = buildTruncationReport(
-    [{ ...entry, record: { ...entry.record, missingRooms: ["音楽室", "和室"] } }],
-    []
-  );
+  const report = buildTruncationReport([{ ...entry, missingRooms: ["音楽室", "和室"] }]);
   assert.match(report ?? "", /\| 自治体 \| 施設 \| 部屋 \|\n/);
   assert.match(report ?? "", /\| tokyo-meguro \| 東山社会教育館 \| 音楽室 \|/);
   assert.match(report ?? "", /\| tokyo-meguro \| 東山社会教育館 \| 和室 \|/);
@@ -123,25 +106,16 @@ test("出力に無い部屋を打ち切りとは別の表に部屋ごとに出�
 
 test("打ち切りが無く出力に無い部屋だけでもレポートを返す", () => {
   const entry = collected("scrape", "tokyo-meguro", "1", "東山社会教育館");
-  const report = buildTruncationReport(
-    [{ ...entry, record: { ...entry.record, truncations: [], missingRooms: ["音楽室"] } }],
-    []
-  );
+  const report = buildTruncationReport([{ ...entry, truncations: [], missingRooms: ["音楽室"] }]);
   assert.match(report ?? "", /\| tokyo-meguro \| 東山社会教育館 \| 音楽室 \|/);
   assert.doesNotMatch(report ?? "", /\| 位置 \|/);
 });
 
 test("施設マスタに無い施設キーを別の表に出す", () => {
   const entry = collected("scrape", "tokyo-kita", "1", "施設マスタとの照合");
-  const report = buildTruncationReport(
-    [
-      {
-        ...entry,
-        record: { ...entry.record, truncations: [], unmatchedKeys: ["会館A-新しい部屋"] },
-      },
-    ],
-    []
-  );
+  const report = buildTruncationReport([
+    { ...entry, truncations: [], unmatchedKeys: ["会館A-新しい部屋"] },
+  ]);
   assert.match(report ?? "", /\| 自治体 \| 施設キー \|\n/);
   assert.match(report ?? "", /\| tokyo-kita \| 会館A-新しい部屋 \|/);
   assert.doesNotMatch(report ?? "", /\| 位置 \|/);
