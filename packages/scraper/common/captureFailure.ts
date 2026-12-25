@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -10,7 +11,7 @@ import { runAttempt } from "./runAttempt.ts";
 export interface CaptureFailureInput {
   municipality: string;
   facility: string;
-  /** 文字列の `roomName` キーはファイル名の slug 生成に使われる */
+  /** 文字列の `roomName` と `dateRangeStart` はファイル名の slug 生成に使われる */
   context: Record<string, unknown>;
   failedStep: FailedStep;
   error: unknown;
@@ -27,9 +28,30 @@ function slugify(value: string): string {
   return value.replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_+|_+$/g, "");
 }
 
+// 江東区は同じ施設を期間ごとのテストに分ける。施設と部屋だけでは、別の期間の記録を上書きしたり消したりする
+export function recordKey(facility: string, context: Record<string, unknown>): string[] {
+  const text = (name: string) => (typeof context[name] === "string" ? context[name] : "");
+  return [facility, text("roomName"), text("dateRangeStart")];
+}
+
+// Linux のファイル名の上限は 255 バイト（文字数ではない）。拡張子の分の余裕を残す
+const MAX_SLUG_BYTES = 200;
+
+export function recordHash(facility: string, context: Record<string, unknown>): string {
+  const key = JSON.stringify(recordKey(facility, context));
+  return createHash("sha256").update(key).digest("hex").slice(0, 16);
+}
+
 export function recordSlug(facility: string, context: Record<string, unknown>): string {
-  const roomName = typeof context["roomName"] === "string" ? context["roomName"] : "";
-  return [slugify(facility), slugify(roomName)].filter(Boolean).join("-") || "failure";
+  const slug = recordKey(facility, context).map(slugify).filter(Boolean).join("-") || "failure";
+  const bytes = Buffer.from(slug);
+  if (bytes.length <= MAX_SLUG_BYTES) return slug;
+  const suffix = `-${recordHash(facility, context)}`;
+  // stream: true は、途中で切れた末尾の文字を U+FFFD にせず捨てる
+  const head = new TextDecoder().decode(bytes.subarray(0, MAX_SLUG_BYTES - suffix.length), {
+    stream: true,
+  });
+  return `${head}${suffix}`;
 }
 
 function safeErrorMessage(error: unknown): string {
