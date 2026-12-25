@@ -25,16 +25,23 @@ export function resumeByDate<Days, Item>(
 
   async function recover(expected: string | undefined, cause: unknown): Promise<void> {
     if (expected === undefined || recoveries >= MAX_RECOVERIES) throw cause;
-    recoveries++;
-    console.warn(`ページ送りに失敗。検索し直して ${expected} から表示する: ${String(cause)}`);
     let actual: string | undefined;
-    try {
-      await opts.reopen(parseISO(expected));
-      actual = opts.datesOf(await opts.readDays())[0];
-    } catch (retryError) {
-      throw new Error(`検索し直しても失敗: ${String(retryError)}\n${String(cause)}`, {
-        cause: retryError,
-      });
+    let reason = cause;
+    for (;;) {
+      recoveries++;
+      console.warn(`ページ送りに失敗。検索し直して ${expected} から表示する: ${String(reason)}`);
+      try {
+        await opts.reopen(parseISO(expected));
+        actual = opts.datesOf(await opts.readDays())[0];
+        break;
+      } catch (retryError) {
+        if (recoveries >= MAX_RECOVERIES) {
+          throw new Error(`検索し直しても失敗: ${String(retryError)}\n${String(cause)}`, {
+            cause: retryError,
+          });
+        }
+        reason = retryError;
+      }
     }
     if (actual !== expected) {
       throw new Error(`${expected} から表示するはずが ${actual} から表示された\n${String(cause)}`, {

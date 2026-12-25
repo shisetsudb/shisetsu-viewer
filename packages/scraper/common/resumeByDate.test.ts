@@ -92,11 +92,36 @@ describe("resumeByDate", () => {
     assert.equal(event?.message, "toItems failed");
   });
 
-  test("検索し直しにも失敗したら、両方の原因を添えて打ち切りを記録する", async () => {
+  test("検索し直しに失敗しても、上限の 3 回目で成功すれば重複も欠落もなく続きを取る", async () => {
+    const goNextFails = failTimes(1, "goNext", "2027-01-03");
+    const reopenFails = failTimes(2, "reopen", "2027-01-03");
+    const site = fakeSite({
+      fails: (step, shown) => goNextFails(step, shown) || reopenFails(step, shown),
+    });
+    assert.deepEqual(await site.collect(4), ALL);
+    assert.deepEqual(site.reopened, ["2027-01-17", "2027-01-17", "2027-01-17"]);
+    assert.deepEqual(drainPaginationEvents(), []);
+  });
+
+  test("検索し直しの失敗と成功後の再失敗は、合わせて 3 回までしか検索し直さない", async () => {
+    const reopenFails = failTimes(1, "reopen", "2026-12-20");
+    const site = fakeSite({
+      fails: (step, shown) =>
+        reopenFails(step, shown) ||
+        (step === "goNext" && shown === "2026-12-20") ||
+        (step === "toItems" && shown === "2027-01-03"),
+    });
+    assert.deepEqual(await site.collect(4), ALL.slice(0, DAYS_PER_PAGE));
+    assert.equal(site.reopened.length, 3);
+    assert.equal(drainPaginationEvents()[0]?.message, "toItems failed");
+  });
+
+  test("検索し直しにも 3 回失敗したら、両方の原因を添えて打ち切りを記録する", async () => {
     const site = fakeSite({
       fails: (step, shown) => shown === "2027-01-03" && (step === "goNext" || step === "reopen"),
     });
     assert.deepEqual(await site.collect(4), ALL.slice(0, DAYS_PER_PAGE * 2));
+    assert.equal(site.reopened.length, 3);
     const [event] = drainPaginationEvents();
     assert.equal(event?.phase, "goNext");
     assert.match(event?.message ?? "", /reopen failed[\s\S]*goNext failed/);
@@ -108,6 +133,7 @@ describe("resumeByDate", () => {
       today: "2026-12-21",
     });
     assert.deepEqual(await site.collect(4), []);
+    assert.equal(site.reopened.length, 1);
     assert.match(drainPaginationEvents()[0]?.message ?? "", /2026-12-20 から.*2026-12-21 から/);
   });
 

@@ -268,7 +268,7 @@ export const scraper = defineScraper({
 - `RESERVATION_SYSTEMS` に `<prefecture>-<slug>-<name>` のエントリを親の `municipality` で足し、ディレクトリも同じ名前にする。`scraper.yml` の choice にも足す（`database.yml` は親だけ）
 - 建物と部屋は親の `data/buildings/<prefecture>-<slug>.json` と `data/institutions/<prefecture>-<slug>.json` に追記し、建物の `reservation_system` を追加の予約システムにする。viewer・README の変更は要らない
 - 状態と区分のラベルは親と共有なので、親の STATUS / DIVISION の番号に合わせる。1 時間刻みのような時刻の区分は、両方の時間帯を覆う起点で番号を振ると自治体内でラベルが揃う。午前・午後・夜間の実時刻が親と違うときは施設 JSON の `division_labels` で出す
-- `maintenanceWindowJst` は毎日の窓なので、月 1 回のメンテナンスには使えない
+- `maintenanceWindowJst` は毎日（`[2, 5]`）か毎週（`[0, 8, "thu"]`）の窓なので、月 1 回のメンテナンスには使えない
 
 追加後、shared パッケージの型チェックも実行:
 

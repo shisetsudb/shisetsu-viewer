@@ -169,6 +169,9 @@ runs:
         # OIDC トークンはジョブの permissions: id-token: write により
         # ACTIONS_ID_TOKEN_REQUEST_* が自動注入される
         API_ENDPOINT: ${{ env.API_ENDPOINT }}
+        # 施設マスタと照合できない施設キーの記録に書く
+        SCRAPER_PHASE: ${{ inputs.phase }}
+        SCRAPER_SHARD: ${{ inputs.shardIndex }}/${{ inputs.shardTotal }}
       run: |
         node tools/updateReservations.ts ${{ inputs.municipality }}
     - name: Report maintenance skips

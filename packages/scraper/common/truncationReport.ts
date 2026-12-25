@@ -1,35 +1,16 @@
+import { recordKey } from "./captureFailure.ts";
 import type { TruncationRecord } from "./truncationRecord.ts";
 
-export interface ShardRef {
-  readonly municipality: string;
-  readonly shardIndex: string;
-  readonly shardTotal: string;
-}
+const PHASES = ["scrape", "retry", "retry2"];
 
-export type ScrapePhase = "scrape" | "retry" | "retry2";
+const phaseOrder = (record: TruncationRecord): number => PHASES.indexOf(record.phase ?? "");
 
-export interface CollectedTruncation extends ShardRef {
-  readonly phase: ScrapePhase;
-  readonly record: TruncationRecord;
-}
-
-const ARTIFACT_RE = /^truncations-(scrape|retry2?)-(.+)-(\d+)-(\d+)$/;
-
-export function parseArtifactName(name: string): (ShardRef & { phase: ScrapePhase }) | null {
-  const m = ARTIFACT_RE.exec(name);
-  if (!m) return null;
-  return {
-    phase: m[1] as ScrapePhase,
-    municipality: m[2] ?? "",
-    shardIndex: m[3] ?? "",
-    shardTotal: m[4] ?? "",
-  };
-}
-
-const sameShard = (a: ShardRef, b: ShardRef): boolean =>
-  a.municipality === b.municipality &&
-  a.shardIndex === b.shardIndex &&
-  a.shardTotal === b.shardTotal;
+const attemptKey = (record: TruncationRecord): string =>
+  JSON.stringify([
+    record.municipality,
+    record.shard,
+    ...recordKey(record.facility, record.context),
+  ]);
 
 const MAX_ROWS = 200;
 
@@ -113,24 +94,49 @@ function unmatchedKeySection(records: readonly TruncationRecord[]): string[] {
   return lines;
 }
 
-export function buildTruncationReport(
-  collected: readonly CollectedTruncation[],
-  retriedShards: readonly ShardRef[],
-  retriedTwiceShards: readonly ShardRef[] = []
-): string | null {
-  // やり直したシャードは全施設を取り直しているので、前のフェーズの記録は古い
-  const supersededBy: Record<ScrapePhase, readonly ShardRef[]> = {
-    scrape: [...retriedShards, ...retriedTwiceShards],
-    retry: retriedTwiceShards,
-    retry2: [],
-  };
-  const records = collected
-    .filter((c) => !supersededBy[c.phase].some((r) => sameShard(r, c)))
-    .map((c) => c.record);
+function recordErrorSection(records: readonly TruncationRecord[]): string[] {
+  const rows = records
+    .flatMap((record) =>
+      record.recordError === undefined ? [] : [{ record, error: record.recordError }]
+    )
+    .sort(
+      (a, b) =>
+        a.record.municipality.localeCompare(b.record.municipality) ||
+        a.record.facility.localeCompare(b.record.facility)
+    );
+  if (rows.length === 0) return [];
+
+  const lines = [
+    "打ち切りの記録を正しく書けなかったか、読めなかった施設です。打ち切りの有無を確かめられていない可能性があります。",
+    "",
+    "| 自治体 | 施設 | エラー |",
+    "|---|---|---|",
+    ...rows
+      .slice(0, MAX_ROWS)
+      .map(
+        ({ record, error }) =>
+          `| ${esc(record.municipality)} | ${esc(record.facility)} | ${esc(error).slice(0, 120)} |`
+      ),
+  ];
+  if (rows.length > MAX_ROWS) lines.push("", `_他 ${rows.length - MAX_ROWS} 件は省略_`);
+  return lines;
+}
+
+export function buildTruncationReport(collected: readonly TruncationRecord[]): string | null {
+  // シャード単位では捨てない。やり直しが途中で落ちると、取り直せなかった施設の記録まで消える
+  const latest = new Map<string, number>();
+  for (const record of collected) {
+    const key = attemptKey(record);
+    latest.set(key, Math.max(latest.get(key) ?? -1, phaseOrder(record)));
+  }
+  const records = collected.filter(
+    (record) => phaseOrder(record) === -1 || phaseOrder(record) === latest.get(attemptKey(record))
+  );
   const sections = [
     truncationSection(records),
     missingRoomSection(records),
     unmatchedKeySection(records),
+    recordErrorSection(records),
   ].filter((lines) => lines.length > 0);
   if (sections.length === 0) return null;
   return sections.map((lines) => lines.join("\n")).join("\n\n");

@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
+import http from "node:http";
+import type { AddressInfo } from "node:net";
 import { test } from "node:test";
+import { setTimeout as sleep } from "node:timers/promises";
+
+import { chromium } from "@playwright/test";
 
 import type { RawSlot } from "../common/reservation.ts";
 import {
@@ -114,6 +119,60 @@ test("期待する部屋は target の rooms で、rooms が無い施設は部�
     "練習室",
   ]);
   assert.deepEqual(hooks.expectedRooms({ facilityName: "館" }), []);
+});
+
+test("表の応答が遅れて始まり途中で止まっても、どの期間も残りの部屋の行まで取る", async (t) => {
+  // CI の unit テストの job には Playwright のブラウザが無いので、runner にある Chrome を使う。
+  const browser = await chromium.launch({ channel: "chrome", slowMo: 100 }).catch((e: unknown) => {
+    if (process.env.CI) throw e;
+    return null;
+  });
+  if (!browser) return t.skip("Chrome が無い");
+  t.after(() => browser.close());
+
+  const server = http.createServer(async (req, res) => {
+    let body = "";
+    for await (const chunk of req) body += String(chunk);
+    const target = new URLSearchParams(body).get("target");
+    if (target) await sleep(300);
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.write(`<form method="post"><input type="hidden" name="target"></form>
+      <script>
+        function __doPostBack(target) {
+          document.forms[0].target.value = target;
+          document.forms[0].submit();
+        }
+      </script>
+      <input type="text" aria-label="表示開始日">
+      <label><input type="radio">午前</label>
+      <input type="button" value="表示" onclick="__doPostBack('hyouji','')">`);
+    if (!target) return res.end();
+    res.write(`<a href="javascript:__doPostBack('period','next')">次</a>
+      <table><tr><th>2026年10月</th><th>${target === "period" ? 18 : 17}</th></tr>
+      <tr><td>音楽室</td><td>○</td></tr>`);
+    await sleep(700);
+    return res.end("<tr><td>和室</td><td>○</td></tr></table>");
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+
+  const page = await browser.newPage();
+  page.setDefaultTimeout(10_000);
+  await page.goto(`http://127.0.0.1:${(server.address() as AddressInfo).port}/`);
+  const { extract } = webrGrandHooks({
+    baseUrl: "https://example.test/",
+    categoryMap: {},
+    divisionMap: { 午前: "RESERVATION_DIVISION_MORNING" },
+    statusMap: {},
+  });
+  const tables = await extract(page, { facilityName: "館" }, 2);
+  assert.deepEqual(
+    tables.map(({ header, rows }) => [header[1], ...rows.map(([room]) => room)]),
+    [
+      ["17", "音楽室", "和室"],
+      ["18", "音楽室", "和室"],
+    ]
+  );
 });
 
 test("定員列が無い見出しでも、日付セルの位置を見出しから取る", () => {

@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import type { MaintenanceWindowJst } from "@shisetsu-viewer/shared";
 
 import { captureFailure, clearFailure } from "./captureFailure.ts";
 import { MaintenanceWindowError } from "./errors.ts";
@@ -10,7 +11,7 @@ import {
   type PaginationTruncation,
 } from "./paginate.ts";
 import { writeSkipRecord } from "./skipRecord.ts";
-import { clearTruncationRecord, writeTruncationRecord } from "./truncationRecord.ts";
+import { writeTruncationRecord } from "./truncationRecord.ts";
 import type { TransformOutput } from "./types.ts";
 import { findMissingRooms, validateTransformOutput } from "./validation.ts";
 
@@ -29,8 +30,7 @@ export interface RunScrapeTestOptions<E extends { length: number }> {
   baseDir?: string;
   expectedRooms?: readonly string[];
   maxPages?: number;
-  /** [開始時, 終了時)（JST の時） */
-  maintenanceWindowJst?: readonly [number, number];
+  maintenanceWindowJst?: MaintenanceWindowJst;
   now?: Date;
 }
 
@@ -52,9 +52,10 @@ export async function runScrapeTest<E extends { length: number }>(
       opts.maintenanceWindowJst &&
       isWithinMaintenanceWindow(opts.maintenanceWindowJst, opts.now ?? new Date())
     ) {
-      const [start, end] = opts.maintenanceWindowJst;
+      const [start, end, weekday] = opts.maintenanceWindowJst;
+      const day = weekday === undefined ? "" : `${weekday} `;
       throw new MaintenanceWindowError(
-        `${label}: within site maintenance window (${start}:00-${end}:00 JST)`
+        `${label}: within site maintenance window (${day}${start}:00-${end}:00 JST)`
       );
     }
     searchPage = await opts.prepare();
@@ -89,17 +90,15 @@ export async function runScrapeTest<E extends { length: number }>(
       context,
       ...(baseDir !== undefined && { baseDir }),
     });
-    const target = { municipality, facility, context, ...(baseDir !== undefined && { baseDir }) };
-    if (truncations.length > 0 || missingRooms.length > 0) {
-      await writeTruncationRecord({
-        ...target,
-        truncations,
-        missingRooms,
-        ...(opts.maxPages !== undefined && { maxPages: opts.maxPages }),
-      });
-    } else {
-      await clearTruncationRecord(target);
-    }
+    await writeTruncationRecord({
+      municipality,
+      facility,
+      context,
+      truncations,
+      missingRooms,
+      ...(baseDir !== undefined && { baseDir }),
+      ...(opts.maxPages !== undefined && { maxPages: opts.maxPages }),
+    });
   } catch (e) {
     if (e instanceof MaintenanceWindowError) {
       console.warn(`[${label}] メンテ窓のためスキップ: ${e.message}`);
