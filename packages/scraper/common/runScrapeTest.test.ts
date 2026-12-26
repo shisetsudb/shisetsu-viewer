@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { test } from "node:test";
+import { test, type TestContext } from "node:test";
 
 import type { Page } from "@playwright/test";
 
@@ -292,6 +292,90 @@ test("成功してもページ送りを打ち切っていれば _truncations に
   await assert.rejects(() =>
     fs.access(path.join(baseDir, "tokyo-test", "_failures", "施設C.json"))
   );
+});
+
+function runTruncatedAt(
+  t: TestContext,
+  baseDir: string,
+  { start, stop }: { start: string; stop: string }
+) {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(start) });
+  let persisted = 0;
+  return runScrapeTest({
+    municipality: "tokyo-test",
+    facility: "施設W",
+    context: {},
+    sourceRef: "tokyo-test/index.ts",
+    page: fakePage({ count: 0 }),
+    baseDir,
+    maxPages: 64,
+    maintenanceWindowJst: [0, 7],
+    prepare: async () => fakePage({ count: 0 }),
+    extract: () =>
+      collectPaginated<number>({
+        label: "施設W",
+        maxPages: 64,
+        extractPage: async (i) => {
+          if (i < 9) return [i];
+          t.mock.timers.setTime(new Date(stop).getTime());
+          throw new Error("Timeout 30000ms exceeded.\nCall log:");
+        },
+        goNext: async () => true,
+      }),
+    transform: async () => validOutput,
+    persist: async () => {
+      persisted++;
+    },
+  }).then(() => persisted);
+}
+
+test("ページ送りの途中でメンテ窓に入って打ち切ったら、取れた分を保存し、_truncations ではなく _skips に記録する", async (t) => {
+  const baseDir = await fs.mkdtemp(path.join(os.tmpdir(), "runscrape-"));
+  const persisted = await runTruncatedAt(t, baseDir, {
+    start: "2026-12-26T23:59:45+09:00",
+    stop: "2026-12-27T00:00:31+09:00",
+  });
+
+  assert.equal(persisted, 1);
+  const json = JSON.parse(
+    await fs.readFile(path.join(baseDir, "tokyo-test", "_skips", "施設W.json"), "utf8")
+  );
+  assert.match(json.reason, /0:00-7:00 JST.*10 \/ 64 extract: Timeout 30000ms exceeded\.\)$/);
+  await assert.rejects(() => fs.access(path.join(baseDir, "tokyo-test", "_truncations")));
+  await assert.rejects(() => fs.access(path.join(baseDir, "tokyo-test", "_failures")));
+});
+
+test("メンテ窓のあるサイトでも、窓の外で打ち切ったら _truncations に記録する", async (t) => {
+  const baseDir = await fs.mkdtemp(path.join(os.tmpdir(), "runscrape-"));
+  await runTruncatedAt(t, baseDir, {
+    start: "2026-12-26T23:58:45+09:00",
+    stop: "2026-12-26T23:59:59+09:00",
+  });
+
+  await fs.access(path.join(baseDir, "tokyo-test", "_truncations", "施設W.json"));
+  await assert.rejects(() => fs.access(path.join(baseDir, "tokyo-test", "_skips")));
+});
+
+test("メンテ窓に入っても、打ち切らずに取り終えたら何も記録しない", async (t) => {
+  const baseDir = await fs.mkdtemp(path.join(os.tmpdir(), "runscrape-"));
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-26T23:59:45+09:00") });
+  await runScrapeTest({
+    municipality: "tokyo-test",
+    facility: "施設X",
+    context: {},
+    sourceRef: "tokyo-test/index.ts",
+    page: fakePage({ count: 0 }),
+    baseDir,
+    maintenanceWindowJst: [0, 7],
+    prepare: async () => fakePage({ count: 0 }),
+    extract: async () => {
+      t.mock.timers.setTime(new Date("2026-12-27T00:00:01+09:00").getTime());
+      return [1];
+    },
+    transform: async () => validOutput,
+    persist: async () => {},
+  });
+  await assert.rejects(() => fs.access(path.join(baseDir, "tokyo-test")));
 });
 
 test("ページの一部を飛ばしただけでも _truncations に記録を書く", async () => {
