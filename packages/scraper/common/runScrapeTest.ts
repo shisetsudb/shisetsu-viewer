@@ -34,6 +34,11 @@ export interface RunScrapeTestOptions<E extends { length: number }> {
   now?: Date;
 }
 
+function describeWindow([start, end, weekday]: MaintenanceWindowJst): string {
+  const day = weekday === undefined ? "" : `${weekday} `;
+  return `${day}${start}:00-${end}:00 JST`;
+}
+
 export async function runScrapeTest<E extends { length: number }>(
   opts: RunScrapeTestOptions<E>
 ): Promise<void> {
@@ -52,16 +57,20 @@ export async function runScrapeTest<E extends { length: number }>(
       opts.maintenanceWindowJst &&
       isWithinMaintenanceWindow(opts.maintenanceWindowJst, opts.now ?? new Date())
     ) {
-      const [start, end, weekday] = opts.maintenanceWindowJst;
-      const day = weekday === undefined ? "" : `${weekday} `;
       throw new MaintenanceWindowError(
-        `${label}: within site maintenance window (${day}${start}:00-${end}:00 JST)`
+        `${label}: within site maintenance window (${describeWindow(opts.maintenanceWindowJst)})`
       );
     }
     searchPage = await opts.prepare();
     step = "extract";
     const extractOutput = await opts.extract(searchPage);
     truncations = drainPaginationEvents();
+    const closedDuringExtract =
+      truncations.length > 0 &&
+      opts.maintenanceWindowJst !== undefined &&
+      isWithinMaintenanceWindow(opts.maintenanceWindowJst, opts.now ?? new Date())
+        ? opts.maintenanceWindowJst
+        : undefined;
     if (extractOutput.length === 0) {
       throw new Error(`extract returned no rows for ${label}`);
     }
@@ -90,6 +99,23 @@ export async function runScrapeTest<E extends { length: number }>(
       context,
       ...(baseDir !== undefined && { baseDir }),
     });
+    if (closedDuringExtract) {
+      // 空の打ち切り記録も書かない。やり直しの回で書くと、前の回の打ち切りが直ったことになる
+      const stops = truncations.map(
+        (t) =>
+          `${t.label} ${t.page} / ${opts.maxPages ?? "?"} ${t.phase}: ${t.message.split("\n")[0]}`
+      );
+      const reason = `${label}: entered site maintenance window (${describeWindow(closedDuringExtract)}) while paginating, saved partial output (${stops.join("; ")})`;
+      console.warn(`[${label}] メンテ窓に入ったため途中まで保存: ${reason}`);
+      await writeSkipRecord({
+        municipality,
+        facility,
+        context,
+        reason,
+        ...(baseDir !== undefined && { baseDir }),
+      });
+      return;
+    }
     await writeTruncationRecord({
       municipality,
       facility,
