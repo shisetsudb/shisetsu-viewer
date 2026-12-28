@@ -13,7 +13,11 @@ const period = (first: string, days: number) =>
 
 type Step = "readDays" | "toItems" | "goNext" | "reopen";
 
-function fakeSite(opts: { fails: (step: Step, shown: string) => boolean; today?: string }) {
+function fakeSite(opts: {
+  fails: (step: Step, shown: string) => boolean;
+  today?: string;
+  maxRecoveries?: number;
+}) {
   let shown = "2026-12-20";
   const reopened: string[] = [];
   const step = (name: Step) => {
@@ -24,6 +28,7 @@ function fakeSite(opts: { fails: (step: Step, shown: string) => boolean; today?:
       maxPages,
       label: "施設",
       ...resumeByDate({
+        ...(opts.maxRecoveries !== undefined && { maxRecoveries: opts.maxRecoveries }),
         async readDays() {
           step("readDays");
           return period(shown, DAYS_PER_PAGE);
@@ -125,6 +130,15 @@ describe("resumeByDate", () => {
     const [event] = drainPaginationEvents();
     assert.equal(event?.phase, "goNext");
     assert.match(event?.message ?? "", /reopen failed[\s\S]*goNext failed/);
+  });
+
+  test("検索し直しの上限を指定すると、その回数で諦める", async () => {
+    const site = fakeSite({
+      fails: failTimes(Infinity, "toItems", "2027-01-03"),
+      maxRecoveries: 5,
+    });
+    assert.deepEqual(await site.collect(4), ALL.slice(0, DAYS_PER_PAGE));
+    assert.equal(site.reopened.length, 5);
   });
 
   test("別の日付から表示されたら、ずれた期間を取り込まずに打ち切る", async () => {

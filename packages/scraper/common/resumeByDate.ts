@@ -2,7 +2,7 @@ import { addDays, format, parseISO } from "date-fns";
 
 import type { PaginateOptions } from "./paginate.ts";
 
-const MAX_RECOVERIES = 3;
+const DEFAULT_MAX_RECOVERIES = 3;
 
 export interface ResumeByDateOptions<Days, Item> {
   readDays: () => Promise<Days>;
@@ -12,19 +12,22 @@ export interface ResumeByDateOptions<Days, Item> {
   goNext: () => Promise<boolean>;
   /** 検索からやり直し、date から始まる期間を表示する */
   reopen: (date: Date) => Promise<void>;
+  /** 検索し直す回数の合計の上限。検索し直し自体の失敗も数える */
+  maxRecoveries?: number;
 }
 
 /** 途中で失敗したら、検索し直して失敗した期間の初日から続ける collectPaginated 用のページ送り */
 export function resumeByDate<Days, Item>(
   opts: ResumeByDateOptions<Days, Item>
 ): Pick<PaginateOptions<Item>, "extractPage" | "goNext"> {
+  const maxRecoveries = opts.maxRecoveries ?? DEFAULT_MAX_RECOVERIES;
   let recoveries = 0;
   // 未読の期間の初日。読む前に失敗したとき、前の期間の日付で開き直すと重複する。
   let start: string | undefined;
   let next: string | undefined;
 
   async function recover(expected: string | undefined, cause: unknown): Promise<void> {
-    if (expected === undefined || recoveries >= MAX_RECOVERIES) throw cause;
+    if (expected === undefined || recoveries >= maxRecoveries) throw cause;
     let actual: string | undefined;
     let reason = cause;
     for (;;) {
@@ -35,7 +38,7 @@ export function resumeByDate<Days, Item>(
         actual = opts.datesOf(await opts.readDays())[0];
         break;
       } catch (retryError) {
-        if (recoveries >= MAX_RECOVERIES) {
+        if (recoveries >= maxRecoveries) {
           throw new Error(`検索し直しても失敗: ${String(retryError)}\n${String(cause)}`, {
             cause: retryError,
           });
