@@ -193,6 +193,9 @@ export function tableDates({ header }: WebrGrandTable): string[] {
   return buildISODateStrings(header[0] ?? "", dateColumns(header).cells);
 }
 
+// 応答がときどき返らず、検索し直しも同じように止まる。既定の 3 回だと 1 区分で 2 か所止まるだけで尽きうる。
+const MAX_RECOVERIES = 8;
+
 function periodPages<Item>(
   page: Page,
   division: string,
@@ -200,6 +203,7 @@ function periodPages<Item>(
   toItems: (tables: WebrGrandTable[]) => Promise<Item[]>
 ) {
   return resumeByDate({
+    maxRecoveries: MAX_RECOVERIES,
     readDays: () => extractTables(page, division),
     datesOf: ([first]) => (first ? tableDates(first) : []),
     toItems,

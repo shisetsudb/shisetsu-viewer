@@ -5,12 +5,15 @@ import { test } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
 
 import { chromium } from "@playwright/test";
+import { addDays, format, parse, parseISO } from "date-fns";
 
+import { drainPaginationEvents, resetPaginationEvents } from "../common/paginate.ts";
 import type { RawSlot } from "../common/reservation.ts";
 import {
   keepDatesCoveredByAllDivisions,
   normalizeSlotHeader,
   slotPagesToRawSlots,
+  tableDates,
   toSlotTable,
   webrGrandHooks,
 } from "./webrGrand.ts";
@@ -173,6 +176,76 @@ test("表の応答が遅れて始まり途中で止まっても、どの期間�
       ["18", "音楽室", "和室"],
     ]
   );
+});
+
+test("1 区分の中で移動と検索し直しが何度も止まっても、重複も欠落もなく全期間を取る", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  resetPaginationEvents();
+  const browser = await chromium.launch({ channel: "chrome" }).catch((e: unknown) => {
+    if (process.env.CI) throw e;
+    return null;
+  });
+  if (!browser) return t.skip("Chrome が無い");
+  t.after(() => browser.close());
+
+  const replies = {
+    period: ["止まる", "止まる", "返る"],
+    hyouji: ["返る", "止まる", "返る", "止まる", "止まる", "返る"],
+  };
+  const server = http.createServer(async (req, res) => {
+    let body = "";
+    for await (const chunk of req) body += String(chunk);
+    const form = new URLSearchParams(body);
+    const target = form.get("target");
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    const stalled =
+      (target === "period" || target === "hyouji") && replies[target].shift() === "止まる";
+    if (stalled) return res.end();
+    const first =
+      target === "period"
+        ? addDays(parseISO(form.get("shown") ?? ""), 14)
+        : parse(form.get("from") || "2026/1/1", "yyyy/M/d", new Date());
+    const days = Array.from({ length: 14 }, (_, i) => `<th>${format(addDays(first, i), "d")}</th>`);
+    return res.end(`<form method="post">
+        <input type="hidden" name="target">
+        <input type="hidden" name="shown" value="${format(first, "yyyy-MM-dd")}">
+        <input type="text" name="from" aria-label="表示開始日">
+      </form>
+      <script>
+        function __doPostBack(target) {
+          document.forms[0].target.value = target;
+          document.forms[0].submit();
+        }
+      </script>
+      <input type="button" value="集会施設">
+      <label><input type="radio">午前</label>
+      <input type="button" value="表示" onclick="__doPostBack('hyouji','')">
+      <a href="javascript:__doPostBack('period','next')">次</a>
+      <table><tr><th>${format(first, "yyyy年M月")}</th>${days.join("")}</tr>
+      <tr><td><label>館</label></td></tr></table>
+      <a href="#">次へ進む</a>`);
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+
+  const page = await browser.newPage();
+  page.setDefaultTimeout(1_000);
+  const baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
+  await page.goto(baseUrl);
+  const { extract } = webrGrandHooks({
+    baseUrl,
+    categoryMap: { 館: "集会施設" },
+    divisionMap: { 午前: "RESERVATION_DIVISION_MORNING" },
+    statusMap: {},
+  });
+  const start = new Date();
+  const tables = await extract(page, { facilityName: "館" }, 4);
+  assert.deepEqual(drainPaginationEvents(), []);
+  assert.deepEqual(
+    tables.flatMap(tableDates),
+    Array.from({ length: 14 * 4 }, (_, i) => format(addDays(start, i), "yyyy-MM-dd"))
+  );
+  assert.deepEqual(replies, { period: [], hyouji: [] });
 });
 
 test("定員列が無い見出しでも、日付セルの位置を見出しから取る", () => {
