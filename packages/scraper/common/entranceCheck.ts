@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { isIP } from "node:net";
+import { devNull } from "node:os";
 
 import { getReservationSystem } from "@shisetsu-viewer/shared";
 
@@ -48,7 +49,7 @@ function curl(args: readonly string[], timeoutMs: number): Promise<CurlResult> {
 export async function probeEntrance(url: string, timeoutMs: number): Promise<EntranceProbe> {
   const format = CURL_FIELDS.map((field) => `%{${field}}`).join("\t");
   const { exitCode, stdout } = await curl(
-    ["--output", "/dev/null", "--write-out", format, url],
+    ["--output", devNull, "--write-out", format, url],
     timeoutMs
   );
   const values = stdout.split("\t");

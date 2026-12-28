@@ -249,7 +249,8 @@ jobs:
     # 既定の success() は retry_scrape の失敗も見て、このジョブをスキップする
     if: ${{ !cancelled() && needs.prepare_second_retry.result == 'success' && needs.prepare_second_retry.outputs.failedShards != '[]' }}
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    # Linux の runner は AWS に割り当てられることがあり、AWS からは江東区につながらない。Windows は Azure だけで動く
+    runs-on: windows-latest
     strategy:
       fail-fast: false
       matrix:
