@@ -37,6 +37,7 @@ runs:
         cache-dependency-path: "**/package-lock.json"
         node-version-file: .node-version
     - name: Restore cached node_modules
+      if: runner.os == 'Linux'
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: "**/node_modules"
@@ -44,11 +45,27 @@ runs:
         # prepare が seed 済みのはず。キャッシュが消えていたら無意味な失敗ログを出す前に落とす
         fail-on-cache-miss: true
     - name: Restore Playwright browsers
+      if: runner.os == 'Linux'
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cache/ms-playwright
         key: ${{ inputs.playwrightCacheKey }}
         fail-on-cache-miss: true
+    # Git Bash は環境変数 TZ を node に渡さないので、OS の側を JST にする
+    - name: Set time zone (Windows)
+      if: runner.os == 'Windows'
+      shell: bash
+      run: tzutil //s "Tokyo Standard Time"
+    # prepare のキャッシュは Linux 用のバイナリを含むので使えない
+    - name: Install dependencies (Windows)
+      if: runner.os == 'Windows'
+      shell: bash
+      run: npm ci --ignore-scripts
+    - name: Install Playwright browsers (Windows)
+      if: runner.os == 'Windows'
+      uses: ./.github/actions/playwright-install
+      with:
+        args: install chromium
     - name: Check JP proxy requirement
       id: jp-proxy
       shell: bash
