@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it, type TestContext } from "node:test";
 
+import { chromium, type Page } from "@playwright/test";
+
+import { MaintenanceWindowError } from "../common/errors.ts";
 import { mergeBanks, openreafHooks, stripCapacitySuffix } from "./openreaf.ts";
 
 const hooks = openreafHooks({
@@ -26,7 +29,58 @@ const target = {
   links: ["集会施設", "滝野川会館"],
 };
 
+async function openSite(t: TestContext, body: string): Promise<Page | null> {
+  // CI の unit テストの job には Playwright のブラウザが無いので、runner にある Chrome を使う。
+  const browser = await chromium.launch({ channel: "chrome" }).catch((e: unknown) => {
+    if (process.env.CI) throw e;
+    return null;
+  });
+  if (!browser) {
+    t.skip("Chrome が無い");
+    return null;
+  }
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  page.setDefaultTimeout(5_000);
+  await page.route("**/*", (route) =>
+    route.fulfill({ contentType: "text/html; charset=utf-8", body })
+  );
+  return page;
+}
+
 describe("openreaf", () => {
+  describe("prepare", () => {
+    it("トップが休止画面なら、構造変化ではなくメンテナンスとして止まる", async (t) => {
+      const page = await openSite(
+        t,
+        `<div class="main-area"><div>
+        <img src="data:," alt="工事中">
+        メンテナンス中のため公共施設予約システムを一時停止しています。<br>
+        利用者の皆様には大変ご迷惑をおかけしますが、ご理解ご協力をお願いします。
+        <a href="https://example.invalid/info">中央区ホームページ／公共施設予約システム</a>
+        </div></div>`
+      );
+      if (!page) return;
+      await assert.rejects(hooks.prepare(page, target), (e) => {
+        assert.ok(e instanceof MaintenanceWindowError);
+        assert.match(e.message, /メンテナンス中のため公共施設予約システムを一時停止しています。$/);
+        return true;
+      });
+    });
+
+    it("休止のお知らせが載っていても、空き状況の入口があれば先へ進む", async (t) => {
+      const page = await openSite(
+        t,
+        `<p>メンテナンス中のため抽選の申込を一時停止しています。</p>
+        <a href="/">空き状況の確認</a><a href="/">施設で確認</a>
+        <a href="/">集会施設</a><a href="/">滝野川会館</a>
+        <table class="calendar"><tr><td><a href="/">1</a></td></tr></table>`
+      );
+      if (!page) return;
+      assert.equal(await hooks.prepare(page, target), page);
+    });
+  });
+
   describe("mergeBanks", () => {
     it("見出し行とデータ行の組を区分と状態に分け、前後の空白を削る", () => {
       assert.deepEqual(
