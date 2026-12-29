@@ -252,12 +252,30 @@ async function extractWeek(page: Page): Promise<OtaDay[]> {
   }));
 }
 
+async function isClosedPage(page: Page): Promise<boolean> {
+  if (!(await page.getByText("システム休止").first().isVisible())) return false;
+  // 文言だけで決めない。営業中の画面に載った休止のお知らせでも、構造変化を見逃してしまう
+  const searchControls = page
+    .getByRole("link", { name: "ログインせずに空き状況を検索" })
+    .or(page.getByText("カテゴリで検索"))
+    .or(page.getByRole("button", { name: "選択した条件で次へ" }))
+    .or(page.locator('input[type="checkbox"], table.box_calendar'));
+  return (await searchControls.count()) === 0;
+}
+
 async function searchRoom(page: Page, target: OtaTarget): Promise<void> {
-  await page.goto(BASE_URL);
-  // 窓自体は runScrapeTest が fast-fail する。これは窓の縁で休止ページが返ったときの保険
-  if (await page.getByText("システム休止", { exact: false }).first().isVisible()) {
-    throw new MaintenanceWindowError("システム休止: site under maintenance");
+  try {
+    await runSearch(page, target);
+  } catch (e) {
+    // トップだけを見ても足りない。年末年始は、トップが開いても検索の途中から休止画面になる
+    if (!(await isClosedPage(page).catch(() => false))) throw e;
+    const body = (await page.locator("body").innerText()).replace(/\s+/g, " ").trim();
+    throw new MaintenanceWindowError(`サイトが休止中: ${body.slice(0, 120)}`, { cause: e });
   }
+}
+
+async function runSearch(page: Page, target: OtaTarget): Promise<void> {
+  await page.goto(BASE_URL);
   await page.getByRole("link", { name: "ログインせずに空き状況を検索" }).click();
   await page.getByText("カテゴリで検索").click();
   await page.getByText(target.category, { exact: true }).click();
@@ -277,7 +295,6 @@ async function searchRoom(page: Page, target: OtaTarget): Promise<void> {
     }
   }
   if (!found) {
-    // 窓内は runScrapeTest の guard が先に落とすので、ここは構造変化とみなせる
     throw new TargetNotFoundError(
       `Room not found: ${target.buildingName} ${siteRoomName} in category ${target.category}`
     );
