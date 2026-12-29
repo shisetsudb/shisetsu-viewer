@@ -3,6 +3,7 @@ import type { Locator, Page } from "@playwright/test";
 import { stripTrailingEmptyValue } from "../common/arrayUtils.ts";
 import { toISODateString } from "../common/dateUtils.ts";
 import { type DiscoveredTarget, isMusicLikely } from "../common/discover.ts";
+import { MaintenanceWindowError } from "../common/errors.ts";
 import { collectPaginated } from "../common/paginate.ts";
 import { getCellValue } from "../common/playwrightUtils.ts";
 import { type RawSlot, rawSlotsToOutput } from "../common/reservation.ts";
@@ -67,6 +68,14 @@ const LOTTERY_WITH_COUNT_RE = /^抽選[(（]\d+[)）]$/;
 
 export function stripCapacitySuffix(roomLink: string): string {
   return roomLink.replace(/[（(]定員\s*\d+\s*名[）)]$/, "").trim();
+}
+
+async function assertNotClosed(page: Page): Promise<void> {
+  const notice = page.getByText(/メンテナンス中のため.*一時停止しています/).first();
+  if ((await notice.count()) === 0) return;
+  // 文言だけで決めない。営業中のトップに載った休止のお知らせでも、取得を飛ばしてしまう
+  if ((await page.getByRole("link", { name: "空き状況の確認" }).count()) > 0) return;
+  throw new MaintenanceWindowError(`サイトが休止中: ${(await notice.innerText()).split("\n")[0]}`);
 }
 
 /** 各リストへは毎回トップから辿り直す。フォーム遷移が混ざるため goBack が安全でない */
@@ -142,6 +151,7 @@ export function openreafHooks(config: OpenreafConfig): {
   return {
     async prepare(page, target) {
       await page.goto(config.baseUrl);
+      await assertNotClosed(page);
       await page.getByRole("link", { name: "空き状況の確認" }).click();
       await page.getByRole("link", { name: "施設で確認" }).click();
       for (const [index, link] of target.links.entries()) {
