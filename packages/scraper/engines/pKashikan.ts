@@ -1,6 +1,7 @@
 import type { Page } from "@playwright/test";
 import { addDays, format } from "date-fns";
 
+import { MaintenanceWindowError } from "../common/errors.ts";
 import { collectPaginated } from "../common/paginate.ts";
 import { type RawSlot, rawSlotsToOutput } from "../common/reservation.ts";
 import type { Division, Status, TransformOutput } from "../common/types.ts";
@@ -174,6 +175,19 @@ async function showFrom(page: Page, date: Date): Promise<void> {
   await page.locator("table.koma-table").first().waitFor();
 }
 
+async function openAvailability(page: Page): Promise<void> {
+  const entry = page.getByText("期間 の空きを見る");
+  // 告知の有無だけで判定しない。停止の予告は、入口が使えるあいだにも出うる
+  const entryShown = await entry.waitFor().then(
+    () => true,
+    () => false
+  );
+  if (!entryShown && (await page.getByText("システム停止期間").first().isVisible())) {
+    throw new MaintenanceWindowError("p-kashikan: サイトがシステム停止の告知を出しています");
+  }
+  await Promise.all([page.waitForNavigation(), entry.click()]);
+}
+
 export function pKashikanHooks(config: PKashikanConfig): {
   prepare: (page: Page, target: PKashikanTarget) => Promise<Page>;
   extract: (
@@ -186,7 +200,7 @@ export function pKashikanHooks(config: PKashikanConfig): {
   return {
     async prepare(page, target) {
       await page.goto(config.baseUrl);
-      await Promise.all([page.waitForNavigation(), page.getByText("期間 の空きを見る").click()]);
+      await openAvailability(page);
       if (config.selectBuilding) {
         await Promise.all([
           page.waitForNavigation(),

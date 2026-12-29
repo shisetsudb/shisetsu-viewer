@@ -1,7 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { buildSlots, formatKomaTime, parseHeading, type PKashikanRawPage } from "./pKashikan.ts";
+import type { Page } from "@playwright/test";
+
+import { MaintenanceWindowError } from "../common/errors.ts";
+import {
+  buildSlots,
+  formatKomaTime,
+  parseHeading,
+  pKashikanHooks,
+  type PKashikanRawPage,
+} from "./pKashikan.ts";
 
 const target = {
   facilityName: "ココキタ",
@@ -20,7 +29,59 @@ function cells(...texts: string[]): { text: string; time: string }[] {
   return texts.map((text) => ({ text, time: "" }));
 }
 
+const ENTRY = "期間 の空きを見る";
+const STOP_NOTICE = "システム停止期間";
+
+function fakePage(visibleTexts: readonly string[]): { fake: Page; clicked: string[] } {
+  const clicked: string[] = [];
+  const locator = (text: string) => {
+    const visible = visibleTexts.includes(text);
+    const act = async () => {
+      if (!visible) throw new Error(`Timeout: ${text}`);
+    };
+    return {
+      first: () => locator(text),
+      isVisible: async () => visible,
+      waitFor: act,
+      click: async () => {
+        await act();
+        clicked.push(text);
+      },
+    };
+  };
+  const fake = { goto: async () => null, waitForNavigation: async () => null, getByText: locator };
+  return { fake: fake as unknown as Page, clicked };
+}
+
+const { prepare } = pKashikanHooks({
+  baseUrl: "https://example.com/",
+  divisionMap: {},
+  statusMap: {},
+  startOffsetDays: 1,
+  spacerWidth: "49px",
+  selectBuilding: false,
+});
+
 describe("p-kashikan", () => {
+  describe("prepare", () => {
+    it("入口が無くシステム停止の告知が出ていれば、メンテナンス窓として投げる", async () => {
+      const { fake, clicked } = fakePage([STOP_NOTICE]);
+      await assert.rejects(prepare(fake, target), MaintenanceWindowError);
+      assert.deepEqual(clicked, []);
+    });
+
+    it("停止の告知が出ていても、入口があれば室場まで進む", async () => {
+      const { fake, clicked } = fakePage([STOP_NOTICE, ENTRY, target.roomName]);
+      await prepare(fake, target);
+      assert.deepEqual(clicked, [ENTRY, target.roomName]);
+    });
+
+    it("入口も告知も無ければ、入口が見つからないエラーのまま投げる", async () => {
+      const { fake } = fakePage([]);
+      await assert.rejects(prepare(fake, target), { name: "Error", message: `Timeout: ${ENTRY}` });
+    });
+  });
+
   describe("parseHeading", () => {
     it("先頭日と室場名を取り出す", () => {
       assert.deepEqual(parseHeading(HEADING), { startDate: "2026-12-30", roomName: "スタジオ1" });
