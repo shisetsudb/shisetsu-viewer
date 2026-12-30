@@ -69,7 +69,7 @@ export const STATUS_MAP: Record<string, Status> = {
 const BASE_URL = "https://rsv.shisetsu.city.katsushika.lg.jp/katsushika/web/";
 const OUT_OF_PERIOD_STATUS = "image/lw_kikangais.gif";
 const ERROR_PAGE_TEXT = "お探しのページを表示できません";
-const MAX_CONSECUTIVE_RECOVERIES = 3;
+const MAX_CONSECUTIVE_RECOVERIES = 5;
 const BLOCKED_RESOURCE_TYPES = new Set(["image", "stylesheet", "font"]);
 
 interface KatsushikaTarget {
